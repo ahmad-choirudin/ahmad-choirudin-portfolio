@@ -8,12 +8,27 @@ export default function IdCard() {
   return (
     <div key={run} className="tag-drop">
       <div className="tag-swing">
-        <span className="tag-strap" aria-hidden="true" />
-        <span className="tag-clip" aria-hidden="true" />
+        <svg className="tag-lanyard" viewBox="0 0 240 900" aria-hidden="true">
+          <defs>
+            <linearGradient id="tag-metal" x1="0" x2="1">
+              <stop offset="0" stopColor="#6b6b6b" />
+              <stop offset=".45" stopColor="#f2f2f2" />
+              <stop offset="1" stopColor="#7a7a7a" />
+            </linearGradient>
+          </defs>
+          <path className="tag-band" d="M24 0 L117 826" />
+          <path className="tag-band" d="M216 0 L123 826" />
+          <path className="tag-stitch" d="M24 0 L117 826 M216 0 L123 826" />
+          <rect x="107" y="816" width="26" height="22" rx="4" fill="url(#tag-metal)" />
+          <circle cx="120" cy="847" r="10" fill="none" stroke="url(#tag-metal)" strokeWidth="5" />
+          <rect x="113" y="855" width="14" height="20" rx="4" fill="url(#tag-metal)" />
+          <path d="M115 872 V891 Q115 898 120 898 Q125 898 125 891 V872" fill="none" stroke="url(#tag-metal)" strokeWidth="5" />
+        </svg>
         <button type="button" className="tag-card" onClick={() => setRun(run + 1)} aria-label="Drop the name tag again">
+          <span className="tag-slot" aria-hidden="true" />
           <img src={site.heroImage} alt={site.name} width={1024} height={1280} fetchPriority="high" draggable={false} />
           <strong>{site.name}</strong>
-          <small>Digital Professional · Indonesia</small>
+          <small>Frontend Developer· Indonesia</small>
         </button>
       </div>
     </div>
