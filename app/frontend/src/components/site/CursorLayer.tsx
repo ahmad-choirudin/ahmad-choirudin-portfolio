@@ -9,7 +9,6 @@ export default function CursorLayer() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const hero = document.querySelector<HTMLElement>(".hero-photo");
     let ticking = false;
     const onScroll = () => {
       if (ticking) return;
@@ -18,7 +17,6 @@ export default function CursorLayer() {
         const y = scrollY;
         const h = document.documentElement.scrollHeight - innerHeight;
         if (bar.current) bar.current.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
-        if (hero && y < 900) hero.style.setProperty("--py", `${y * 0.12}px`);
         ticking = false;
       });
     };
