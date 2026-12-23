@@ -5,13 +5,13 @@
 :root {
 --bg-rgb: 8 8 8;
 --card-rgb: 14 14 14;
---accent-rgb: 184 243 74;
+--accent-rgb: 255 255 255;
 --fg-rgb: 244 244 244;
 --muted-rgb: 168 168 168;
 --subtle-rgb: 135 135 135;
 --line-rgb: 255 255 255;
 --danger-rgb: 248 113 113;
---accent-hi-rgb: 230 255 176;
+--accent-hi-rgb: 190 190 190;
 
 --bg: rgb(var(--bg-rgb));
 --card: rgb(var(--card-rgb));
@@ -22,13 +22,13 @@
 html[data-theme="light"] {
 --bg-rgb: 244 244 244;
 --card-rgb: 255 255 255;
---accent-rgb: 63 98 18;
+--accent-rgb: 10 10 10;
 --fg-rgb: 10 10 10;
 --muted-rgb: 88 88 88;
 --subtle-rgb: 100 100 100;
 --line-rgb: 10 10 10;
 --danger-rgb: 185 28 28;
---accent-hi-rgb: 101 163 13;
+--accent-hi-rgb: 110 110 110;
 color-scheme: light;
 }
 
@@ -278,7 +278,6 @@ animation-delay: calc(.2s + var(--l, 0) * .13s), 1.8s;
 }
 }
 
-/* Penomoran section otomatis per halaman: <main> mereset counter, tiap .sec-index menambah satu. */
 main { counter-reset: sec; }
 .sec-index { counter-increment: sec; }
 .sec-index::before { content: counter(sec, decimal-leading-zero); }
