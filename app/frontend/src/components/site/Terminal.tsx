@@ -9,8 +9,8 @@ const HELP = [
   "help           list commands",
   "about          about me",
   "projects       list projects",
-  "open <no|slug> open a projects",
-  "go <halaman>   home, work, about, credentials, contact",
+  "open <no|slug> open a project",
+  "go <page>      home, work, about, credentials, contact",
   "socials        social links",
   "contact        email & WhatsApp",
   "whoami, date, clear, exit",
@@ -60,7 +60,7 @@ export default function Terminal() {
         const to = PAGES[arg];
         if (!to) return ["pages: home, work, about, credentials, contact"];
         navigate(to); setOpen(false);
-        return [`menuju ${to}...`];
+        return [`going to ${to}...`];
       }
       case "socials": return site.socials.map((s) => `${s.label}: ${s.href}`);
       case "contact": return [site.email, `https://wa.me/${site.whatsapp}`];
