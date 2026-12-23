@@ -1,0 +1,23 @@
+.floating-orb {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 8rem;
+  z-index: 20;
+  pointer-events: none;
+  opacity: .45;
+  transition: transform .5s ease-out, opacity .4s;
+}
+.floating-orb__canvas { display: block; width: 100%; }
+@media (min-width: 900px) { .floating-orb { width: 12rem; } }
+@media (prefers-reduced-motion: reduce) { .floating-orb { display: none; } }
+
+.rings-panel {
+  overflow: hidden;
+  padding: 2rem 1.5rem;
+  border: 1px solid rgb(var(--line-rgb) / .1);
+  border-radius: 1.5rem;
+  background: radial-gradient(circle at 75% 45%, rgb(var(--accent-rgb) / .16), transparent 65%), rgb(var(--card-rgb));
+}
+.rings-canvas { display: block; width: min(100%, 26rem); margin: 0 auto; }
+.rings-panel a { display: inline-flex; gap: .75rem; padding-bottom: .5rem; border-bottom: 1px solid var(--accent); font-size: .9rem; }
