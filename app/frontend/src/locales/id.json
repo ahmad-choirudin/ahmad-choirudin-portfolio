@@ -137,7 +137,6 @@
   "How it is sent": "Cara pengiriman",
   "Your message goes through a form service, WhatsApp, or your email app. Their own privacy policies apply.": "Pesanmu dikirim lewat layanan formulir, WhatsApp, atau aplikasi email. Kebijakan privasi mereka berlaku.",
   "Browser storage": "Penyimpanan browser",
-  "This site saves your theme choice.": "Situs ini menyimpan pilihan tema dan bahasa.",
   "Other services": "Layanan lain",
   "The site is hosted on Vercel and loads fonts from Google Fonts. These providers may receive technical data such as your IP address.": "Situs di-host di Vercel dan memuat font dari Google Fonts. Penyedia ini bisa menerima data teknis seperti alamat IP.",
   "Purpose": "Tujuan",
@@ -164,5 +163,16 @@
   "View Certificate ↗": "Lihat sertifikat ↗",
   "View ↗": "Lihat ↗",
   "Certificates": "Sertifikat",
-  "Download CV": "Unduh CV"
+  "Download CV": "Unduh CV",
+  "Please enter your name.": "Masukkan namamu.",
+  "Please enter a valid email address.": "Masukkan alamat emailmu yang valid.",
+  "Please write at least 10 characters.": "Tulis minimal 10 karakter.",
+  "Sending…": "Mengirim…",
+  "Thanks! Your message has been sent.": "Terima kasih! Pesanmu sudah terkirim.",
+  "Opening WhatsApp with your message…": "Membuka WhatsApp dengan pesanmu…",
+  "Opening your email app… If nothing opens, write to {email}.": "Membuka aplikasi email… Jika tidak terbuka, kirim ke {email}.",
+  "Couldn’t send your message. Please try again or email {email}.": "Pesan gagal dikirim. Coba lagi atau kirim email ke {email}.",
+  "Show less": "Tampilkan lebih sedikit",
+  "View all {n} certificates": "Lihat semua {n} sertifikat",
+  "This site saves your theme and language choices in your browser.": "Situs ini menyimpan pilihan tema dan bahasa di browsermu."
 }

@@ -137,7 +137,6 @@
   "How it is sent": "طريقة الإرسال",
   "Your message goes through a form service, WhatsApp, or your email app. Their own privacy policies apply.": "تمر رسالتك عبر خدمة نماذج أو واتساب أو بريدك، وتسري سياساتها.",
   "Browser storage": "تخزين المتصفح",
-  "This site saves your theme choice.": "يحفظ الموقع اختيارك للمظهر واللغة.",
   "Other services": "خدمات أخرى",
   "The site is hosted on Vercel and loads fonts from Google Fonts. These providers may receive technical data such as your IP address.": "الموقع على Vercel ويستخدم خطوط Google، وقد يتلقيان بيانات مثل عنوان IP.",
   "Purpose": "الغرض",
@@ -164,5 +163,16 @@
   "View Certificate ↗": "عرض الشهادة ↗",
   "View ↗": "عرض ↗",
   "Certificates": "الشهادات",
-  "Download CV": "تنزيل السيرة الذاتية"
+  "Download CV": "تنزيل السيرة الذاتية",
+  "Please enter your name.": "يرجى إدخال اسمك.",
+  "Please enter a valid email address.": "يرجى إدخال بريد إلكتروني صالح.",
+  "Please write at least 10 characters.": "يرجى كتابة 10 أحرف على الأقل.",
+  "Sending…": "جارٍ الإرسال…",
+  "Thanks! Your message has been sent.": "شكرًا! تم إرسال رسالتك.",
+  "Opening WhatsApp with your message…": "جارٍ فتح واتساب مع رسالتك…",
+  "Opening your email app… If nothing opens, write to {email}.": "جارٍ فتح تطبيق البريد… إذا لم يُفتح، راسلنا على {email}.",
+  "Couldn’t send your message. Please try again or email {email}.": "تعذر إرسال رسالتك. حاول مرة أخرى أو راسلنا على {email}.",
+  "Show less": "عرض أقل",
+  "View all {n} certificates": "عرض جميع الشهادات ({n})",
+  "This site saves your theme and language choices in your browser.": "يحفظ هذا الموقع اختيارك للمظهر واللغة في متصفحك."
 }
