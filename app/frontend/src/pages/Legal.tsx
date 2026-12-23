@@ -10,7 +10,7 @@ const content = {
     items: [
       ["What you send", "The contact form asks for your name, email, and message. I use them only to reply to you."],
       ["How it is sent", "Your message goes through a form service, WhatsApp, or your email app. Their own privacy policies apply."],
-      ["Browser storage", "This site saves your theme choice."],
+      ["Browser storage", "This site saves your theme and language choices in your browser."],
       ["Other services", "The site is hosted on Vercel and loads fonts from Google Fonts. These providers may receive technical data such as your IP address."],
     ],
   },

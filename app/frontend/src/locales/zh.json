@@ -137,7 +137,6 @@
   "How it is sent": "发送方式",
   "Your message goes through a form service, WhatsApp, or your email app. Their own privacy policies apply.": "留言经表单服务、WhatsApp 或邮件应用发送，适用其隐私政策。",
   "Browser storage": "浏览器存储",
-  "This site saves your theme choice.": "本网站保存您的主题和语言选择。",
   "Other services": "其他服务",
   "The site is hosted on Vercel and loads fonts from Google Fonts. These providers may receive technical data such as your IP address.": "本站托管于 Vercel 并使用 Google Fonts，这些服务商可能收到 IP 地址等技术数据。",
   "Purpose": "目的",
@@ -164,5 +163,16 @@
   "View Certificate ↗": "查看证书 ↗",
   "View ↗": "查看 ↗",
   "Certificates": "证书",
-  "Download CV": "下载简历"
+  "Download CV": "下载简历",
+  "Please enter your name.": "请输入您的姓名。",
+  "Please enter a valid email address.": "请输入有效的邮箱地址。",
+  "Please write at least 10 characters.": "请至少输入 10 个字符。",
+  "Sending…": "发送中…",
+  "Thanks! Your message has been sent.": "谢谢！您的消息已发送。",
+  "Opening WhatsApp with your message…": "正在打开 WhatsApp 并填入您的消息…",
+  "Opening your email app… If nothing opens, write to {email}.": "正在打开邮件应用… 如果没有打开，请发送至 {email}。",
+  "Couldn’t send your message. Please try again or email {email}.": "消息发送失败。请重试或发送邮件至 {email}。",
+  "Show less": "收起",
+  "View all {n} certificates": "查看全部 {n} 个证书",
+  "This site saves your theme and language choices in your browser.": "本网站会在您的浏览器中保存主题和语言选择。"
 }

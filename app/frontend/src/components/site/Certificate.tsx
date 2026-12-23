@@ -165,7 +165,7 @@ export function Certificate() {
                   rel="noopener noreferrer"
                   className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-medium text-accent transition-colors hover:text-fg"
                 >
-                  View Certificate <span aria-hidden="true">↗</span>
+                  {t("View Certificate ↗")}
                 </a>
               </div>
             </li>
@@ -229,7 +229,7 @@ export function Certificate() {
           aria-expanded={expanded}
           className="rounded-full border border-fg/25 px-6 py-3 text-sm text-fg transition-colors hover:border-accent hover:text-accent"
         >
-          {expanded ? "Show less" : `View all ${certificates.length} certificates`}
+          {expanded ? t("Show less") : t("View all {n} certificates").replace("{n}", String(certificates.length))}
         </button>
       </div>
 

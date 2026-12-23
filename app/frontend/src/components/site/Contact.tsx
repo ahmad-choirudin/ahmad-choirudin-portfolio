@@ -14,9 +14,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function validate(v: Fields): Errors {
   const e: Errors = {};
-  if (v.name.trim().length < 2) e.name = "Please enter your name.";
-  if (!EMAIL_RE.test(v.email.trim())) e.email = "Please enter a valid email address.";
-  if (v.message.trim().length < 10) e.message = "Please write at least 10 characters.";
+  if (v.name.trim().length < 2) e.name = t("Please enter your name.");
+  if (!EMAIL_RE.test(v.email.trim())) e.email = t("Please enter a valid email address.");
+  if (v.message.trim().length < 10) e.message = t("Please write at least 10 characters.");
   return e;
 }
 
@@ -77,13 +77,13 @@ export default function Contact() {
 
   const statusText: Record<Status, string> = {
     idle: "",
-    sending: "Sending…",
+    sending: t("Sending…"),
     sent: viaEndpoint
-      ? "Thanks! Your message has been sent."
+      ? t("Thanks! Your message has been sent.")
       : viaWhatsApp
-        ? "Opening WhatsApp with your message…"
-        : `Opening your email app… If nothing opens, write to ${site.email}.`,
-    error: `Couldn’t send your message. Please try again or email ${site.email}.`,
+        ? t("Opening WhatsApp with your message…")
+        : t("Opening your email app… If nothing opens, write to {email}.").replace("{email}", site.email),
+    error: t("Couldn’t send your message. Please try again or email {email}.").replace("{email}", site.email),
   };
 
   const err = (k: keyof Fields) => (errors[k] ? { "aria-invalid": true, "aria-describedby": `${k}-error` } : {});
@@ -126,7 +126,7 @@ export default function Contact() {
             disabled={status === "sending"}
             className="group mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 text-sm font-medium text-bg transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
           >
-            {status === "sending" ? "Sending…" : viaWhatsApp ? t("Send via WhatsApp") : t("Send message")}
+            {status === "sending" ? t("Sending…") : viaWhatsApp ? t("Send via WhatsApp") : t("Send message")}
             <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
           </button>
           <p role="status" className={`mt-4 text-sm ${status === "error" ? "text-danger" : "text-muted"}`}>
