@@ -11,6 +11,7 @@ const ProjectDetail = lazy(() => import("@/pages/ProjectDetail"));
 const About = lazy(() => import("@/pages/About"));
 const Credentials = lazy(() => import("@/pages/Credentials"));
 const ContactPage = lazy(() => import("@/pages/ContactPage"));
+const Legal = lazy(() => import("@/pages/Legal"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 export default function App() {
@@ -27,6 +28,8 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/credentials" element={<Credentials />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy" element={<Legal key="privacy" type="privacy" />} />
+            <Route path="/terms" element={<Legal key="terms" type="terms" />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

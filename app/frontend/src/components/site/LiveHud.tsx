@@ -6,13 +6,20 @@ export default function LiveHud() {
 
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 1000);
-    const onScroll = () => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
       const h = document.documentElement.scrollHeight - innerHeight;
       setPct(h > 0 ? Math.round((scrollY / h) * 100) : 0);
     };
-    onScroll();
-    addEventListener("scroll", onScroll, { passive: true });
-    return () => { clearInterval(t); removeEventListener("scroll", onScroll); };
+    const schedule = () => { raf ||= requestAnimationFrame(update); };
+    update();
+    addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      clearInterval(t);
+      cancelAnimationFrame(raf);
+      removeEventListener("scroll", schedule);
+    };
   }, []);
 
   const time = now.toLocaleTimeString("en-GB", { timeZone: "Asia/Jakarta", hour12: false });

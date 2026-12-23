@@ -10,7 +10,9 @@ export default function ServiceStack() {
 
   // Tab aktif = kartu terakhir yang sudah mendekati posisi "menempel".
   useEffect(() => {
-    const onScroll = () => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
       const cards = Array.from(list.current?.children ?? []) as HTMLElement[];
       let current = 0;
       cards.forEach((card, i) => {
@@ -19,12 +21,14 @@ export default function ServiceStack() {
       });
       setActive(current);
     };
-    onScroll();
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
+    const schedule = () => { raf ||= requestAnimationFrame(update); };
+    update();
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
     return () => {
-      removeEventListener("scroll", onScroll);
-      removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+      removeEventListener("scroll", schedule);
+      removeEventListener("resize", schedule);
     };
   }, []);
 

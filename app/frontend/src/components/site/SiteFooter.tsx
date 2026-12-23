@@ -14,9 +14,11 @@ export default function SiteFooter() {
           <span className="text-subtle">© {YEAR}</span>
         </span>
         <span>Web3 / Frontend / Community / AI</span>
-        <a href="#" className="transition-colors hover:text-accent">
-          Back to top ↑
-        </a>
+        <div className="flex gap-6">
+          <a href="/privacy" className="transition-colors hover:text-accent">Privacy</a>
+          <a href="/terms" className="transition-colors hover:text-accent">Terms</a>
+          <a href="#main" className="transition-colors hover:text-accent">Back to top ↑</a>
+        </div>
       </Container>
     </footer>
   );

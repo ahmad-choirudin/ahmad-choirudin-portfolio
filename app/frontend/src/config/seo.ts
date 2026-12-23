@@ -7,7 +7,7 @@ export const PERSON_JOB_TITLE = "Independent Digital Professional";
 export const PERSON_DESCRIPTION =
   "Independent digital professional from Indonesia working across Web3, frontend development, community operations, and AI data.";
 
-export type RoutePath = "/" | "/work" | "/about" | "/credentials" | "/contact";
+export type RoutePath = "/" | "/work" | "/about" | "/credentials" | "/contact" | "/privacy" | "/terms";
 
 export type RouteMeta = {
   path: string;
@@ -65,6 +65,22 @@ export const routes: Record<RoutePath, RouteMeta> = {
     priority: "0.6",
     changefreq: "yearly",
     faq: true,
+  },
+  "/privacy": {
+    path: "/privacy",
+    title: "Privacy Policy — Ahmad Choirudin",
+    description: "How this website handles your information.",
+    label: "Privacy",
+    priority: "0.3",
+    changefreq: "yearly",
+  },
+  "/terms": {
+    path: "/terms",
+    title: "Terms of Use — Ahmad Choirudin",
+    description: "Terms for using this website.",
+    label: "Terms",
+    priority: "0.3",
+    changefreq: "yearly",
   },
 };
 

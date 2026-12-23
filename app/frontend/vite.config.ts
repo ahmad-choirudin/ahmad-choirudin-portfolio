@@ -16,7 +16,7 @@ export default defineConfig({
           groups: [
             { name: "vendor-react", test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
             { name: "vendor-router", test: /[\\/]node_modules[\\/](react-router|react-router-dom)[\\/]/ },
-            { name: "vendor-icons", test: /[\\/]node_modules[\\/]lucide-react[\\/]/ },
+            { name: "vendor-icons", test: /[\\/]node_modules[\\/]@phosphor-icons[\\/]/ },
           ],
         },
       },
