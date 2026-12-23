@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 import Orb from "./Orb";
 import "./floating.css";
 
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
 export default function FloatingOrb() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -9,25 +11,49 @@ export default function FloatingOrb() {
     const el = ref.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
+
     const update = () => {
       raf = 0;
+      const tag = document.querySelector<HTMLElement>(".hero-tag");
+      const drop = tag?.querySelector<HTMLElement>(".tag-drop");
+      const card = tag?.querySelector<HTMLElement>(".tag-card");
+      if (!tag || !drop || !card) return;
+
       const y = scrollY;
       const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      const travel = innerWidth - el.offsetWidth - 16;
-      const x = 8 + travel * (0.5 + 0.5 * Math.cos(y / 600));
-      const top = innerHeight * (0.1 + 0.4 * Math.min(1, y / innerHeight) + 0.3 * Math.min(1, y / max));
-      el.style.transform = `translate3d(${x}px, ${top}px, 0)`;
+      const t = clamp(y / (innerHeight * 0.7));
+      const p = t * t * (3 - 2 * t);
+
+      const box = tag.getBoundingClientRect();
+      const bigSize = Math.min(Math.max(card.offsetWidth * 2.1, 320), innerWidth * 1.25, 800);
+      const bigX = box.left + box.width / 2;
+      const bigY = box.top + parseFloat(getComputedStyle(drop).paddingTop) + card.offsetHeight / 2;
+
+      const smallSize = innerWidth >= 900 ? 192 : 128;
+      const travel = innerWidth - smallSize - 16;
+      const smallX = 8 + travel * (0.5 + 0.5 * Math.cos(y / 600)) + smallSize / 2;
+      const smallY = innerHeight * (0.1 + 0.4 * clamp(y / innerHeight) + 0.3 * clamp(y / max)) + smallSize / 2;
+
+      const mix = (a: number, b: number) => a + (b - a) * p;
+      const size = mix(bigSize, smallSize);
+      el.style.width = `${size}px`;
+      el.style.transform = `translate3d(${mix(bigX, smallX) - size / 2}px, ${mix(bigY, smallY) - size / 2}px, 0)`;
+      el.style.zIndex = t < 0.9 ? "-1" : "20";
     };
-    const onScroll = () => {
+
+    const schedule = () => {
       raf ||= requestAnimationFrame(update);
     };
+    const ro = new ResizeObserver(schedule);
+    ro.observe(document.body);
     update();
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
     return () => {
       cancelAnimationFrame(raf);
-      removeEventListener("scroll", onScroll);
-      removeEventListener("resize", onScroll);
+      ro.disconnect();
+      removeEventListener("scroll", schedule);
+      removeEventListener("resize", schedule);
     };
   }, []);
 
