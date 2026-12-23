@@ -104,6 +104,7 @@ export default function SelectedWork() {
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<Project | null>(null);
+  const deck = useWorkDeck();
 
   const categories = useMemo(() => ["All", ...Array.from(new Set(projects.map(categoryOf)))], []);
 
@@ -167,9 +168,9 @@ export default function SelectedWork() {
           </button>
         </div>
       ) : (
-        <div className="mt-16 flex flex-col gap-20 md:gap-28">
+        <div ref={deck} className="mt-16 flex flex-col gap-20 md:gap-28">
           {visible.map((project, i) => (
-            <article key={project.title} className="pop-in grid items-center gap-8 md:grid-cols-12 md:gap-12">
+            <article key={project.title} className="work-card grid items-center gap-8 md:grid-cols-12 md:gap-12">
               <button
                 type="button"
                 data-tilt
