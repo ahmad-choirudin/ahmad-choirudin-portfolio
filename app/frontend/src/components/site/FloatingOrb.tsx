@@ -31,7 +31,7 @@ export default function FloatingOrb() {
 
       const smallSize = innerWidth >= 900 ? 192 : 128;
       const travel = innerWidth - smallSize - 16;
-      const smallX = 8 + travel * (0.5 + 0.5 * Math.cos(y / 600)) + smallSize / 2;
+      const smallX = 8 + travel * ((w) => (innerWidth >= 900 ? w : w + (1 - w) * clamp(1 + (y - max) / (innerHeight * 0.6))))(0.5 + 0.5 * Math.cos(y / 600)) + smallSize / 2;
       const smallY = innerHeight * (0.1 + 0.4 * clamp(y / innerHeight) + 0.3 * clamp(y / max)) + smallSize / 2;
 
       const mix = (a: number, b: number) => a + (b - a) * p;
