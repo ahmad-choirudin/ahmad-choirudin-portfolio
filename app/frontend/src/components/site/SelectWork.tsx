@@ -176,7 +176,7 @@ export default function SelectedWork() {
                 data-tilt
                 onClick={() => setActive(project)}
                 aria-label={`View details of ${project.title}`}
-                className={`group relative block overflow-hidden rounded-2xl border border-line bg-card text-left transition-colors hover:border-accent/40 md:col-span-7 ${
+                className={`group relative block overflow-hidden rounded-2xl border border-line bg-card text-left transition-colors hover:border-accent/40 md:col-span-7' {
                   i % 2 === 1 ? "md:order-2" : ""
                 }`}
               >
