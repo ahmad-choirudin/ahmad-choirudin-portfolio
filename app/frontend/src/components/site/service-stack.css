@@ -120,3 +120,7 @@
   .stack-tabs, .stack-arrows { display: none; }
   .stack-list { gap: 1rem; }
 }
+
+@media (max-width: 899px) and (min-height: 601px) {
+  .stack-card { top: calc(13rem + var(--n) * .6rem); }
+}
