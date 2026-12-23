@@ -20,3 +20,16 @@
 }
 .rings-canvas { display: block; width: min(100%, 26rem); margin: 0 auto; }
 .rings-panel a { display: inline-flex; gap: .75rem; padding-bottom: .5rem; border-bottom: 1px solid var(--accent); font-size: .9rem; }
+
+.floating-orb__canvas { position: relative; z-index: 1; }
+.orb-tech { position: absolute; inset: 0; }
+.orb-tech__item {
+  position: absolute; left: 50%; top: 50%; opacity: 0;
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .35rem .7rem; border-radius: 999px; white-space: nowrap; font-size: .75rem;
+  border: 1px solid rgb(var(--accent-rgb) / .5); background: rgb(var(--card-rgb) / .9);
+}
+.orb-tech__item svg { width: 1em; height: 1em; }
+
+.orb-tech__item { padding: .55rem; }
+.orb-tech__item svg { width: 1.5rem; height: 1.5rem; }
