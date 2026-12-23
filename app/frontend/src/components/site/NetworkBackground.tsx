@@ -1,10 +1,13 @@
 import { useEffect, useRef } from "react";
 
-// [jari-jari orbit (bagian dari radius terluar), ukuran planet, kecepatan, sudut awal]
-const PLANETS = [
-  [0.14, 2, 0.5, 0.4], [0.22, 3, 0.37, 2.1], [0.32, 3.4, 0.3, 4.0], [0.43, 2.6, 0.24, 5.3],
-  [0.58, 7, 0.13, 1.2], [0.73, 6, 0.1, 3.3], [0.87, 4.5, 0.07, 0.1], [1, 4.2, 0.055, 2.7],
-];
+// posisi (0-1), ukuran, kecepatan kelip, fase
+const STARS = Array.from({ length: 90 }, () => ({
+  x: Math.random(),
+  y: Math.random(),
+  r: 0.6 + Math.random() * 1.4,
+  speed: 0.001 + Math.random() * 0.002,
+  phase: Math.random() * Math.PI * 2,
+}));
 
 export default function NetworkBackground() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -20,45 +23,13 @@ export default function NetworkBackground() {
     let raf = 0;
 
     const draw = (t: number) => {
-      const color = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#f4f4f4";
-      const cx = width * 0.7;
-      const cy = height * 0.35;
-      const max = Math.max(width * 0.75, 340);
-
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = ctx.strokeStyle = color;
-
-      const circle = (x: number, y: number, r: number, alpha: number) => {
-        ctx.globalAlpha = alpha;
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#f4f4f4";
+      STARS.forEach((s) => {
+        ctx.globalAlpha = 0.15 + 0.85 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase)) ** 2;
         ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.arc(s.x * width, s.y * height, s.r, 0, Math.PI * 2);
         ctx.fill();
-      };
-
-      [34, 22].forEach((r) => circle(cx, cy, r, 0.08));
-      circle(cx, cy, 12, 0.9);
-
-      PLANETS.forEach(([orbit, size, speed, start], i) => {
-        const rx = orbit * max;
-        const ry = rx * 0.42;
-        ctx.globalAlpha = 0.18;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, rx, ry, -0.25, 0, Math.PI * 2);
-        ctx.stroke();
-
-        const a = start + t * speed * 0.0004;
-        const px = Math.cos(a) * rx;
-        const py = Math.sin(a) * ry;
-        const x = cx + px * Math.cos(-0.25) - py * Math.sin(-0.25);
-        const y = cy + px * Math.sin(-0.25) + py * Math.cos(-0.25);
-        circle(x, y, size, 0.7);
-
-        if (i === 5) {
-          ctx.globalAlpha = 0.5;
-          ctx.beginPath();
-          ctx.ellipse(x, y, size * 2, size * 0.6, -0.4, 0, Math.PI * 2);
-          ctx.stroke();
-        }
       });
       ctx.globalAlpha = 1;
     };
@@ -96,7 +67,5 @@ export default function NetworkBackground() {
     };
   }, []);
 
-  return (
-    <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-60" />
-  );
+  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 h-full w-full" />;
 }

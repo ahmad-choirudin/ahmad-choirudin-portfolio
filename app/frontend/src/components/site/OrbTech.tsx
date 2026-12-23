@@ -33,7 +33,7 @@ export default function OrbTech() {
         const py = (x * Math.sin(tilt) + y * Math.cos(tilt)) * size * spread;
 
         el.style.transform = `translate(-50%, -50%) translate(${px}px, ${py}px) scale(${base * (1 + z * 0.18)})`;
-        el.style.opacity = String((z > 0 ? 1 : 0.4) * (1 - s));
+        el.style.opacity = String((z > 0 ? 1 : 0.75) * (1 - s));
         el.style.zIndex = z > 0 ? "2" : "0";
       });
     };
