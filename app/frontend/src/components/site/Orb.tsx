@@ -1,12 +1,42 @@
 import { useEffect, useRef } from "react";
 
-const COUNT = 420;
+const LAND = [
+  "-168,66 -156,71 -128,70 -95,72 -80,73 -62,60 -55,52 -66,44 -76,38 -81,31 -80,25 -84,30 -97,27 -97,20 -87,21 -88,16 -83,9 -78,8 -85,11 -95,16 -106,23 -114,31 -124,40 -124,48 -135,58 -152,60 -165,55",
+  "-55,60 -43,60 -20,70 -18,80 -35,83 -60,81 -72,78 -55,70",
+  "-78,8 -62,11 -50,0 -35,-6 -39,-15 -48,-26 -58,-38 -65,-45 -68,-55 -75,-50 -72,-30 -70,-18 -81,-5",
+  "-17,15 -17,28 -6,36 10,37 20,32 32,31 43,12 51,12 40,-3 40,-15 33,-27 20,-35 15,-27 12,-15 9,-1 9,5 -8,4",
+  "44,-16 50,-13 48,-25 44,-24",
+  "-10,36 -9,44 -2,43 -5,48 8,54 8,57 5,61 15,69 28,71 45,68 70,73 105,77 140,73 180,69 180,65 160,60 162,54 156,51 155,59 140,54 140,48 128,38 126,34 122,39 118,38 122,30 110,21 108,11 105,9 100,13 104,1 99,8 98,16 92,22 87,21 80,13 77,8 72,20 67,25 57,25 51,30 48,30 56,24 60,22 52,17 43,13 34,28 36,36 27,37 26,40 22,37 19,42 13,45 16,38 8,44 3,43 -2,37",
+  "-5,50 1,51 0,54 -3,59 -6,57 -3,54",
+  "130,31 135,34 141,35 142,40 145,44 141,45 139,37 132,34",
+  "95,6 99,4 106,-3 106,-6 101,-3",
+  "105,-5 109,-5.5 115,-7 115,-9 108,-9 105,-7.5",
+  "109,2 117,7 119,5 117,0 116,-4 110,-3",
+  "119,1 125,2 121,-1 123,-5 119,-6 118,-2",
+  "115,-7.5 127,-7.5 127,-10.5 115,-10",
+  "130,-1 141,-2.5 151,-10 143,-9 138,-8 132,-4",
+  "120,18 123,18 126,7 122,7",
+  "114,-22 122,-17 131,-12 137,-12 136,-16 142,-11 146,-19 153,-26 150,-37 141,-39 135,-33 129,-32 116,-35",
+  "173,-35 178,-38 167,-46 166,-45",
+].map((shape) => shape.split(" ").map((pair) => pair.split(",").map(Number)));
+
+const isLand = (lon: number, lat: number) =>
+  lat < -72 ||
+  LAND.some((shape) =>
+    shape.reduce((inside, [x1, y1], i) => {
+      const [x2, y2] = shape[(i + 1) % shape.length];
+      const crosses = y1 > lat !== y2 > lat && lon < ((x2 - x1) * (lat - y1)) / (y2 - y1) + x1;
+      return crosses ? !inside : inside;
+    }, false),
+  );
+
+const COUNT = 6000;
 const points = Array.from({ length: COUNT }, (_, i) => {
   const y = 1 - (2 * (i + 0.5)) / COUNT;
   const r = Math.sqrt(1 - y * y);
   const a = i * Math.PI * (3 - Math.sqrt(5));
   return [Math.cos(a) * r, y, Math.sin(a) * r] as const;
-});
+}).filter(([x, y, z]) => isLand((Math.atan2(x, z) * 180) / Math.PI, (Math.asin(-y) * 180) / Math.PI));
 
 export default function Orb({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -26,7 +56,7 @@ export default function Orb({ className = "" }: { className?: string }) {
       last = t;
       const c = size / 2;
       const R = size * 0.34;
-      const spin = t * 0.00025 + window.scrollY * 0.002;
+      const spin = -2.06 + t * 0.00025 + window.scrollY * 0.002;
       ctx.clearRect(0, 0, size, size);
 
       const glow = ctx.createRadialGradient(c - R * 0.35, c - R * 0.35, 0, c, c, R);
@@ -41,8 +71,8 @@ export default function Orb({ className = "" }: { className?: string }) {
         const k = 3.2 / (3.2 - z);
         return { x: c + x * R * k, y: c + y * R * k, z, k };
       };
-      const cosT = Math.cos(0.45);
-      const sinT = Math.sin(0.45);
+      const cosT = Math.cos(-0.3);
+      const sinT = Math.sin(-0.3);
       const dots = points.map(([x, y, z]) => {
         const rx = x * Math.cos(spin) + z * Math.sin(spin);
         const rz = z * Math.cos(spin) - x * Math.sin(spin);
@@ -83,11 +113,22 @@ export default function Orb({ className = "" }: { className?: string }) {
       };
 
       drawRings(false);
-      dots.sort((p, q) => p.z - q.z).forEach((p) => {
-        const depth = Math.min(1, Math.max(0, (p.z + 1) / 2));
-        ctx.fillStyle = `rgb(${color} / ${0.08 + depth * depth * 0.9})`;
+      const ocean = ctx.createRadialGradient(c - R * 0.4, c - R * 0.4, 0, c, c, R * 1.05);
+      ocean.addColorStop(0, `rgb(${color} / .18)`);
+      ocean.addColorStop(1, `rgb(${color} / .05)`);
+      ctx.fillStyle = ocean;
+      ctx.strokeStyle = `rgb(${color} / .25)`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(c, c, R * 1.05, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      dots.forEach((p) => {
+        const front = p.z > 0.3;
+        ctx.fillStyle = `rgb(${color} / ${front ? 0.35 + p.z * 0.6 : 0.08})`;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, size * 0.0035 * p.k * p.k * (0.4 + depth), 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, size * 0.0028 * p.k, 0, Math.PI * 2);
         ctx.fill();
       });
       drawRings(true);
