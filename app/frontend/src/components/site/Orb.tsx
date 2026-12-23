@@ -29,54 +29,68 @@ export default function Orb({ className = "" }: { className?: string }) {
       const spin = t * 0.00025 + window.scrollY * 0.002;
       ctx.clearRect(0, 0, size, size);
 
-      const light = document.documentElement.dataset.theme === "light";
-      const ball = (x: number, y: number, r: number, mid: string, edge: string) => {
-        const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.05, x, y, r);
-        g.addColorStop(0, "#ffffff");
-        g.addColorStop(0.35, mid);
-        g.addColorStop(1, edge);
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fill();
-      };
+      const glow = ctx.createRadialGradient(c - R * 0.35, c - R * 0.35, 0, c, c, R);
+      glow.addColorStop(0, `rgb(${color} / .2)`);
+      glow.addColorStop(1, `rgb(${color} / .04)`);
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(c, c, R, 0, Math.PI * 2);
+      ctx.fill();
 
-      const orbit = (front: boolean) => {
-        [-0.45, 0.6].forEach((tilt, i) => {
-          ctx.strokeStyle = `rgb(${color} / ${front ? 0.7 : 0.25})`;
-          ctx.lineWidth = size * (front ? 0.006 : 0.003);
+      const project = (x: number, y: number, z: number) => {
+        const k = 3.2 / (3.2 - z);
+        return { x: c + x * R * k, y: c + y * R * k, z, k };
+      };
+      const cosT = Math.cos(0.45);
+      const sinT = Math.sin(0.45);
+      const dots = points.map(([x, y, z]) => {
+        const rx = x * Math.cos(spin) + z * Math.sin(spin);
+        const rz = z * Math.cos(spin) - x * Math.sin(spin);
+        return project(rx, y * cosT - rz * sinT, y * sinT + rz * cosT);
+      });
+
+      const rings = [-0.45, 0.6].map((tilt, i) => {
+        const at = (a: number) => {
+          const x = Math.cos(a) * 1.3;
+          const y = Math.sin(a) * 0.45;
+          const z = Math.sin(a) * 1.22;
+          return project(x * Math.cos(tilt) - y * Math.sin(tilt), x * Math.sin(tilt) + y * Math.cos(tilt), z);
+        };
+        return {
+          line: Array.from({ length: 73 }, (_, n) => at((n / 72) * Math.PI * 2)),
+          moon: at(spin * (i ? -2.2 : 1.8) + i * 2),
+        };
+      });
+
+      const drawRings = (front: boolean) => {
+        rings.forEach(({ line, moon }) => {
+          ctx.strokeStyle = `rgb(${color} / ${front ? 0.55 : 0.18})`;
+          ctx.lineWidth = front ? 1.6 : 0.8;
           ctx.beginPath();
-          ctx.ellipse(c, c, R * 1.38, R * 0.42, tilt, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2);
+          for (let n = 1; n < line.length; n++) {
+            if ((line[n - 1].z + line[n].z >= 0) !== front) continue;
+            ctx.moveTo(line[n - 1].x, line[n - 1].y);
+            ctx.lineTo(line[n].x, line[n].y);
+          }
           ctx.stroke();
 
-          const a = spin * (i ? -2.2 : 1.8) + i * 2;
-          if (Math.sin(a) >= 0 !== front) return;
-          const ex = Math.cos(a) * R * 1.38;
-          const ey = Math.sin(a) * R * 0.42;
-          ball(
-            c + ex * Math.cos(tilt) - ey * Math.sin(tilt),
-            c + ex * Math.sin(tilt) + ey * Math.cos(tilt),
-            size * 0.028 * (1 + Math.sin(a) * 0.3),
-            light ? "#777777" : "#bbbbbb",
-            "#222222",
-          );
+          if ((moon.z >= 0) !== front) return;
+          ctx.fillStyle = `rgb(${color} / ${front ? 1 : 0.4})`;
+          ctx.beginPath();
+          ctx.arc(moon.x, moon.y, size * 0.014 * moon.k * moon.k, 0, Math.PI * 2);
+          ctx.fill();
         });
       };
 
-      orbit(false);
-      ball(c, c, R, light ? "#8a8a8a" : "#5c5c5c", light ? "#1c1c1c" : "#0c0c0c");
-
-      for (const [x, y, z] of points) {
-        const rx = x * Math.cos(spin) + z * Math.sin(spin);
-        const rz = z * Math.cos(spin) - x * Math.sin(spin);
-        if (rz <= 0) continue;
-        ctx.fillStyle = `rgb(255 255 255 / ${0.1 + rz * 0.6})`;
+      drawRings(false);
+      dots.sort((p, q) => p.z - q.z).forEach((p) => {
+        const depth = Math.min(1, Math.max(0, (p.z + 1) / 2));
+        ctx.fillStyle = `rgb(${color} / ${0.08 + depth * depth * 0.9})`;
         ctx.beginPath();
-        ctx.arc(c + rx * R, c + y * R, size * 0.002 + rz * size * 0.003, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, size * 0.0035 * p.k * p.k * (0.4 + depth), 0, Math.PI * 2);
         ctx.fill();
-      }
-
-      orbit(true);
+      });
+      drawRings(true);
     };
 
     const loop = (t: number) => {
