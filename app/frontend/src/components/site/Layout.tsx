@@ -7,7 +7,6 @@ import CursorLayer from "./CursorLayer";
 import PageTransition from "./PageTransition";
 import SiteFooter from "./SiteFooter";
 import RouteAnnouncer from "./RouteAnnouncer";
-import CommandPalette from "./CommandPalette";
 import FuturisticCursor from "./FuturisticCursor";
 import Konami from "./Konami";
 
@@ -26,7 +25,6 @@ export default function Layout({ children }: { children: ReactNode }) {
       <RouteAnnouncer />
       <CursorLayer />
       <Konami />
-      <CommandPalette />
       <FuturisticCursor />
       <PageTransition />
       <SiteNav />
