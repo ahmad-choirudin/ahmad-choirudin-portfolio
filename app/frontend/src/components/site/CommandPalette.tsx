@@ -11,6 +11,7 @@ export default function CommandPalette() {
   const [q, setQ] = useState("");
   const [idx, setIdx] = useState(0);
   const input = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   const items = useMemo<Item[]>(
     () => [
@@ -44,6 +45,10 @@ export default function CommandPalette() {
 
   useEffect(() => { if (open) input.current?.focus(); }, [open]);
 
+  useEffect(() => {
+    listRef.current?.querySelector('[data-active="true"]')?.scrollIntoView({ block: "nearest" });
+  }, [idx, open, q]);
+
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 p-4 pt-[15vh] backdrop-blur-sm" onClick={close}>
@@ -52,27 +57,31 @@ export default function CommandPalette() {
         aria-modal="true"
         aria-label="Command palette"
         onClick={(e) => e.stopPropagation()}
+        onMouseDown={(e) => { if (e.target !== input.current) e.preventDefault(); }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") close();
+          else if (e.key === "Tab") e.preventDefault(); // fokus tetap di dalam palette
+          else if (e.key === "ArrowDown") { e.preventDefault(); setIdx((i) => Math.max(0, Math.min(i + 1, list.length - 1))); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); setIdx((i) => Math.max(i - 1, 0)); }
+          else if (e.key === "Enter") { e.preventDefault(); choose(list[idx]); }
+        }}
         className="sheet-in w-full max-w-lg overflow-hidden rounded-2xl border border-accent/30 bg-card shadow-[0_0_60px_-15px_rgb(var(--accent-rgb)/0.5)]"
       >
         <input
           ref={input}
           value={q}
           onChange={(e) => { setQ(e.target.value); setIdx(0); }}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") close();
-            else if (e.key === "ArrowDown") { e.preventDefault(); setIdx((i) => Math.min(i + 1, list.length - 1)); }
-            else if (e.key === "ArrowUp") { e.preventDefault(); setIdx((i) => Math.max(i - 1, 0)); }
-            else if (e.key === "Enter") choose(list[idx]);
-          }}
           placeholder="Type a command or search…"
           className="w-full border-b border-line bg-transparent px-5 py-4 font-mono text-sm text-fg outline-none placeholder:text-subtle"
         />
-        <ul className="max-h-[50vh] overflow-y-auto p-2">
+        <ul ref={listRef} className="max-h-[50vh] overflow-y-auto p-2">
           {list.length === 0 && <li className="px-3 py-6 text-center text-sm text-subtle">No results</li>}
           {list.map((i, n) => (
             <li key={i.id}>
               <button
                 type="button"
+                tabIndex={-1}
+                data-active={n === idx}
                 onMouseEnter={() => setIdx(n)}
                 onClick={() => choose(i)}
                 className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm ${
