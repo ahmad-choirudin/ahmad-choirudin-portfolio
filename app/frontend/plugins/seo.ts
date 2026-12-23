@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import type { Plugin } from "vite";
 import {
@@ -18,11 +18,7 @@ import { expertise } from "../src/data/expertise.ts";
 import { experience } from "../src/data/experience.ts";
 import { faq } from "../src/data/faq.ts";
 
-// Plugin build: setelah `vite build`, buat HTML statis per route (work/index.html, about/index.html, ...)
-// dengan title, deskripsi, canonical, OG, dan JSON-LD yang benar, sehingga crawler tanpa JavaScript
-// membaca isi yang tepat. Juga membuat sitemap.xml, llms-full.txt, dan 404.html.
 
-// Semua halaman yang dibuat statis: halaman utama + satu halaman case study per proyek.
 const allRoutes = (): RouteMeta[] => [...Object.values(routes), ...projectRoutes()];
 
 const esc = (s: string) =>
@@ -33,8 +29,6 @@ const jsonLd = (data: Record<string, unknown>) =>
 
 const urlOf = (path: string) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`);
 
-// Mengganti tag yang ada. Jika tag tidak ditemukan, build sengaja gagal supaya perubahan
-// di index.html yang merusak SEO tidak lolos diam-diam.
 function replaceTag(html: string, pattern: RegExp, replacement: string, what: string): string {
   if (!pattern.test(html)) throw new Error(`[seo] tag tidak ditemukan di index.html: ${what}`);
   return html.replace(pattern, () => replacement);
@@ -174,7 +168,6 @@ function pageHtml(base: string, route: RouteMeta): string {
     "twitter:description"
   );
 
-  // Ganti blok Person statis dengan versi yang diperkaya (@id, knowsAbout, sameAs dari data situs).
   html = replaceTag(
     html,
     /<script type="application\/ld\+json">\s*\{\s*"@context": "https:\/\/schema\.org",\s*"@type": "Person"[\s\S]*?<\/script>\n?/,
@@ -208,7 +201,6 @@ function sitemapXml(today: string): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
-// Profil lengkap dalam teks polos untuk AI/LLM. Dibuat dari data yang sama dengan website.
 function llmsFull(): string {
   const lines: string[] = [];
   lines.push(`# ${SITE_NAME}`, "", `> ${PERSON_DESCRIPTION}`, "");
@@ -266,7 +258,9 @@ export function seoPlugin(): Plugin {
       outDir = resolve(config.root, config.build.outDir);
     },
     closeBundle() {
-      const base = readFileSync(resolve(outDir, "index.html"), "utf8");
+      const indexFile = resolve(outDir, "index.html");
+      if (!existsSync(indexFile)) return;
+      const base = readFileSync(indexFile, "utf8");
 
       for (const route of allRoutes()) {
         const file = route.path === "/" ? "index.html" : `${route.path.slice(1)}/index.html`;
