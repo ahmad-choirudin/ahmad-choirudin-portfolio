@@ -24,6 +24,10 @@ export default function Introduction() {
               {t("about3")}
             </p>
           </div>
+
+          <a href="/cv.pdf" download="Ahmad-Choirudin-CV.pdf" className="mt-8 inline-block rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-bg">
+            {t("Download CV")}
+          </a>
         </div>
 
         <div data-reveal className="md:col-span-5">
