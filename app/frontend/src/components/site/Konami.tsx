@@ -8,22 +8,23 @@ export default function Konami() {
   const [fade, setFade] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
 
-  useEffect(() => {
-    let pos = 0;
-    const onKey = (e: KeyboardEvent) => {
-      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-      pos = k === SEQ[pos] ? pos + 1 : k === SEQ[0] ? 1 : 0;
-      if (pos === SEQ.length) { pos = 0; setOn(true); }
+useEffect(() => {
+  let pos = 0;
+  const start = () => {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setOn(true);
+  };
+  const onKey = (e: KeyboardEvent) => {
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  pos = k === SEQ[pos] ? pos + 1 : k === SEQ[0] ? 1 : 0;
+  if (pos === SEQ.length) { pos = 0; start(); }
     };
-    const onEvt = () => setOn(true);
     addEventListener("keydown", onKey);
-    addEventListener("matrix", onEvt);
-    return () => { removeEventListener("keydown", onKey); removeEventListener("matrix", onEvt); };
+    addEventListener("matrix", start);
+    return () => { removeEventListener("keydown", onKey); removeEventListener("matrix", start); };
   }, []);
 
   useEffect(() => {
     if (!on) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setOn(false); return; }
     const c = canvas.current;
     const ctx = c?.getContext("2d");
     if (!c || !ctx) return;
