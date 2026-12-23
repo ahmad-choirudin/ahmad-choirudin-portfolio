@@ -73,7 +73,7 @@
 }
 
 html[data-theme="light"] .page-curtain__name {
-  -webkit-text-stroke-color: #3F6212;
+  -webkit-text-stroke-color: #0A0A0A;
 }
 .page-curtain.is-cover .page-curtain__label {
   animation: curtain-label-in 400ms cubic-bezier(.2, .8, .2, 1) 300ms both;
