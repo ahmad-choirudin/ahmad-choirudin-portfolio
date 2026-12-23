@@ -2,14 +2,13 @@
   position: fixed;
   left: 0;
   top: 0;
-  width: 8rem;
-  z-index: 20;
+  z-index: -1;
   pointer-events: none;
-  opacity: .45;
-  transition: transform .5s ease-out, opacity .4s;
+  opacity: .5;
+  transform: translate3d(0, -100vh, 0);
+  transition: opacity .4s;
 }
 .floating-orb__canvas { display: block; width: 100%; }
-@media (min-width: 900px) { .floating-orb { width: 12rem; } }
 @media (prefers-reduced-motion: reduce) { .floating-orb { display: none; } }
 
 .rings-panel {
