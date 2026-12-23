@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
@@ -64,16 +65,16 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           ref={closeBtn}
           type="button"
           onClick={onClose}
-          aria-label="Close project details"
+          aria-label={t("Close project details")}
           className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full border border-fg/25 bg-bg/70 text-fg backdrop-blur transition-colors hover:border-accent"
         >
           ✕
         </button>
         <img src={project.image} alt={`${project.title} project screenshot`} className="aspect-video w-full object-cover" />
         <div className="p-6 md:p-8">
-          <p className="font-mono text-eyebrow uppercase text-accent">{project.period}</p>
+          <p className="font-mono text-eyebrow uppercase text-accent">{t(project.period)}</p>
           <h3 className="mt-4 font-display text-3xl font-semibold tracking-tight text-fg"><LetterRise text={project.title} /></h3>
-          <p className="mt-4 text-base leading-7 text-muted">{project.text}</p>
+          <p className="mt-4 text-base leading-7 text-muted">{t(project.text)}</p>
           <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tools used">
             {toolsOf(project).map((t) => (
               <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">{t}</li>
@@ -81,16 +82,16 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={`/work/${project.slug}`} className="rounded-full bg-accent px-5 py-3 text-sm font-medium text-bg transition hover:-translate-y-0.5">
-              Full case study
+              {t("Full case study")}
             </a>
             {project.demo && (
               <a href={project.demo} target="_blank" rel="noopener noreferrer" className="rounded-full border border-fg/25 px-5 py-3 text-sm text-fg transition hover:border-accent hover:text-accent">
-                Live Demo ↗
+                {t("Live Demo ↗")}
               </a>
             )}
             {project.github && (
               <a href={project.github} target="_blank" rel="noopener noreferrer" className="rounded-full border border-fg/25 px-5 py-3 text-sm text-fg transition hover:border-accent hover:text-accent">
-                Source Code ↗
+                {t("Source Code ↗")}
               </a>
             )}
           </div>
@@ -142,7 +143,7 @@ export default function SelectedWork() {
                 category === c ? "border-accent text-accent" : "border-fg/15 text-muted hover:text-fg"
               }`}
             >
-              {c}
+              {t(c)}
             </button>
           ))}
         </div>
@@ -150,7 +151,7 @@ export default function SelectedWork() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search projects or tools"
+          placeholder={t("Search projects or tools")}
           aria-label="Search projects"
           className="w-full rounded-full border border-line bg-transparent px-5 py-2.5 text-sm text-fg placeholder:text-subtle focus:border-accent focus:outline-none md:w-72"
         />
@@ -162,9 +163,9 @@ export default function SelectedWork() {
 
       {visible.length === 0 ? (
         <div className="mt-16 rounded-2xl border border-line p-10 text-center">
-          <p className="text-muted">No project matches your search.</p>
+          <p className="text-muted">{t("No project matches your search.")}</p>
           <button type="button" onClick={reset} className="mt-4 rounded-full border border-fg/25 px-5 py-2 text-sm text-fg transition-colors hover:border-accent hover:text-accent">
-            Reset filters
+            {t("Reset filters")}
           </button>
         </div>
       ) : (
@@ -187,7 +188,7 @@ export default function SelectedWork() {
                   className="aspect-video h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                 />
                 <span className="absolute bottom-4 right-4 translate-y-1 rounded-full bg-bg/80 px-3 py-1.5 font-mono text-xs text-fg opacity-0 backdrop-blur transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                  View details
+                  {t("View details")}
                 </span>
               </button>
 
@@ -197,10 +198,10 @@ export default function SelectedWork() {
                     {String(i + 1).padStart(2, "0")} / {String(visible.length).padStart(2, "0")}
                   </span>
                   <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
-                  {project.period}
+                  {t(project.period)}
                 </p>
                 <h3 className="mt-5 font-display text-3xl font-semibold tracking-tight text-fg md:text-4xl"><LetterRise text={project.title} /></h3>
-                <p className="mt-5 line-clamp-4 text-base leading-7 text-muted">{project.text}</p>
+                <p className="mt-5 line-clamp-4 text-base leading-7 text-muted">{t(project.text)}</p>
                 <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tools used">
                   {toolsOf(project).map((t) => (
                     <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">{t}</li>
@@ -211,11 +212,11 @@ export default function SelectedWork() {
                     href={`/work/${project.slug}`}
                     className="rounded-full bg-accent px-5 py-3 text-sm font-medium text-bg transition hover:-translate-y-0.5"
                   >
-                    Case study
+                    {t("Case study")}
                   </a>
                   {project.demo && (
                     <a href={project.demo} target="_blank" rel="noopener noreferrer" className="rounded-full border border-fg/25 px-5 py-3 text-sm text-fg transition hover:border-accent hover:text-accent">
-                      Live Demo ↗
+                      {t("Live Demo ↗")}
                     </a>
                   )}
                 </div>

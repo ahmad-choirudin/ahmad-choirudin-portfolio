@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import { useParams } from "react-router-dom";
 import Section from "@/components/site/Section";
 import LetterRise from "@/components/site/LetterRise";
@@ -43,14 +44,14 @@ export default function ProjectDetail() {
         className="inline-flex items-center gap-2 font-mono text-eyebrow uppercase text-subtle transition-colors hover:text-accent"
       >
         <span aria-hidden="true">←</span>
-        Back to selected work
+        {t("Back to selected work")}
       </a>
 
       {/* Project introduction */}
       <header className="mt-16 max-w-4xl">
         <p className="flex items-center gap-3 font-mono text-eyebrow uppercase text-accent">
           <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
-          Project case study
+          {t("Project case study")}
         </p>
         <h1 className="mt-6 font-display text-display-lg font-semibold tracking-tight text-fg"><LetterRise text={project.title} delay={150} /></h1>
         <div className="mt-9 flex flex-wrap gap-3">
@@ -61,7 +62,7 @@ export default function ProjectDetail() {
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-bg transition hover:-translate-y-0.5"
             >
-              Visit Live Website
+              {t("Visit Live Website")}
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
                 ↗
               </span>
@@ -75,7 +76,7 @@ export default function ProjectDetail() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-fg/25 px-6 py-3.5 text-sm text-fg transition hover:-translate-y-0.5 hover:border-accent hover:text-accent"
             >
-              View Source Code
+              {t("View Source Code")}
               <span aria-hidden="true">↗</span>
             </a>
           )}
@@ -111,7 +112,7 @@ export default function ProjectDetail() {
 
         <div className="sm:col-span-2 md:col-span-3">
           <dt className="font-mono text-eyebrow uppercase tracking-wider text-subtle">
-            Technology Stack
+            {t("Technology Stack")}
           </dt>
 
           <dd>
@@ -139,11 +140,11 @@ export default function ProjectDetail() {
         </p>
 
         <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight text-fg md:text-4xl">
-          About the project
+          {t("About the project")}
         </h2>
 
         <p className="mt-6 text-base leading-8 text-muted">
-          {project.text}
+          {t(project.text)}
         </p>
       </section>
 
@@ -152,11 +153,11 @@ export default function ProjectDetail() {
         <section className="mt-20">
           <div className="max-w-2xl">
             <p className="font-mono text-eyebrow uppercase text-accent">
-              Key highlights
+              {t("Key highlights")}
             </p>
 
             <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight text-fg md:text-4xl">
-              What makes this project stand out
+              {t("What makes this project stand out")}
             </h2>
 
             <p className="mt-5 text-base leading-7 text-muted">
@@ -176,7 +177,7 @@ export default function ProjectDetail() {
                 </span>
 
                 <span className="text-sm leading-7 text-muted transition-colors group-hover:text-fg">
-                  {highlight}
+                  {t(highlight)}
                 </span>
               </li>
             ))}
@@ -188,11 +189,11 @@ export default function ProjectDetail() {
       {project.gallery && project.gallery.length > 0 && (
         <section className="mt-20">
           <p className="font-mono text-eyebrow uppercase text-accent">
-            Visual exploration
+            {t("Visual exploration")}
           </p>
 
           <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight text-fg md:text-4xl">
-            Project gallery
+            {t("Project gallery")}
           </h2>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -231,7 +232,7 @@ export default function ProjectDetail() {
             </span>
 
             <span className="mt-4 block font-display text-xl font-semibold text-fg transition-colors group-hover:text-accent">
-              {prev.title}
+              {t(prev.title)}
             </span>
           </a>
 
@@ -240,11 +241,11 @@ export default function ProjectDetail() {
             className="group rounded-2xl border border-line p-6 text-left transition-colors hover:border-accent/50 md:text-right"
           >
             <span className="font-mono text-eyebrow uppercase text-subtle">
-              Next project →
+              {t("Next project →")}
             </span>
 
             <span className="mt-4 block font-display text-xl font-semibold text-fg transition-colors group-hover:text-accent">
-              {next.title}
+              {t(next.title)}
             </span>
           </a>
         </nav>
