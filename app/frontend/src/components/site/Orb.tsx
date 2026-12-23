@@ -1,7 +1,5 @@
 import { useEffect, useRef } from "react";
 
-// Bola titik 3D dengan cincin orbit. Canvas 2D biasa, tanpa library.
-// Warna mengikuti --accent-rgb (tema gelap & terang), berhenti saat di luar layar.
 const COUNT = 420;
 const points = Array.from({ length: COUNT }, (_, i) => {
   const y = 1 - (2 * (i + 0.5)) / COUNT;
@@ -22,8 +20,10 @@ export default function Orb({ className = "" }: { className?: string }) {
     let size = 0;
     let color = "";
     let raf = 0;
+    let last = 0;
 
     const draw = (t: number) => {
+      last = t;
       const c = size / 2;
       const R = size * 0.34;
       const spin = t * 0.00025 + window.scrollY * 0.002;
@@ -83,7 +83,7 @@ export default function Orb({ className = "" }: { className?: string }) {
       size = canvas.clientWidth;
       canvas.width = canvas.height = size * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw(0);
+      draw(last);
     };
 
     readColor();
@@ -93,7 +93,7 @@ export default function Orb({ className = "" }: { className?: string }) {
     const ro = new ResizeObserver(resize);
     const mo = new MutationObserver(() => {
       readColor();
-      draw(0);
+      draw(last);
     });
     io.observe(canvas);
     ro.observe(canvas);
