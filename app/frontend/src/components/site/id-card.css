@@ -1,0 +1,64 @@
+.tag-drop { width: 15rem; margin: 0 auto; padding-top: 4.5rem; }
+.tag-swing { position: relative; transform-origin: 50% -4.5rem; }
+.tag-strap {
+  position: absolute;
+  bottom: calc(100% + 1.25rem);
+  left: calc(50% - .75rem);
+  width: 1.5rem;
+  height: 100vh;
+  background: linear-gradient(90deg, #111, #333 50%, #111);
+  border-inline: 1px solid rgb(var(--accent-rgb) / .5);
+}
+.tag-clip {
+  position: absolute;
+  bottom: calc(100% - .5rem);
+  left: calc(50% - 1.25rem);
+  width: 2.5rem;
+  height: 1.9rem;
+  border-radius: .5rem;
+  background: linear-gradient(#ddd, #777);
+  z-index: 1;
+}
+.tag-card {
+  display: block;
+  width: 100%;
+  padding: .75rem .75rem 1rem;
+  text-align: center;
+  border: 1px solid rgb(var(--line-rgb) / .18);
+  border-radius: 1.25rem;
+  background: rgb(var(--card-rgb));
+  color: rgb(var(--fg-rgb));
+  box-shadow: 0 30px 50px -20px rgb(0 0 0 / .7);
+  cursor: pointer;
+}
+.tag-card img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: .75rem; }
+.tag-card strong { display: block; margin-top: .75rem; font-size: 1.1rem; }
+.tag-card small { display: block; margin-top: .15rem; font-size: .7rem; color: rgb(var(--muted-rgb)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tag-drop { animation: tag-drop 1.6s .2s both; }
+  .tag-swing { animation: tag-swing 4s 1s ease-in-out both, tag-idle 5s 5s ease-in-out infinite; }
+  @keyframes tag-drop {
+    0% { transform: translateY(-130vh); animation-timing-function: ease-in; }
+    40% { transform: translateY(0); animation-timing-function: ease-out; }
+    55% { transform: translateY(-4.5rem); animation-timing-function: ease-in; }
+    70% { transform: translateY(0); animation-timing-function: ease-out; }
+    82% { transform: translateY(-1.5rem); animation-timing-function: ease-in; }
+    91% { transform: translateY(0); animation-timing-function: ease-out; }
+    96% { transform: translateY(-.4rem); animation-timing-function: ease-in; }
+    100% { transform: translateY(0); }
+  }
+  @keyframes tag-swing {
+    0% { transform: rotate(0); }
+    15% { transform: rotate(7deg); }
+    35% { transform: rotate(-5deg); }
+    55% { transform: rotate(3deg); }
+    75% { transform: rotate(-2deg); }
+    100% { transform: rotate(0); }
+  }
+  @keyframes tag-idle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(1.2deg); }
+    75% { transform: rotate(-1.2deg); }
+  }
+}
