@@ -1,3 +1,4 @@
+import { lang } from "@/i18n";
 import { Fragment, useEffect, useRef, useState } from "react";
 
 type Props = {
@@ -98,7 +99,7 @@ export default function LetterRise({
     <span ref={ref} className={className}>
       <span className="sr-only">{text + accent}</span>
       <span aria-hidden="true">
-        {settled ? (
+        {settled || lang === "ar" || lang === "zh" ? (
           <>
             {text}
             {accent && <span className="text-accent">{accent}</span>}

@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import { useState, type FormEvent } from "react";
 import Section from "./Section";
 import LetterRise from "./LetterRise";
@@ -94,26 +95,26 @@ export default function Contact() {
           <p className="flex items-center gap-3 font-mono text-eyebrow font-medium uppercase text-accent">
             <span className="sec-index tabular-nums text-subtle" aria-hidden="true" />
             <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
-            Get in touch
+            {t("Get in touch")}
           </p>
-          <h2 className="mt-6 font-display text-display-lg font-semibold text-fg"><LetterRise text="Interested in working together? " accent="Let’s talk." delay={150} /></h2>
+          <h2 className="mt-6 font-display text-display-lg font-semibold text-fg"><LetterRise text={t("Interested in working together? ")} accent={t("Let’s talk.")} delay={150} /></h2>
         </div>
 
         <form data-reveal onSubmit={onSubmit} noValidate className="md:col-span-6">
           <label className="block text-sm text-muted">
-            Name
+            {t("Name")}
             <input type="text" name="name" autoComplete="name" value={values.name} onChange={set("name")} className={inputCls} {...err("name")} />
           </label>
           {errors.name && <p id="name-error" role="alert" className="mt-1 text-xs text-danger">{errors.name}</p>}
 
           <label className="mt-5 block text-sm text-muted">
-            Email
+            {t("Email")}
             <input type="email" name="email" autoComplete="email" value={values.email} onChange={set("email")} className={inputCls} {...err("email")} />
           </label>
           {errors.email && <p id="email-error" role="alert" className="mt-1 text-xs text-danger">{errors.email}</p>}
 
           <label className="mt-5 block text-sm text-muted">
-            Message
+            {t("Message")}
             <textarea name="message" rows={5} value={values.message} onChange={set("message")} className={inputCls} {...err("message")} />
           </label>
           {errors.message && <p id="message-error" role="alert" className="mt-1 text-xs text-danger">{errors.message}</p>}
@@ -125,7 +126,7 @@ export default function Contact() {
             disabled={status === "sending"}
             className="group mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 text-sm font-medium text-bg transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
           >
-            {status === "sending" ? "Sending…" : viaWhatsApp ? "Send via WhatsApp" : "Send message"}
+            {status === "sending" ? "Sending…" : viaWhatsApp ? t("Send via WhatsApp") : t("Send message")}
             <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
           </button>
           <p role="status" className={`mt-4 text-sm ${status === "error" ? "text-danger" : "text-muted"}`}>

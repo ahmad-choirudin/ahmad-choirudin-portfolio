@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import { steps } from "@/data/process";
@@ -10,8 +11,8 @@ export default function Process() {
         {steps.map((step, i) => (
           <li key={step.title} data-reveal className="bg-bg p-6 md:p-8">
             <span className="font-mono text-xs tabular-nums text-subtle">{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="mt-6 font-display text-2xl font-semibold text-fg">{step.title}</h3>
-            <p className="mt-3 text-sm leading-6 text-muted">{step.text}</p>
+            <h3 className="mt-6 font-display text-2xl font-semibold text-fg">{t(step.title)}</h3>
+            <p className="mt-3 text-sm leading-6 text-muted">{t(step.text)}</p>
           </li>
         ))}
       </ol>

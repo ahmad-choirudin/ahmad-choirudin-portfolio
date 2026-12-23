@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import LetterRise from "./LetterRise";
 
 type Props = {
@@ -16,14 +17,14 @@ export default function SectionHeading({ numbered = true, eyebrow, title, note, 
       <p className="eyebrow-type flex items-center gap-3 font-mono text-eyebrow font-medium uppercase text-accent">
         {numbered && <span className="sec-index tabular-nums text-subtle" aria-hidden="true" />}
         <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
-        {eyebrow}
+        {t(eyebrow)}
       </p>
 
       <h2 className="mt-5 font-display text-display-md font-semibold text-fg">
-        <LetterRise text={title} delay={250} />
+        <LetterRise text={t(title)} delay={250} />
       </h2>
 
-      {note && <p className="mt-4 max-w-md text-base leading-7 text-muted">{note}</p>}
+      {note && <p className="mt-4 max-w-md text-base leading-7 text-muted">{t(note)}</p>}
     </div>
   );
 }
