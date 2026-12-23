@@ -1,3 +1,4 @@
+import { t, lang } from "@/i18n";
 import { site } from "@/data/site";
 import NetworkBackground from "./NetworkBackground";
 import IdCard from "./IdCard";
@@ -6,12 +7,12 @@ import ScrambleText from "./ScrambleText";
 import LiveHud from "./LiveHud";
 import RoleTyper from "./RoleTyper";
 
-const lines = [
-  "Building at the",
-  "intersection of",
-  "Web3, technology &",
-  "digital communities.",
-];
+const lines = {
+  en: ["Building at the", "intersection of", "Web3, technology &", "community."],
+  id: ["Berkarya di", "persimpangan", "Web3, teknologi &", "komunitas."],
+  zh: ["立足于", "交汇之处", "Web3、技术与", "社区。"],
+  ar: ["أبني عند", "تقاطع", "Web3 والتقنية", "والمجتمع."],
+}[lang];
 
 export default function Hero() {
   return (
@@ -51,9 +52,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-8 max-w-lg text-base leading-7 text-muted md:text-lg md:leading-8">
-            I work across Web3 research, community operations, AI data quality,
-            and frontend development. I contribute to digital ecosystems through
-            research, evaluation, community support, and hands-on projects.
+            {t("I work across Web3 research, community operations, AI data quality, and frontend development. I contribute to digital ecosystems through research, evaluation, community support, and hands-on projects.")}
           </p>
 
           <p className="mt-6 font-mono text-sm text-accent md:text-base">
@@ -66,7 +65,7 @@ export default function Hero() {
               href="/work"
               className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-bg transition hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-10px_rgb(var(--accent-rgb)/0.7)]"
             >
-              Explore My Work
+              {t("Explore My Work")}{" "}
               <span
                 aria-hidden="true"
                 className="shine transition-transform group-hover:translate-x-1"
@@ -79,7 +78,7 @@ export default function Hero() {
               href="/contact"
               className="rounded-full border border-fg/25 px-6 py-3.5 text-sm text-fg transition hover:-translate-y-0.5 hover:border-accent hover:text-accent"
             >
-              Let’s Connect
+              {t("Let’s Connect")}
             </a>
           </div>
 
@@ -88,7 +87,7 @@ export default function Hero() {
               <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
-            Open to remote opportunities
+            {t("Open to remote opportunities")}
           </p>
           <LiveHud />
         </div>

@@ -274,3 +274,6 @@ animation-delay: calc(.2s + var(--l, 0) * .13s), 1.8s;
 main { counter-reset: sec; }
 .sec-index { counter-increment: sec; }
 .sec-index::before { content: counter(sec, decimal-leading-zero); }
+
+[dir="rtl"] [aria-label="Tools and ecosystems I work with"] { direction: ltr; }
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] p { letter-spacing: 0 !important; }

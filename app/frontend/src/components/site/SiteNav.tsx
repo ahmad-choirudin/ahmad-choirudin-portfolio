@@ -1,3 +1,4 @@
+import { t, lang, LANGS, setLang } from "@/i18n";
 import { useEffect, useState } from "react";
 import { site } from "@/data/site";
 import { usePath } from "@/router";
@@ -46,12 +47,15 @@ export default function SiteNav() {
               aria-current={isActive(n.to) ? "page" : undefined}
               className={`transition-colors hover:text-accent ${isActive(n.to) ? "text-accent" : "text-muted"}`}
             >
-              {n.label}
+              {t(n.label)}
             </a>
           ))}
         </nav>
 
         <div className="flex items-center gap-3">
+          <select aria-label="Language" value={lang} onChange={(e) => setLang(e.target.value)} className="h-10 rounded-full border border-line bg-bg px-2 text-xs text-fg">
+            {Object.entries(LANGS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
           <ThemeToggle />
           <div className="hidden sm:block">
             <Magnetic>
@@ -59,7 +63,7 @@ export default function SiteNav() {
                 href="/contact"
                 className="rounded-full border border-accent px-4 py-2 text-xs text-accent transition-colors hover:bg-accent hover:text-bg"
               >
-                Let’s Connect
+                {t("Let’s Connect")}
               </a>
             </Magnetic>
           </div>
@@ -103,7 +107,7 @@ export default function SiteNav() {
                   }`}
                 >
                   <span className="font-sans text-xs tabular-nums text-subtle">{String(i + 1).padStart(2, "0")}</span>
-                  {n.label}
+                  {t(n.label)}
                 </a>
               ))}
             </nav>
@@ -112,7 +116,7 @@ export default function SiteNav() {
               onClick={() => setOpen(false)}
               className="rounded-full bg-accent px-5 py-4 text-center text-sm font-medium text-bg"
             >
-              Let’s Connect
+              {t("Let’s Connect")}
             </a>
           </Container>
         </div>
