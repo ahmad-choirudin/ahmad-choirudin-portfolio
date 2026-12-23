@@ -3,6 +3,7 @@ import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import LetterRise from "./LetterRise";
 import { projects } from "@/data/projects";
+import { useWorkDeck } from "@/hooks/useWorkDeck";
 
 type Project = (typeof projects)[number];
 
