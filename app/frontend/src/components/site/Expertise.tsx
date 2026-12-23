@@ -1,9 +1,19 @@
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
-import { Hexagon, Network, Users, Code2, Bot, FileText, type LucideIcon } from "lucide-react";
+import {
+  HexagonIcon, NetworkIcon, UsersIcon, CodeIcon, RobotIcon, FileTextIcon,
+  type Icon as PhosphorIcon,
+} from "@phosphor-icons/react";
 import { expertise, type IconName } from "@/data/expertise";
 
-const icons: Record<IconName, LucideIcon> = { Hexagon, Network, Users, Code2, Bot, FileText };
+const icons: Record<IconName, PhosphorIcon> = {
+  Hexagon: HexagonIcon,
+  Network: NetworkIcon,
+  Users: UsersIcon,
+  Code2: CodeIcon,
+  Bot: RobotIcon,
+  FileText: FileTextIcon,
+};
 
 export default function Expertise() {
   return (

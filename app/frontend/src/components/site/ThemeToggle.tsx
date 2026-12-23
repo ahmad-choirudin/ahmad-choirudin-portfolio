@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { MoonIcon, SunIcon } from "@phosphor-icons/react";
 
 type Theme = "dark" | "light";
 const current = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
@@ -33,7 +33,7 @@ export default function ThemeToggle() {
       aria-label={`Switch to ${next} theme`}
       className="grid h-10 w-10 place-items-center rounded-full border border-line text-fg transition-colors hover:border-accent"
     >
-      {theme === "dark" ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+      {theme === "dark" ? <SunIcon size={16} aria-hidden="true" /> : <MoonIcon size={16} aria-hidden="true" />}
     </button>
   );
 }
