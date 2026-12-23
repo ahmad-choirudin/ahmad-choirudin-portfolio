@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
-import Orb from "./Orb";
 import { services } from "@/data/services";
 import "./service-stack.css";
 
@@ -46,7 +45,6 @@ export default function ServiceStack() {
 
       <div className="stack">
         <div className="stack-side">
-          <Orb className="stack-orb" />
           <div className="stack-tabs" role="group" aria-label="Choose a service">
             {services.map((s, i) => (
               <button key={s.tab} type="button" onClick={() => goTo(i)} aria-pressed={active === i}>
