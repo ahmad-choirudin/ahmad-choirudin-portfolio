@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import StatsCounter from "./StatsCounter";
@@ -11,24 +12,16 @@ export default function Introduction() {
           <SectionHeading eyebrow="About" title="About Me" />
 
           <p className="mt-8 text-xl leading-8 text-fg md:text-2xl md:leading-9">
-            I’m Ahmad Choirudin, a digital professional from Indonesia with
-            experience across Web3 research, community operations, and AI data
-            projects.
+            {t("about1")}
           </p>
 
           <div className="mt-6 space-y-5 text-base leading-7 text-muted">
             <p>
-              My work includes blockchain ecosystem research, online community
-              moderation, AI evaluation, and data annotation. I’m also building
-              practical frontend projects to strengthen my skills in creating
-              modern web experiences.
+              {t("about2")}
             </p>
 
             <p>
-              I value clear communication, attention to detail, and continuous
-              learning. I’m interested in contributing to remote teams working
-              on digital products, emerging technologies, and online
-              communities.
+              {t("about3")}
             </p>
           </div>
         </div>

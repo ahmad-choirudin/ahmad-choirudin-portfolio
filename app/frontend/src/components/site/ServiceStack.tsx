@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import { useEffect, useRef, useState } from "react";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
@@ -59,7 +60,7 @@ export default function ServiceStack() {
           </div>
           <div className="stack-arrows">
             <button type="button" onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Previous service">←</button>
-            <span>Scroll or choose a service</span>
+            <span>{t("Scroll or choose a service")}</span>
             <button type="button" onClick={() => goTo(active + 1)} disabled={active === services.length - 1} aria-label="Next service">→</button>
           </div>
         </div>
@@ -67,14 +68,14 @@ export default function ServiceStack() {
         <ol ref={list} className="stack-list">
           {services.map((s, i) => (
             <li key={s.tab} className="stack-card" style={{ "--n": i } as React.CSSProperties}>
-              <p className="stack-label">{s.label}</p>
-              <h3>{s.title}</h3>
+              <p className="stack-label">{t(s.label)}</p>
+              <h3>{t(s.title)}</h3>
               <ul>
                 {s.items.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>{t(item)}</li>
                 ))}
               </ul>
-              <a href={s.href}>{s.cta} <span aria-hidden="true">↗</span></a>
+              <a href={s.href}>{t(s.cta)} <span aria-hidden="true">↗</span></a>
             </li>
           ))}
         </ol>

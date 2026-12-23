@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import {
@@ -39,9 +40,9 @@ export default function Expertise() {
                   </span>
                 </div>
                 <h3 className="mt-8 font-display text-xl font-semibold tracking-tight text-fg">
-                  {e.name}
+                  {t(e.name)}
                 </h3>
-                <p className="mt-2 text-sm text-muted">{e.level}</p>
+                <p className="mt-2 text-sm text-muted">{t(e.level)}</p>
               </div>
             </li>
           );
