@@ -20,11 +20,6 @@ export default function Hero() {
     <section className="relative isolate flex min-h-[88svh] items-center overflow-hidden pt-16">
       <NetworkBackground />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-1/4 -z-10 h-[28rem] w-[28rem] rounded-full bg-accent/10 blur-3xl"
-      />
-
       <Container className="relative flow-root pb-16 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-12">
         <div className="hero-tag">
           <IdCard />

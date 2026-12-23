@@ -33,3 +33,11 @@
 
 .orb-tech__item { padding: .55rem; }
 .orb-tech__item svg { width: 1.5rem; height: 1.5rem; }
+
+/* logo terang */
+.floating-orb { opacity: 1; }
+.floating-orb__canvas { opacity: .5; }
+.orb-tech__item { color: rgb(var(--fg-rgb)); border-color: rgb(var(--accent-rgb) / .8); box-shadow: 0 0 12px rgb(var(--accent-rgb) / .25); }
+
+/* pendar logo */
+.orb-tech__item { box-shadow: 0 0 12px rgb(var(--accent-rgb) / .25); }
