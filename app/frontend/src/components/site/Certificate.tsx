@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { certificates } from "../../data/certificate";
 import Section from "./Section";
@@ -54,7 +55,7 @@ function Lightbox({ cert, onClose }: { cert: Cert; onClose: () => void }) {
         ref={closeBtn}
         type="button"
         onClick={onClose}
-        aria-label="Close"
+        aria-label={t("Close")}
         className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border border-fg/25 bg-bg/70 text-lg text-fg backdrop-blur transition-colors hover:border-accent hover:text-accent"
       >
         ✕
@@ -77,7 +78,7 @@ function Lightbox({ cert, onClose }: { cert: Cert; onClose: () => void }) {
             rel="noopener noreferrer"
             className="rounded-full border border-fg/25 px-4 py-2 text-sm text-fg transition-colors hover:border-accent hover:text-accent"
           >
-            View Certificate ↗
+            {t("View Certificate ↗")}
           </a>
         </div>
       </div>
@@ -213,7 +214,7 @@ export function Certificate() {
                   aria-label={`View ${c.title} certificate (opens in a new tab)`}
                   className="shrink-0 text-sm text-muted transition-colors hover:text-accent"
                 >
-                  View ↗
+                  {t("View ↗")}
                 </a>
               </li>
             ))}

@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import Section from "@/components/site/Section";
 import { usePageMeta } from "@/usePageMeta";
 import { routes } from "@/config/seo";
@@ -30,15 +31,15 @@ export default function Legal({ type }: { type: keyof typeof content }) {
 
   return (
     <Section>
-      <h1 className="font-display text-display-md font-semibold text-fg">{page.title}</h1>
+      <h1 className="font-display text-display-md font-semibold text-fg">{t(page.title)}</h1>
       {page.items.map(([heading, text]) => (
         <div key={heading} className="mt-8 max-w-[680px]">
-          <h2 className="font-display text-xl font-semibold text-fg">{heading}</h2>
-          <p className="mt-2 text-base leading-7 text-muted">{text}</p>
+          <h2 className="font-display text-xl font-semibold text-fg">{t(heading)}</h2>
+          <p className="mt-2 text-base leading-7 text-muted">{t(text)}</p>
         </div>
       ))}
       <p className="mt-8 text-base leading-7 text-muted">
-        Questions: <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>
+        {t("Questions:")} <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>
       </p>
     </Section>
   );
