@@ -2,27 +2,25 @@ import { useEffect, useRef } from "react";
 
 type P = [number, number, number];
 
-const PHI = (1 + Math.sqrt(5)) / 2;
-const scale = 1 / Math.hypot(1, PHI);
-const nodes: P[] = [-1, 1].flatMap((a) =>
-  [-PHI, PHI].flatMap((b): P[] => [
-    [0, a * scale, b * scale],
-    [a * scale, b * scale, 0],
-    [b * scale, 0, a * scale],
-  ])
-);
-nodes.push([0, 0, 0]);
-const CENTER = nodes.length - 1;
+const COUNT = 6;
+const HALF = 0.2;
 
-const edges: [number, number][] = [];
-const edgeLength = 2 * scale;
-for (let i = 0; i < CENTER; i++) {
-  for (let j = i + 1; j < CENTER; j++) {
-    const d = Math.hypot(...nodes[i].map((v, k) => v - nodes[j][k]));
-    if (Math.abs(d - edgeLength) < 0.01) edges.push([i, j]);
-  }
-  if (i % 2 === 0) edges.push([i, CENTER]);
-}
+const corners: P[] = Array.from({ length: 8 }, (_, i) => [
+  i & 1 ? HALF : -HALF,
+  i & 2 ? HALF : -HALF,
+  i & 4 ? HALF : -HALF,
+]);
+const faces = [
+  [0, 1, 3, 2],
+  [4, 5, 7, 6],
+  [0, 1, 5, 4],
+  [2, 3, 7, 6],
+  [0, 2, 6, 4],
+  [1, 3, 7, 5],
+];
+
+const turnY = ([x, y, z]: P, a: number): P => [x * Math.cos(a) + z * Math.sin(a), y, z * Math.cos(a) - x * Math.sin(a)];
+const turnX = ([x, y, z]: P, a: number): P => [x, y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)];
 
 export default function Rings({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -40,53 +38,76 @@ export default function Rings({ className = "" }: { className?: string }) {
     let last: { x: number; y: number } | null = null;
 
     const draw = () => {
-      const light = document.documentElement.dataset.theme === "light";
-      const spin = 0.6 + time * 0.0004 + window.scrollY * 0.001 + dragX;
-      const tilt = -0.4 + dragY;
-      const points = nodes.map(([x, y, z]) => {
-        const rx = x * Math.cos(spin) + z * Math.sin(spin);
-        const rz = z * Math.cos(spin) - x * Math.sin(spin);
-        const ry = y * Math.cos(tilt) - rz * Math.sin(tilt);
-        const depth = y * Math.sin(tilt) + rz * Math.cos(tilt);
-        const k = 4 / (4 - depth);
-        return { x: size / 2 + rx * k * size * 0.32, y: size / 2 + ry * k * size * 0.32, z: depth, k };
+      const color = getComputedStyle(document.documentElement).getPropertyValue("--accent-rgb").trim();
+      const spin = 0.4 + time * 0.00035 + window.scrollY * 0.001 + dragX;
+      const tilt = -0.5 + dragY;
+      const project = (p: P) => {
+        const [x, y, z] = turnX(turnY(p, spin), tilt);
+        const k = 4 / (4 - z);
+        return { x: size / 2 + x * k * size * 0.31, y: size / 2 + y * k * size * 0.31, z };
+      };
+      const alpha = (z: number) => 0.25 + Math.min(1, Math.max(0, (z + 1.2) / 2.4)) * 0.7;
+      const line = (from: { x: number; y: number }, to: { x: number; y: number }) => {
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
+      };
+
+      const centers = Array.from({ length: COUNT }, (_, i): P => {
+        const a = (i / COUNT) * Math.PI * 2;
+        return [Math.cos(a), 0, Math.sin(a)];
       });
 
-      const items = [
-        ...edges.map(([a, b]) => ({
-          z: (points[a].z + points[b].z) / 2,
-          paint: () => {
-            const shade = Math.round(90 + ((points[a].z + points[b].z) / 2 + 1) * 60);
-            const width = size * 0.012 * ((points[a].k + points[b].k) / 2);
-            ctx.lineCap = "round";
-            [
-              [width, shade - 40],
-              [width * 0.4, shade + 50],
-            ].forEach(([w, c]) => {
-              ctx.strokeStyle = `rgb(${c} ${c} ${c})`;
-              ctx.lineWidth = w;
+      const items = centers.flatMap((center, i) => {
+        const own = time * 0.0006 + i;
+        const verts = corners.map((v) => {
+          const [x, y, z] = turnX(turnY(v, own), 0.35);
+          return project([center[0] + x, center[1] + y, center[2] + z]);
+        });
+        const next = centers[(i + 1) % COUNT];
+        const between = (f: number): P => [
+          center[0] + (next[0] - center[0]) * f,
+          0,
+          center[2] + (next[2] - center[2]) * f,
+        ];
+        const from = project(between(0.3));
+        const to = project(between(0.7));
+        const packet = project(between(0.3 + ((time * 0.0005 + i * 0.17) % 1) * 0.4));
+
+        const cube = faces.map((face) => {
+          const pts = face.map((n) => verts[n]);
+          const z = pts.reduce((sum, p) => sum + p.z, 0) / 4;
+          return {
+            z,
+            paint: () => {
               ctx.beginPath();
-              ctx.moveTo(points[a].x, points[a].y);
-              ctx.lineTo(points[b].x, points[b].y);
+              pts.forEach((p, n) => (n ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+              ctx.closePath();
+              ctx.fillStyle = `rgb(${color} / ${alpha(z) * 0.1})`;
+              ctx.fill();
+              ctx.strokeStyle = `rgb(${color} / ${alpha(z)})`;
+              ctx.lineWidth = 1.2;
               ctx.stroke();
-            });
-          },
-        })),
-        ...points.map((p, i) => ({
-          z: p.z,
+            },
+          };
+        });
+
+        const link = {
+          z: (from.z + to.z) / 2,
           paint: () => {
-            const r = size * (i === CENTER ? 0.11 : 0.048) * p.k;
-            const g = ctx.createRadialGradient(p.x - r * 0.35, p.y - r * 0.4, r * 0.05, p.x, p.y, r);
-            g.addColorStop(0, "#ffffff");
-            g.addColorStop(0.45, light ? "#777777" : "#b4b4b4");
-            g.addColorStop(1, "#202020");
-            ctx.fillStyle = g;
+            ctx.strokeStyle = `rgb(${color} / ${alpha((from.z + to.z) / 2) * 0.7})`;
+            ctx.lineWidth = 1;
+            line(from, to);
+            ctx.fillStyle = `rgb(${color} / ${alpha(packet.z)})`;
             ctx.beginPath();
-            ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+            ctx.arc(packet.x, packet.y, size * 0.008, 0, Math.PI * 2);
             ctx.fill();
           },
-        })),
-      ];
+        };
+
+        return [...cube, link];
+      });
 
       ctx.clearRect(0, 0, size, size);
       items.sort((a, b) => a.z - b.z).forEach((item) => item.paint());
@@ -112,7 +133,7 @@ export default function Rings({ className = "" }: { className?: string }) {
     const move = (e: PointerEvent) => {
       if (!last) return;
       dragX += (e.clientX - last.x) * 0.01;
-      dragY = Math.max(-1.2, Math.min(1.2, dragY - (e.clientY - last.y) * 0.01));
+      dragY = Math.max(-0.8, Math.min(1.2, dragY - (e.clientY - last.y) * 0.01));
       last = { x: e.clientX, y: e.clientY };
       draw();
     };
