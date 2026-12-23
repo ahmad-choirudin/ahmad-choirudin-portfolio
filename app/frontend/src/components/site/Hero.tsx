@@ -23,8 +23,12 @@ export default function Hero() {
         className="pointer-events-none absolute -right-24 top-1/4 -z-10 h-[28rem] w-[28rem] rounded-full bg-accent/10 blur-3xl"
       />
 
-      <Container className="relative grid items-center gap-10 pb-16 md:grid-cols-[1fr_auto] md:gap-16">
-        <div className="hero-in relative order-2 max-w-3xl pt-0 md:order-1 md:pt-16">
+      <Container className="relative flow-root pb-16 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-12">
+        <div className="hero-tag">
+          <IdCard />
+        </div>
+
+        <div className="hero-in hero-text max-w-3xl">
           <p className="flex items-center gap-3 font-mono text-eyebrow uppercase text-muted">
             <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
             <ScrambleText text={site.role} />
@@ -87,9 +91,6 @@ export default function Hero() {
             Open to remote opportunities
           </p>
           <LiveHud />
-        </div>
-        <div className="order-1 self-start md:order-2 md:w-[18rem]">
-          <IdCard />
         </div>
       </Container>
     </section>
