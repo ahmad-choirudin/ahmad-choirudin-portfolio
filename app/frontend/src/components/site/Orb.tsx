@@ -79,40 +79,6 @@ export default function Orb({ className = "" }: { className?: string }) {
         return project(rx, y * cosT - rz * sinT, y * sinT + rz * cosT);
       });
 
-      const rings = [-0.45, 0.6].map((tilt, i) => {
-        const at = (a: number) => {
-          const x = Math.cos(a) * 1.3;
-          const y = Math.sin(a) * 0.45;
-          const z = Math.sin(a) * 1.22;
-          return project(x * Math.cos(tilt) - y * Math.sin(tilt), x * Math.sin(tilt) + y * Math.cos(tilt), z);
-        };
-        return {
-          line: Array.from({ length: 73 }, (_, n) => at((n / 72) * Math.PI * 2)),
-          moon: at(spin * (i ? -2.2 : 1.8) + i * 2),
-        };
-      });
-
-      const drawRings = (front: boolean) => {
-        rings.forEach(({ line, moon }) => {
-          ctx.strokeStyle = `rgb(${color} / ${front ? 0.55 : 0.18})`;
-          ctx.lineWidth = front ? 1.6 : 0.8;
-          ctx.beginPath();
-          for (let n = 1; n < line.length; n++) {
-            if ((line[n - 1].z + line[n].z >= 0) !== front) continue;
-            ctx.moveTo(line[n - 1].x, line[n - 1].y);
-            ctx.lineTo(line[n].x, line[n].y);
-          }
-          ctx.stroke();
-
-          if ((moon.z >= 0) !== front) return;
-          ctx.fillStyle = `rgb(${color} / ${front ? 1 : 0.4})`;
-          ctx.beginPath();
-          ctx.arc(moon.x, moon.y, size * 0.014 * moon.k * moon.k, 0, Math.PI * 2);
-          ctx.fill();
-        });
-      };
-
-      drawRings(false);
       const ocean = ctx.createRadialGradient(c - R * 0.4, c - R * 0.4, 0, c, c, R * 1.05);
       ocean.addColorStop(0, `rgb(${color} / .18)`);
       ocean.addColorStop(1, `rgb(${color} / .05)`);
@@ -131,7 +97,6 @@ export default function Orb({ className = "" }: { className?: string }) {
         ctx.arc(p.x, p.y, size * 0.0028 * p.k, 0, Math.PI * 2);
         ctx.fill();
       });
-      drawRings(true);
     };
 
     const loop = (t: number) => {

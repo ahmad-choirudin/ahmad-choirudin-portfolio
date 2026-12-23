@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import Orb from "./Orb";
+import OrbTech from "./OrbTech";
 import "./floating.css";
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
@@ -60,6 +61,7 @@ export default function FloatingOrb() {
   return (
     <div ref={ref} className="floating-orb" aria-hidden="true">
       <Orb className="floating-orb__canvas" />
+      <OrbTech />
     </div>
   );
 }
