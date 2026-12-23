@@ -1,12 +1,23 @@
-import { useState } from "react";
 import { site } from "@/data/site";
 import "./id-card.css";
 
 export default function IdCard() {
-  const [run, setRun] = useState(0);
+  const bounce = (el: HTMLElement) => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  el.animate(
+    [
+      { translate: "0 0", rotate: "0deg" },
+      { translate: "0 -2.5rem", rotate: "3deg", offset: 0.25 },
+      { translate: "0 0", rotate: "-2deg", offset: 0.5 },
+      { translate: "0 -.8rem", rotate: "1deg", offset: 0.7 },
+      { translate: "0 0", rotate: "0deg" },
+    ],
+    { duration: 800, easing: "ease-in-out" },
+  );
+};
 
   return (
-    <div key={run} className="tag-drop">
+    <div className="tag-drop">
       <div className="tag-swing">
         <svg className="tag-lanyard" viewBox="0 0 240 900" aria-hidden="true">
           <defs>
@@ -24,7 +35,7 @@ export default function IdCard() {
           <rect x="113" y="855" width="14" height="20" rx="4" fill="url(#tag-metal)" />
           <path d="M115 872 V891 Q115 898 120 898 Q125 898 125 891 V872" fill="none" stroke="url(#tag-metal)" strokeWidth="5" />
         </svg>
-        <button type="button" className="tag-card" onClick={() => setRun(run + 1)} aria-label="Drop the name tag again">
+        <button type="button" className="tag-card" onClick={(e) => bounce(e.currentTarget.parentElement!)} aria-label="Bounce the name tag again">
           <span className="tag-slot" aria-hidden="true" />
           <img src={site.heroImage} alt={site.name} width={1024} height={1280} fetchPriority="high" draggable={false} />
           <strong>{site.name}</strong>
