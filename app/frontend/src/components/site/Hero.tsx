@@ -7,14 +7,15 @@ import ScrambleText from "./ScrambleText";
 import LiveHud from "./LiveHud";
 import RoleTyper from "./RoleTyper";
 
-const lines = {
+const LINES = {
   en: ["Building at the", "intersection of", "Web3, technology &", "community."],
   id: ["Berkarya di", "persimpangan", "Web3, teknologi &", "komunitas."],
   zh: ["立足于", "交汇之处", "Web3、技术与", "社区。"],
   ar: ["أبني عند", "تقاطع", "Web3 والتقنية", "والمجتمع."],
-}[lang];
+};
 
 export default function Hero() {
+  const lines = LINES[lang];
   return (
     <section className="relative isolate flex min-h-[88svh] items-center overflow-hidden pt-16">
       <NetworkBackground />

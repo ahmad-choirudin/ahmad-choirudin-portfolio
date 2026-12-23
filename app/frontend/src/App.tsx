@@ -1,8 +1,9 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useSyncExternalStore } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { RouterProvider } from "@/router";
 import Layout from "@/components/site/Layout";
 import Home from "@/pages/Home";
+import { lang, subscribe } from "@/i18n";
 
 // Halaman selain Home dimuat saat dibutuhkan (code-splitting) supaya bundle awal kecil.
 // Credentials sengaja lazy karena berisi banyak gambar sertifikat.
@@ -15,9 +16,11 @@ const Legal = lazy(() => import("@/pages/Legal"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 export default function App() {
+  // key={current} merender ulang tampilan saat bahasa diganti.
+  const current = useSyncExternalStore(subscribe, () => lang);
   return (
     <RouterProvider>
-      <Layout>
+      <Layout key={current}>
         <Suspense fallback={<div className="min-h-[70svh]" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<Home />} />

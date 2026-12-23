@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import { useEffect, useRef } from "react";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
@@ -54,10 +55,10 @@ export default function Timeline() {
           {experience.map((it) => (
             <li key={it.title} className="tl-item relative pb-12 pl-10 last:pb-0">
               <span className="tl-dot absolute left-0 top-2 h-[15px] w-[15px] rounded-full border-2 border-accent bg-bg" aria-hidden="true" />
-              <p className="font-mono text-xs uppercase tracking-wider text-accent">{it.period}</p>
-              <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-fg md:text-2xl">{it.title}</h3>
-              <p className="mt-1 text-sm text-subtle">{it.org}</p>
-              <p className="mt-3 text-base leading-7 text-muted">{it.text}</p>
+              <p className="font-mono text-xs uppercase tracking-wider text-accent">{t(it.period)}</p>
+              <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-fg md:text-2xl">{t(it.title)}</h3>
+              <p className="mt-1 text-sm text-subtle">{t(it.org)}</p>
+              <p className="mt-3 text-base leading-7 text-muted">{t(it.text)}</p>
               {it.tags && (
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {it.tags.map((t) => (
