@@ -1,23 +1,25 @@
-.tag-drop { width: 15rem; margin: 0 auto; padding-top: 4.5rem; }
-.tag-swing { position: relative; transform-origin: 50% -4.5rem; }
-.tag-strap {
+.tag-drop { width: 15rem; max-width: 100%; margin: 0 auto; padding-top: 5.5rem; }
+.tag-swing { position: relative; transform-origin: 50% -14rem; }
+.tag-lanyard {
   position: absolute;
-  bottom: calc(100% + 1.25rem);
-  left: calc(50% - .75rem);
-  width: 1.5rem;
-  height: 100vh;
-  background: linear-gradient(90deg, #111, #333 50%, #111);
-  border-inline: 1px solid rgb(var(--accent-rgb) / .5);
-}
-.tag-clip {
-  position: absolute;
-  bottom: calc(100% - .5rem);
-  left: calc(50% - 1.25rem);
-  width: 2.5rem;
-  height: 1.9rem;
-  border-radius: .5rem;
-  background: linear-gradient(#ddd, #777);
+  bottom: calc(100% - 1.15rem);
+  left: calc(50% - 120px);
+  width: 240px;
+  height: 900px;
   z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgb(0 0 0 / .5));
+}
+.tag-band { fill: none; stroke: #2b2b2b; stroke-width: 15; }
+.tag-stitch { fill: none; stroke: rgb(var(--accent-rgb) / .45); stroke-width: 1; stroke-dasharray: 5 4; }
+.tag-slot {
+  display: block;
+  width: 3rem;
+  height: .7rem;
+  margin: 0 auto .75rem;
+  border-radius: 999px;
+  background: rgb(var(--bg-rgb));
+  box-shadow: inset 0 2px 3px rgb(0 0 0 / .8), 0 0 0 1px rgb(var(--line-rgb) / .3);
 }
 .tag-card {
   display: block;
@@ -61,4 +63,15 @@
     25% { transform: rotate(1.2deg); }
     75% { transform: rotate(-1.2deg); }
   }
+}
+
+/* HP: kartu berada di belakang judul */
+.hero-tag { position: absolute; inset: 0 0 auto 0; z-index: 0; opacity: .75; }
+.hero-text { position: relative; z-index: 1; margin-top: 17rem; text-shadow: 0 2px 14px rgb(var(--bg-rgb)), 0 0 4px rgb(var(--bg-rgb)); }
+
+/* Desktop: kartu besar di kanan */
+@media (min-width: 768px) {
+  .hero-tag { position: static; order: 2; opacity: 1; width: clamp(18rem, 36vw, 24rem); align-self: start; }
+  .hero-text { order: 1; margin-top: 0; padding-top: 4rem; text-shadow: none; }
+  .tag-drop { width: 100%; max-width: 22rem; padding-top: 7rem; }
 }
