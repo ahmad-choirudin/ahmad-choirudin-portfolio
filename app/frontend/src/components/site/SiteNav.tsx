@@ -3,7 +3,6 @@ import LanguageSwitch from "./LanguageSwitch";
 import { useEffect, useState } from "react";
 import { site } from "@/data/site";
 import { usePath } from "@/router";
-import ScrambleText from "./ScrambleText";
 import Magnetic from "./Magnetic";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
@@ -37,7 +36,7 @@ export default function SiteNav() {
       <Container className="flex items-center justify-between py-4">
         <a href="/" className="flex items-center gap-2 font-medium" onClick={() => setOpen(false)}>
           <Logo className="h-7 w-7" />
-          <span className="whitespace-nowrap text-sm sm:text-base"><span className="brand-name"><ScrambleText text={site.name} /></span></span>
+          <span className="whitespace-nowrap text-sm sm:text-base"><span className="brand-name">{site.name}</span></span>
         </a>
 
         <nav aria-label="Primary" className="hidden gap-8 text-sm md:flex">
