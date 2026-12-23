@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
 import { site } from "@/data/site";
 import NetworkBackground from "./NetworkBackground";
-import ParticlePhoto from "./ParticlePhoto";
+import IdCard from "./IdCard";
 import { Container } from "./Section";
 import ScrambleText from "./ScrambleText";
 import LiveHud from "./LiveHud";
@@ -15,14 +14,6 @@ const lines = [
 ];
 
 export default function Hero() {
-  const [done, setDone] = useState(false);
-  const handleDone = useCallback(() => setDone(true), []);
-
-  useEffect(() => {
-    const timeout = window.setTimeout(() => setDone(true), 5000);
-    return () => window.clearTimeout(timeout);
-  }, []);
-
   return (
     <section className="relative isolate flex min-h-[88svh] items-center overflow-hidden pt-16">
       <NetworkBackground />
@@ -32,38 +23,8 @@ export default function Hero() {
         className="pointer-events-none absolute -right-24 top-1/4 -z-10 h-[28rem] w-[28rem] rounded-full bg-accent/10 blur-3xl"
       />
 
-      <div className="absolute inset-y-0 right-0 w-full md:w-1/2">
-        <div className="hero-photo relative h-full w-full">
-          <img
-            src={site.heroImage}
-            alt="Ahmad Choirudin"
-            width={1024}
-            height={1280}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            draggable={false}
-            className={`h-full w-full object-cover object-[center_20%] transition-opacity duration-700 ${
-              done ? "opacity-70 md:opacity-100" : "opacity-0"
-            }`}
-          />
-
-          <ParticlePhoto
-            src={site.heroImage}
-            onDone={handleDone}
-            className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-700 ${
-              done ? "opacity-0" : "opacity-70 md:opacity-100"
-            }`}
-          />
-        </div>
-
-        <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/70 to-bg/30 md:hidden" />
-        <div className="absolute inset-0 hidden bg-gradient-to-r from-bg via-bg/30 to-transparent md:block md:w-2/3" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg to-transparent" />
-      </div>
-
-      <Container className="relative py-16">
-        <div className="hero-in relative max-w-3xl">
+      <Container className="relative grid items-center gap-10 pb-16 md:grid-cols-[1fr_auto] md:gap-16">
+        <div className="hero-in relative order-2 max-w-3xl pt-0 md:order-1 md:pt-16">
           <p className="flex items-center gap-3 font-mono text-eyebrow uppercase text-muted">
             <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
             <ScrambleText text={site.role} />
@@ -126,6 +87,9 @@ export default function Hero() {
             Open to remote opportunities
           </p>
           <LiveHud />
+        </div>
+        <div className="order-1 self-start md:order-2 md:w-[18rem]">
+          <IdCard />
         </div>
       </Container>
     </section>
