@@ -238,7 +238,7 @@ body::before {
   transform-origin: center top;
 }
 
-@@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .work-card {
     --dir: -1;
     transform-origin: center center;
@@ -249,6 +249,5 @@ body::before {
     filter: brightness(calc(1 - var(--p, 0) * .5));
   }
   .work-card:nth-child(even) { --dir: 1; }
-}
 }
 @media (min-width: 768px) { .work-card { padding: 2rem; } }
