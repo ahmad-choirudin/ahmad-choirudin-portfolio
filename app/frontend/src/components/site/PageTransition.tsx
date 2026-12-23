@@ -3,8 +3,8 @@ import { site } from "@/data/site";
 import { useSetGate } from "@/router";
 
 const COLUMNS = 7;
-const COVER_MS = 800;
-const REVEAL_MS = 780;
+const COVER_MS = 450;
+const REVEAL_MS = 400;
 
 type Phase = "idle" | "cover" | "reveal";
 
