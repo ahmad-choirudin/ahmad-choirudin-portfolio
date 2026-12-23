@@ -57,15 +57,16 @@
 
 .stack-list {
   display: grid;
-  gap: 35vh;
+  gap: 16vh;
   margin-top: 1.5rem;
   padding-bottom: 4rem;
 }
 .stack-card {
   position: sticky;
-  /* di HP: kartu menempel di bawah bola + tab */
   top: calc(24rem + var(--n) * .6rem);
-  min-height: 19rem;
+  min-height: min(28rem, cam(100svh-15rem));
+  overflow: hidden;
+  isolation: isolate;
   padding: 1.5rem;
   border: 1px solid rgb(var(--line-rgb) / .12);
   border-radius: 1.25rem;
