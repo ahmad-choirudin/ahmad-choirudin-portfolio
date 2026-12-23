@@ -250,10 +250,18 @@ body::before {
   box-shadow: 0 -16px 40px -16px rgb(0 0 0 / .6);
   transform-origin: center top;
 }
-@media (prefers-reduced-motion: no-preference) {
+
+@@media (prefers-reduced-motion: no-preference) {
   .work-card {
-    transform: perspective(1200px) rotateX(calc(var(--p, 0) * 9deg)) scale(calc(1 - var(--p, 0) * .1));
-    filter: blur(calc(var(--p, 0) * 6px)) brightness(calc(1 - var(--p, 0) * .5));
+    --dir: -1;
+    transform-origin: center center;
+    transform:
+      perspective(1000px)
+      rotateY(calc(var(--p, 0) * var(--dir) * 70deg))
+      scale(calc(1 - var(--p, 0) * .15));
+    filter: brightness(calc(1 - var(--p, 0) * .5));
   }
+  .work-card:nth-child(even) { --dir: 1; }
+}
 }
 @media (min-width: 768px) { .work-card { padding: 2rem; } }
