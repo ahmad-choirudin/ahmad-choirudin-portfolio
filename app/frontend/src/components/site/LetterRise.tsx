@@ -80,7 +80,8 @@ export default function LetterRise({
                     style={{
                       display: "inline-block",
                       transform: shown ? "none" : "translateY(110%)",
-                      transition: `transform ${DURATION_MS}ms ${EASING} ${delay + i * stagger}ms`,
+                      filter: shown ? "none" : "blur(8px)",
+                      transition: `transform ${DURATION_MS}ms ${EASING} ${delay + i * stagger}ms, filter ${DURATION_MS}ms ease ${delay + i * stagger}ms`,
                     }}
                   >
                     {char}

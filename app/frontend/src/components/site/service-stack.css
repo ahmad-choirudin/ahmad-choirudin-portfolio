@@ -1,0 +1,122 @@
+.stack { margin-top: 2.5rem; }
+
+.stack-side {
+  position: sticky;
+  top: 4.5rem;
+  z-index: 2;
+}
+.stack-orb { display: block; width: 10rem; margin: 0 auto; }
+
+.stack-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid rgb(var(--line-rgb) / .1);
+  border-radius: .75rem;
+  overflow: hidden;
+  background: rgb(var(--bg-rgb) / .8);
+  backdrop-filter: blur(12px);
+}
+.stack-tabs button {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .7rem .6rem;
+  text-align: left;
+  font-size: .75rem;
+  color: rgb(var(--muted-rgb));
+  border-bottom: 2px solid transparent;
+  transition: color .3s, background-color .3s, border-color .3s;
+}
+.stack-tabs small { font-size: .65rem; color: rgb(var(--subtle-rgb)); }
+.stack-tabs button[aria-pressed="true"] {
+  color: rgb(var(--fg-rgb));
+  background: rgb(var(--accent-rgb) / .1);
+  border-bottom-color: var(--accent);
+}
+
+.stack-arrows {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: .75rem;
+  font-size: .65rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgb(var(--subtle-rgb));
+}
+.stack-arrows button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(var(--fg-rgb) / .25);
+  border-radius: 999px;
+  color: rgb(var(--fg-rgb));
+  background: rgb(var(--bg-rgb) / .8);
+}
+.stack-arrows button:disabled { opacity: .35; }
+
+.stack-list {
+  display: grid;
+  gap: 35vh;
+  margin-top: 1.5rem;
+  padding-bottom: 4rem;
+}
+.stack-card {
+  position: sticky;
+  /* di HP: kartu menempel di bawah bola + tab */
+  top: calc(24rem + var(--n) * .6rem);
+  min-height: 19rem;
+  padding: 1.5rem;
+  border: 1px solid rgb(var(--line-rgb) / .12);
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, rgb(var(--accent-rgb) / .09), transparent 55%), rgb(var(--card-rgb) / .9);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 -12px 32px -16px rgb(0 0 0 / .45);
+}
+.stack-label {
+  font-size: .7rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.stack-card h3 {
+  margin-top: .75rem;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.stack-card ul { margin-top: 1rem; display: grid; gap: .5rem; }
+.stack-card ul li { font-size: .9rem; color: rgb(var(--muted-rgb)); }
+.stack-card ul li::before { content: "↗"; margin-right: .6rem; color: var(--accent); }
+.stack-card a {
+  display: inline-flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: .7rem 1.25rem;
+  font-size: .85rem;
+  border: 1px solid rgb(var(--fg-rgb) / .25);
+  border-radius: 999px;
+}
+.stack-card a:hover { border-color: var(--accent); color: var(--accent); }
+
+@media (min-width: 900px) {
+  .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .stack-side { top: 6rem; }
+  .stack-orb { width: min(100%, 24rem); }
+  .stack-list { margin-top: 3rem; }
+  .stack-card { top: calc(7rem + var(--n) * .9rem); padding: 2.25rem; }
+}
+
+/* HP dengan layar pendek: bola dikecilkan supaya kartu tetap bisa menumpuk */
+@media (max-width: 899px) and (max-height: 780px) {
+  .stack-orb { width: 6rem; }
+  .stack-card { top: calc(19rem + var(--n) * .6rem); }
+}
+
+/* Landscape / layar sangat pendek: kartu tidak ditumpuk */
+@media (max-height: 600px) {
+  .stack-side, .stack-card { position: static; }
+  .stack-tabs, .stack-arrows { display: none; }
+  .stack-list { gap: 1rem; }
+}

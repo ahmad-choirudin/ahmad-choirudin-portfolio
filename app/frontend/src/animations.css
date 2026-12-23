@@ -217,3 +217,17 @@ body::before {
   50%  { transform: translate(3px, -1px); text-shadow: -3px 0 rgb(255 0 80 / .7), 3px 0 rgb(0 255 255 / .7); }
   100% { transform: none; text-shadow: none; }
 }
+
+/* Teks & kartu muncul dari blur */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-reveal]:not([data-reveal="words"]) {
+    filter: blur(10px);
+    transition: opacity .7s ease, transform .7s ease, filter .8s ease;
+  }
+  [data-reveal].is-in { filter: none; }
+  [data-reveal="words"] .wd > span {
+    filter: blur(10px);
+    transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .5s ease, filter .8s ease;
+  }
+  [data-reveal="words"].is-in .wd > span { filter: none; }
+}
