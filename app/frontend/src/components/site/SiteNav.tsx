@@ -1,4 +1,5 @@
-import { t, lang, LANGS, setLang } from "@/i18n";
+import { t } from "@/i18n";
+import LanguageSwitch from "./LanguageSwitch";
 import { useEffect, useState } from "react";
 import { site } from "@/data/site";
 import { usePath } from "@/router";
@@ -36,7 +37,7 @@ export default function SiteNav() {
       <Container className="flex items-center justify-between py-4">
         <a href="/" className="flex items-center gap-2 font-medium" onClick={() => setOpen(false)}>
           <Logo className="h-7 w-7" />
-          <ScrambleText text={site.name} />
+          <span className="whitespace-nowrap text-sm sm:text-base"><span className="brand-name"><ScrambleText text={site.name} /></span></span>
         </a>
 
         <nav aria-label="Primary" className="hidden gap-8 text-sm md:flex">
@@ -52,10 +53,8 @@ export default function SiteNav() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <select aria-label="Language" value={lang} onChange={(e) => setLang(e.target.value)} className="h-10 rounded-full border border-line bg-bg px-2 text-xs text-fg">
-            {Object.entries(LANGS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <LanguageSwitch />
           <ThemeToggle />
           <div className="hidden sm:block">
             <Magnetic>
