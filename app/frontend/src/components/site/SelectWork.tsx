@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import LetterRise from "./LetterRise";
+import Rings from "./Rings";
 import { projects } from "@/data/projects";
 import { useWorkDeck } from "@/hooks/useWorkDeck";
 
@@ -101,7 +102,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
   );
 }
 
-export default function SelectedWork() {
+export default function SelectedWork({ rings = false }: { rings?: boolean }) {
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<Project | null>(null);
@@ -124,11 +125,14 @@ export default function SelectedWork() {
 
   return (
     <Section id="work">
-      <SectionHeading
-        eyebrow="Work"
-        title="Selected Work"
-        note="Selected projects across Web3 research, frontend development, and digital products."
-      />
+      <div className="flex items-end justify-between gap-6">
+        <SectionHeading
+          eyebrow="Work"
+          title={rings ? "Built to connect." : "Selected Work"}
+          note="Selected projects across Web3 research, frontend development, and digital products."
+        />
+        {rings && <Rings className="w-24 shrink-0 md:w-44" />}
+      </div>
 
       {showControls && (
       <div className="mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
