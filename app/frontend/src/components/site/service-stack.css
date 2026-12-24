@@ -232,3 +232,11 @@
   border-color: rgb(var(--fg-rgb) / .35);
   box-shadow: 0 -10px 24px rgb(0 0 0 / .35);
 }
+
+/* layar tinggi: kartu terakhir tetap bisa menumpuk */
+@media (min-height: 601px) {
+  .stack-card { top: calc(max(10rem, 100dvh - 74rem) + var(--n) * .6rem); }
+}
+@media (min-width: 900px) and (min-height: 601px) {
+  .stack-card { top: calc(max(12rem, 100dvh - 74rem) + var(--n) * .8rem); }
+}
