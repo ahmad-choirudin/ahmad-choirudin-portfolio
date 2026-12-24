@@ -18,7 +18,7 @@ export default function ProjectDetail() {
 
   usePageMeta(
     project
-      ? projectMeta(project)
+      ? projectMeta(project, t)
       : {
           title: "Page not found — Ahmad Choirudin",
           description: "This page does not exist.",
@@ -31,9 +31,9 @@ export default function ProjectDetail() {
   const next = projects[(index + 1) % projects.length];
 
   const facts = [
-    { label: "Category", value: project.category },
-    { label: "Project Type", value: project.period },
-    ...(project.role ? [{ label: "My Role", value: project.role }] : []),
+    { label: t("Category"), value: t(project.category) },
+    { label: t("Project Type"), value: t(project.period) },
+    ...(project.role ? [{ label: t("My Role"), value: t(project.role) }] : []),
   ];
 
   return (
@@ -87,7 +87,7 @@ export default function ProjectDetail() {
       <figure className="mt-16 overflow-hidden rounded-2xl border border-line bg-card">
         <img
           src={project.image}
-          alt={`${project.title} website preview`}
+          alt={project.title}
           width={1672}
           height={941}
           loading="eager"
@@ -118,7 +118,7 @@ export default function ProjectDetail() {
           <dd>
             <ul
               className="mt-4 flex flex-wrap gap-2"
-              aria-label="Technologies used in this project"
+              aria-label={t("Technologies used in this project")}
             >
               {toolsOf(project.tools).map((tool) => (
                 <li
@@ -136,7 +136,7 @@ export default function ProjectDetail() {
       {/* Project overview */}
       <section className="mt-20 max-w-3xl">
         <p className="font-mono text-eyebrow uppercase text-accent">
-          Overview
+          {t("Overview")}
         </p>
 
         <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight text-fg md:text-4xl">
@@ -161,8 +161,7 @@ export default function ProjectDetail() {
             </h2>
 
             <p className="mt-5 text-base leading-7 text-muted">
-              An overview of the main capabilities, features, and technical
-              aspects of this project.
+              {t("An overview of the main capabilities, features, and technical aspects of this project.")}
             </p>
           </div>
 
@@ -220,7 +219,7 @@ export default function ProjectDetail() {
       {/* Project navigation */}
       {projects.length > 1 && (
         <nav
-          aria-label="Navigate between projects"
+          aria-label={t("Navigate between projects")}
           className="mt-24 grid gap-4 border-t border-line pt-10 md:grid-cols-2"
         >
           <a
@@ -228,7 +227,7 @@ export default function ProjectDetail() {
             className="group rounded-2xl border border-line p-6 transition-colors hover:border-accent/50"
           >
             <span className="font-mono text-eyebrow uppercase text-subtle">
-              ← Previous project
+              {t("← Previous project")}
             </span>
 
             <span className="mt-4 block font-display text-xl font-semibold text-fg transition-colors group-hover:text-accent">
@@ -257,7 +256,7 @@ export default function ProjectDetail() {
           href="/work"
           className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
         >
-          ← Explore all projects
+          {t("← Explore all projects")}
         </a>
       </div>
     </Section>

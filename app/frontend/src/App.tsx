@@ -16,11 +16,11 @@ const Legal = lazy(() => import("@/pages/Legal"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 export default function App() {
-  // key={current} merender ulang tampilan saat bahasa diganti.
+  // key={current} memasang ulang router (basename baru) saat bahasa diganti.
   const current = useSyncExternalStore(subscribe, () => lang);
   return (
-    <RouterProvider>
-      <Layout key={current}>
+    <RouterProvider key={current}>
+      <Layout>
         <Suspense fallback={<div className="min-h-[70svh]" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<Home />} />

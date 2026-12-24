@@ -161,7 +161,7 @@ app/frontend/
 | Projects (each gets a page at `/work/<slug>`) | `src/data/projects.ts` + `public/projects/` |
 | Work experience | `src/data/experience.ts` |
 | Expertise | `src/data/expertise.ts` |
-| Marquee tools | `src/data/tools.ts` |
+| Marquee tools | `src/data/orbIcons.ts` |
 | Process steps | `src/data/process.ts` |
 | FAQ (also injected as JSON-LD at build) | `src/data/faq.ts` |
 | Certificates | `src/data/certificates.json`, then run `npm run certs` |

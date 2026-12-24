@@ -163,7 +163,7 @@ export default function SelectedWork({ rings = false }: { rings?: boolean }) {
 
       )}
 
-      {showControls && <p className="sr-only" role="status">{visible.length} projects shown</p>}
+      {showControls && <p className="sr-only" role="status">{visible.length} {t("projects shown")}</p>}
 
       {visible.length === 0 ? (
         <div className="mt-16 rounded-2xl border border-line p-10 text-center">

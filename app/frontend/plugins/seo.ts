@@ -2,7 +2,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import type { Plugin } from "vite";
 import {
+  projectMeta,
+  LOCALES,
   OG_IMAGE,
+  localePath,
+  type Locale,
   PERSON_DESCRIPTION,
   PERSON_JOB_TITLE,
   SITE_NAME,
@@ -17,9 +21,21 @@ import { projects } from "../src/data/projects.ts";
 import { expertise } from "../src/data/expertise.ts";
 import { experience } from "../src/data/experience.ts";
 import { faq } from "../src/data/faq.ts";
+import id from "../src/locales/id.json" with { type: "json" };
+import zh from "../src/locales/zh.json" with { type: "json" };
+import ar from "../src/locales/ar.json" with { type: "json" };
 
 
 const allRoutes = (): RouteMeta[] => [...Object.values(routes), ...projectRoutes()];
+
+const dict: Record<Locale, Record<string, string>> = { en: {}, id, zh, ar };
+const trOf = (l: Locale) => (key: string) => dict[l][key] ?? key;
+const OG_LOCALE: Record<Locale, string> = { en: "en_US", id: "id_ID", zh: "zh_CN", ar: "ar_AR" };
+
+const alternates = (path: string) =>
+  [...LOCALES.map((l) => [l, l] as const), ["x-default", "en"] as const]
+    .map(([code, l]) => `    <link rel="alternate" hreflang="${code}" href="${urlOf(localePath(l, path))}" />\n`)
+    .join("");
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -50,23 +66,26 @@ const person = () => ({
   sameAs: site.socials.map((s) => s.href),
 });
 
-function extraJsonLd(route: RouteMeta): string {
+function extraJsonLd(route: RouteMeta, l: Locale): string {
+  const tr = trOf(l);
+  const href = (path: string) => urlOf(localePath(l, path));
   const blocks: string[] = [];
 
   blocks.push(
     jsonLd({
       "@type": "WebPage",
-      "@id": `${urlOf(route.path)}#webpage`,
-      url: urlOf(route.path),
-      name: route.title,
-      description: route.description,
+      "@id": `${href(route.path)}#webpage`,
+      url: href(route.path),
+      name: tr(route.title),
+      description: tr(route.description),
+      inLanguage: l,
       isPartOf: { "@type": "WebSite", name: SITE_NAME, url: `${SITE_URL}/` },
       about: { "@id": `${SITE_URL}/#person` },
     })
   );
 
   if (route.path === "/") {
-    blocks.push(jsonLd({ "@type": "WebSite", name: SITE_NAME, url: `${SITE_URL}/`, inLanguage: "en" }));
+    blocks.push(jsonLd({ "@type": "WebSite", name: SITE_NAME, url: `${SITE_URL}/`, inLanguage: [...LOCALES] }));
   } else {
     blocks.push(
       jsonLd({
@@ -75,7 +94,7 @@ function extraJsonLd(route: RouteMeta): string {
           { name: "Home", path: "/" },
           ...(route.crumbs ?? []),
           { name: route.label, path: route.path },
-        ].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: urlOf(c.path) })),
+        ].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: tr(c.name), item: href(c.path) })),
       })
     );
   }
@@ -91,8 +110,8 @@ function extraJsonLd(route: RouteMeta): string {
           item: {
             "@type": "CreativeWork",
             name: p.title,
-            description: p.text,
-            url: urlOf(projectPath(p)),
+            description: tr(p.text),
+            url: href(projectPath(p)),
             sameAs: [p.demo],
             image: `${SITE_URL}${p.image}`,
             creator: { "@id": `${SITE_URL}/#person` },
@@ -108,8 +127,8 @@ function extraJsonLd(route: RouteMeta): string {
       jsonLd({
         "@type": "CreativeWork",
         name: project.title,
-        description: project.text,
-        url: urlOf(route.path),
+        description: tr(project.text),
+        url: href(route.path),
         image: `${SITE_URL}${project.image}`,
         keywords: project.tools,
         genre: project.category,
@@ -125,8 +144,8 @@ function extraJsonLd(route: RouteMeta): string {
         "@type": "FAQPage",
         mainEntity: faq.map((f) => ({
           "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
+          name: tr(f.q),
+          acceptedAnswer: { "@type": "Answer", text: tr(f.a) },
         })),
       })
     );
@@ -135,15 +154,21 @@ function extraJsonLd(route: RouteMeta): string {
   return blocks.join("");
 }
 
-function pageHtml(base: string, route: RouteMeta): string {
-  const url = urlOf(route.path);
-  let html = base;
+function pageHtml(base: string, route: RouteMeta, l: Locale): string {
+  const tr = trOf(l);
+  const url = urlOf(localePath(l, route.path));
+  const project = projects.find((p) => projectPath(p) === route.path);
+  const meta = project ? projectMeta(project, tr) : route;
+  const title = tr(meta.title);
+  const description = tr(meta.description);
+  let html = replaceTag(base, /<html lang="en">/, `<html lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}">`, "html lang");
+  html = replaceTag(html, metaPattern("property", "og:locale"), `<meta property="og:locale" content="${OG_LOCALE[l]}" />`, "og:locale");
 
-  html = replaceTag(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(route.title)}</title>`, "title");
+  html = replaceTag(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`, "title");
   html = replaceTag(
     html,
     metaPattern("name", "description"),
-    `<meta name="description" content="${esc(route.description)}" />`,
+    `<meta name="description" content="${esc(description)}" />`,
     "meta description"
   );
   html = replaceTag(
@@ -152,19 +177,19 @@ function pageHtml(base: string, route: RouteMeta): string {
     `<link rel="canonical" href="${url}" />`,
     "canonical"
   );
-  html = replaceTag(html, metaPattern("property", "og:title"), `<meta property="og:title" content="${esc(route.title)}" />`, "og:title");
+  html = replaceTag(html, metaPattern("property", "og:title"), `<meta property="og:title" content="${esc(title)}" />`, "og:title");
   html = replaceTag(
     html,
     metaPattern("property", "og:description"),
-    `<meta property="og:description" content="${esc(route.description)}" />`,
+    `<meta property="og:description" content="${esc(description)}" />`,
     "og:description"
   );
   html = replaceTag(html, metaPattern("property", "og:url"), `<meta property="og:url" content="${url}" />`, "og:url");
-  html = replaceTag(html, metaPattern("name", "twitter:title"), `<meta name="twitter:title" content="${esc(route.title)}" />`, "twitter:title");
+  html = replaceTag(html, metaPattern("name", "twitter:title"), `<meta name="twitter:title" content="${esc(title)}" />`, "twitter:title");
   html = replaceTag(
     html,
     metaPattern("name", "twitter:description"),
-    `<meta name="twitter:description" content="${esc(route.description)}" />`,
+    `<meta name="twitter:description" content="${esc(description)}" />`,
     "twitter:description"
   );
 
@@ -175,7 +200,7 @@ function pageHtml(base: string, route: RouteMeta): string {
     "JSON-LD Person"
   );
 
-  return replaceTag(html, /<\/head>/, `${extraJsonLd(route)}  </head>`, "</head>");
+  return replaceTag(html, /<\/head>/, `${alternates(route.path)}${extraJsonLd(route, l)}  </head>`, "</head>");
 }
 
 function notFoundHtml(base: string): string {
@@ -193,6 +218,7 @@ function notFoundHtml(base: string): string {
 
 function sitemapXml(today: string): string {
   const urls = allRoutes()
+    .flatMap((r) => LOCALES.map((l) => ({ ...r, path: localePath(l, r.path) })))
     .map(
       (r) =>
         `  <url><loc>${urlOf(r.path)}</loc><lastmod>${today}</lastmod><changefreq>${r.changefreq}</changefreq><priority>${r.priority}</priority></url>`
@@ -263,8 +289,10 @@ export function seoPlugin(): Plugin {
       const base = readFileSync(indexFile, "utf8");
 
       for (const route of allRoutes()) {
-        const file = route.path === "/" ? "index.html" : `${route.path.slice(1)}/index.html`;
-        write(file, pageHtml(base, route));
+        for (const l of LOCALES) {
+          const path = localePath(l, route.path);
+          write(path === "/" ? "index.html" : `${path.slice(1)}/index.html`, pageHtml(base, route, l));
+        }
       }
 
       write("404.html", notFoundHtml(base));
