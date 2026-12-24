@@ -1,0 +1,5 @@
+.curtain { height: calc(var(--h, 100svh) * 2); }
+.curtain-stage { position: sticky; top: var(--top, 0px); z-index: 10; }
+.curtain-bg { position: absolute; inset: 0; z-index: -2; background: var(--bg); }
+.curtain-rest { position: relative; margin-top: calc(var(--h, 100svh) * -1); }
+.curtain .floating-orb { visibility: visible; }
