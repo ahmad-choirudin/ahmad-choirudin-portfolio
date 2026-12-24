@@ -3,3 +3,12 @@
 .curtain-bg { position: absolute; inset: 0; z-index: -2; background: var(--bg); }
 .curtain-rest { position: relative; margin-top: calc(var(--h, 100svh) * -1); }
 .curtain .floating-orb { visibility: visible; }
+
+/* Hero menjauh: mengecil, memudar, dan blur mengikuti scroll (--p: 0 sampai 1). */
+.hero-depth {
+  --q: min(1, calc(var(--p, 0) * 1.4));
+  transform: scale(calc(1 - var(--q) * .45));
+  transform-origin: 50% 0;
+  opacity: calc(1 - var(--q));
+  filter: blur(calc(var(--q) * 8px));
+}
