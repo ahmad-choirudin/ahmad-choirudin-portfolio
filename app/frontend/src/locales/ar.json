@@ -111,7 +111,7 @@
   "AI Data Operations": "عمليات بيانات الذكاء الاصطناعي",
   "Evaluation, annotation & training": "التقييم والوسم والتدريب",
   "Evaluating, annotating, and training AI and LLM outputs across language, coding, and content-quality projects.": "تقييم ووسم وتدريب مخرجات الذكاء الاصطناعي في مشاريع اللغة والبرمجة وجودة المحتوى.",
-  "Frontend Developer": "مطوّر واجهات",
+  "Frontend Developer": "مطوّر واجهات أمامية",
   "Freelance": "عمل حر",
   "Building and maintaining personal and freelance web projects with a focus on responsive frontend development and Web3-related interfaces.": "بناء وصيانة مشاريع ويب شخصية وحرة مع التركيز على الواجهات المتجاوبة وWeb3.",
   "Web3 / Crypto Researcher": "باحث Web3 والعملات المشفرة",
@@ -174,5 +174,15 @@
   "Couldn’t send your message. Please try again or email {email}.": "تعذر إرسال رسالتك. حاول مرة أخرى أو راسلنا على {email}.",
   "Show less": "عرض أقل",
   "View all {n} certificates": "عرض جميع الشهادات ({n})",
-  "This site saves your theme and language choices in your browser.": "يحفظ هذا الموقع اختيارك للمظهر واللغة في متصفحك."
+  "This site saves your theme and language choices in your browser.": "يحفظ هذا الموقع اختيارك للمظهر واللغة في متصفحك.",
+  "Frontend Developer · Indonesia": "مطوّر واجهات أمامية · إندونيسيا",
+  "See the work": "شاهد الأعمال",
+  "Independent Digital Professional · Indonesia": "محترف رقمي مستقل · إندونيسيا",
+  "Certificates earned": "الشهادات المكتسبة",
+  "Projects built": "المشاريع المنجزة",
+  "Years in communities": "سنوات في المجتمعات",
+  "Areas of expertise": "مجالات الخبرة",
+  "Web3 Researcher": "باحث Web3",
+  "Community Operator": "مشغّل مجتمعات",
+  "AI Data Evaluator": "مقيّم بيانات الذكاء الاصطناعي"
 }

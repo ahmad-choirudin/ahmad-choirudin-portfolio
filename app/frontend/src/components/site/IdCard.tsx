@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import { site } from "@/data/site";
 import "./id-card.css";
 
@@ -39,7 +40,7 @@ export default function IdCard() {
           <span className="tag-slot" aria-hidden="true" />
           <img src={site.heroImage} alt={site.name} width={1024} height={1280} fetchPriority="high" draggable={false} />
           <strong>{site.name}</strong>
-          <small>Frontend Developer· Indonesia</small>
+          <small>{t("Frontend Developer · Indonesia")}</small>
         </button>
       </div>
     </div>

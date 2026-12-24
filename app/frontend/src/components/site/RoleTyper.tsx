@@ -1,10 +1,12 @@
+import { t } from "@/i18n";
 import { useEffect, useState } from "react";
 
-const ROLES = ["Web3 Researcher", "Frontend Developer", "Community Operator", "AI Data Evaluator"];
+const KEYS = ["Web3 Researcher", "Frontend Developer", "Community Operator", "AI Data Evaluator"];
 
 type S = { i: number; n: number; del: boolean };
 
 export default function RoleTyper() {
+  const ROLES = KEYS.map((k) => t(k));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const [s, setS] = useState<S>({ i: 0, n: reduced ? ROLES[0].length : 0, del: false });
 
