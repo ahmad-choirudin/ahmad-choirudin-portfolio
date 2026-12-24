@@ -8,10 +8,10 @@ import LiveHud from "./LiveHud";
 import RoleTyper from "./RoleTyper";
 
 const LINES = {
-  en: ["Building at the", "intersection of", "Web3, technology &", "community."],
-  id: ["Berkarya di", "persimpangan", "Web3, teknologi &", "komunitas."],
-  zh: ["立足于", "交汇之处", "Web3、技术与", "社区。"],
-  ar: ["أبني عند", "تقاطع", "Web3 والتقنية", "والمجتمع."],
+  en: ["I research", "Web3 and build", "digital", "products."],
+  id: ["Saya meriset", "Web3 dan", "membangun produk", "digital."],
+  zh: ["我研究", "Web3，", "也打造", "数字产品。"],
+  ar: ["أبحث في", "Web3 وأبني", "منتجات", "رقمية."],
 };
 
 export default function Hero() {
