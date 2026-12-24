@@ -1,4 +1,4 @@
-.tag-drop { width: 15rem; max-width: 100%; margin: 0 auto; padding-top: 5.5rem; }
+.tag-drop { width: 15rem; max-width: 100%; margin: 0 auto; padding-top: 6rem; }
 .tag-swing { position: relative; transform-origin: 50% -14rem; }
 .tag-lanyard {
   position: absolute;
@@ -65,28 +65,7 @@
   }
 }
 
-/* HP: kartu berada di belakang judul */
-.hero-tag { position: absolute; inset: 0 0 auto 0; z-index: 0; opacity: .75; }
-.hero-text { position: relative; z-index: 1; margin-top: 17rem; text-shadow: 0 2px 14px rgb(var(--bg-rgb)), 0 0 4px rgb(var(--bg-rgb)); }
-
-.hero-text a { text-shadow: none; }
-
-/* Desktop: kartu besar di kanan */
-@media (min-width: 768px) {
-  .hero-tag { position: static; order: 2; opacity: 1; width: clamp(18rem, 36vw, 24rem); align-self: start; }
-  .hero-text { order: 1; margin-top: 0; padding-top: 4rem; text-shadow: none; }
-  .tag-drop { width: 100%; max-width: 22rem; padding-top: 7rem; }
-}
-
 @media (max-width: 767px) {
-  .hero-text .ln.acc > span { text-shadow: none; }
-
-  .hero-tag .tag-card strong,
-  .hero-tag .tag-card small { visibility: hidden; }
-
-  /* kartu tetap solid supaya bola tidak tembus; hanya isinya yang diredupkan */
-  .hero-tag { opacity: 1; }
-  .hero-tag .tag-card img { opacity: .55; }
-  .tag-drop { padding-top: 8rem; }
-  .hero-text { margin-top: 19rem; }
+  .tag-drop { width: 12.5rem; padding-top: 3.5rem; }
 }
+
