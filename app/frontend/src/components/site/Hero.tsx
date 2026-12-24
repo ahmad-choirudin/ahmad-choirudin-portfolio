@@ -21,11 +21,11 @@ export default function Hero() {
   return (
     <section className="flex min-h-[calc(100svh-4.5rem)] flex-col justify-center overflow-hidden pt-6 pb-4 md:pt-10 md:pb-12">
       <Container className="flex flex-col items-center text-center">
-        <p className="relative z-10 mb-3 font-hero text-base font-extrabold text-muted md:text-2xl">
+        <p className="relative z-10 mb-3 font-display text-xl font-bold text-muted md:text-3xl">
           {GREETING[lang]}
         </p>
         <h1
-          className="split relative z-10 font-hero text-[clamp(1.875rem,8.5vw,5.25rem)] font-extrabold leading-[1] tracking-tight"
+          className="split relative z-10 font-display text-[clamp(2.25rem,9.5vw,6rem)] font-bold leading-[1] tracking-tight"
           aria-label={lines.join(" ")}
         >
           {lines.map((line, i) => (

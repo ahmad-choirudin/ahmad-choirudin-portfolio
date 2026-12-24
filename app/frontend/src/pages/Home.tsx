@@ -11,6 +11,7 @@ export default function Home() {
   usePageMeta(routes["/"]);
   return (
     <>
+      <div className="home-type">
       <Curtain>
       <Marquee />
       <SelectWork rings />
@@ -18,6 +19,7 @@ export default function Home() {
       <ServiceStack />
       <Contact />
       </Curtain>
+      </div>
     </>
   );
 }
