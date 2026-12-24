@@ -209,3 +209,26 @@
 @media (prefers-reduced-motion: reduce) {
   .stack-card::before { animation: none; }
 }
+
+/* rapikan tumpukan */
+.stack-arrows { display: none; }
+.stack-list { gap: 8vh; margin-top: 1.5rem; }
+.stack-card { min-height: 17rem; padding: 1.5rem; top: calc(10rem + var(--n) * .6rem); }
+.stack-card h3 { font-size: clamp(1.75rem, 5vw, 2.75rem); }
+.stack-card ul { margin-top: 1rem; gap: .5rem; }
+.stack-card ul li { font-size: 1rem; }
+.stack-card a { margin-top: 1.5rem; padding: .7rem 1.25rem; font-size: .9rem; }
+@media (min-width: 900px) {
+  .stack-card { padding: 3rem; top: calc(12rem + var(--n) * .8rem); }
+}
+@media (max-height: 600px) {
+  .stack-card { top: 0; min-height: 0; }
+}
+
+/* tanpa asap, tumpukan lebih jelas */
+.stack-card::before { display: none; }
+.stack-card::after {
+  background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(5% + var(--n) * 3%));
+  border-color: rgb(var(--fg-rgb) / .35);
+  box-shadow: 0 -10px 24px rgb(0 0 0 / .35);
+}
