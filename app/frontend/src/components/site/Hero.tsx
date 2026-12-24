@@ -28,7 +28,7 @@ export default function Hero() {
         <div className="hero-in hero-text max-w-3xl">
           <p className="flex items-center gap-3 font-mono text-eyebrow uppercase text-muted">
             <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
-            <ScrambleText text={site.role} />
+            <ScrambleText text={t(site.role)} />
           </p>
 
           <h1

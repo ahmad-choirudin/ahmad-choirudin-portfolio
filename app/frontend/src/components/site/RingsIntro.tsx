@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import Rings from "./Rings";
@@ -9,7 +10,7 @@ export default function RingsIntro() {
       <div className="rings-panel">
         <SectionHeading eyebrow="Creative Work" title="Built to connect." note="Web3 products, dashboards and marketplaces." />
         <Rings className="rings-canvas" />
-        <a href="#work">See the work <span aria-hidden="true">↓</span></a>
+        <a href="#work">{t("See the work")} <span aria-hidden="true">↓</span></a>
       </div>
     </Section>
   );

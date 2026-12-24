@@ -174,5 +174,15 @@
   "Couldn’t send your message. Please try again or email {email}.": "消息发送失败。请重试或发送邮件至 {email}。",
   "Show less": "收起",
   "View all {n} certificates": "查看全部 {n} 个证书",
-  "This site saves your theme and language choices in your browser.": "本网站会在您的浏览器中保存主题和语言选择。"
+  "This site saves your theme and language choices in your browser.": "本网站会在您的浏览器中保存主题和语言选择。",
+  "Frontend Developer · Indonesia": "前端开发者 · 印度尼西亚",
+  "See the work": "查看作品",
+  "Independent Digital Professional · Indonesia": "独立数字从业者 · 印度尼西亚",
+  "Certificates earned": "获得的证书",
+  "Projects built": "完成的项目",
+  "Years in communities": "社区经验年数",
+  "Areas of expertise": "专业领域",
+  "Web3 Researcher": "Web3 研究员",
+  "Community Operator": "社区运营",
+  "AI Data Evaluator": "AI 数据评估员"
 }

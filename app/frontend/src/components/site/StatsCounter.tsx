@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import { useEffect, useRef, useState } from "react";
 import { certificates } from "../../data/certificate";
 import { projects } from "../../data/projects";
@@ -68,10 +69,10 @@ function Count({ to, suffix = "" }: { to: number; suffix?: string }) {
 
 export default function StatsCounter() {
   const stats = [
-    { to: certificates.length, suffix: "", label: "Certificates earned" },
-    { to: projects.length, suffix: "", label: "Projects built" },
-    { to: YEARS, suffix: "+", label: "Years in communities" },
-    { to: expertise.length, suffix: "", label: "Areas of expertise" },
+    { to: certificates.length, suffix: "", label: t("Certificates earned") },
+    { to: projects.length, suffix: "", label: t("Projects built") },
+    { to: YEARS, suffix: "+", label: t("Years in communities") },
+    { to: expertise.length, suffix: "", label: t("Areas of expertise") },
   ];
 
   return (
