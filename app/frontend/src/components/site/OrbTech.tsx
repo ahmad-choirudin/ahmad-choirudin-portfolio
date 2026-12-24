@@ -1,6 +1,23 @@
 import { useEffect, useRef } from "react";
 import { orbIcons } from "@/data/orbIcons";
 
+// Warna resmi merek. Yang aslinya hitam/putih tidak didaftarkan, jadi ikut warna tema.
+const COLORS: Record<string, string> = {
+  TypeScript: "#3178C6",
+  JavaScript: "#F7DF1E",
+  React: "#61DAFB",
+  "Tailwind CSS": "#06B6D4",
+  "Node.js": "#5FA04E",
+  Laravel: "#FF2D20",
+  PHP: "#777BB4",
+  Python: "#3776AB",
+  PostgreSQL: "#4169E1",
+  MySQL: "#4479A1",
+  Docker: "#2496ED",
+  "Google Gemini": "#8E75B2",
+  n8n: "#EA4B71",
+};
+
 export default function OrbTech() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -45,7 +62,7 @@ export default function OrbTech() {
   return (
     <div ref={ref} className="orb-tech">
       {orbIcons.map((icon) => (
-        <span key={icon.name} className="orb-tech__item">
+        <span key={icon.name} className="orb-tech__item" style={{ color: COLORS[icon.name] }}>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d={icon.path} /></svg>
         </span>
       ))}
