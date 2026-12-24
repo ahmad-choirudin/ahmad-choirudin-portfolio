@@ -14,6 +14,6 @@ export const faq = [
   },
   {
     q: "How can I get in touch?",
-    a: "Use the contact form below, or reach out through LinkedIn, GitHub, X, or Telegram.",
+    a: "Use the contact form above, or reach out through LinkedIn, GitHub, X, or Telegram.",
   },
 ];

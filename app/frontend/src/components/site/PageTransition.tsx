@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { t } from "@/i18n";
 import { site } from "@/data/site";
 import { useSetGate } from "@/router";
 
@@ -11,7 +12,7 @@ type Phase = "idle" | "cover" | "reveal";
 const labelFor = (to: string): string => {
   const pathname = to.split(/[?#]/)[0] || "/";
   const match = site.nav.find((n) => (n.to === "/" ? pathname === "/" : pathname === n.to || pathname.startsWith(`${n.to}/`)));
-  return match?.label ?? "";
+  return match ? t(match.label) : "";
 };
 
 export default function PageTransition() {

@@ -54,14 +54,9 @@ export default function ServiceStack() {
             {services.map((s, i) => (
               <button key={s.tab} type="button" onClick={() => goTo(i)} aria-pressed={active === i}>
                 <small>{String(i + 1).padStart(2, "0")}</small>
-                {s.tab}
+                {t(s.tab)}
               </button>
             ))}
-          </div>
-          <div className="stack-arrows">
-            <button type="button" onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Previous service">←</button>
-            <span>{t("Scroll or choose a service")}</span>
-            <button type="button" onClick={() => goTo(active + 1)} disabled={active === services.length - 1} aria-label="Next service">→</button>
           </div>
         </div>
 

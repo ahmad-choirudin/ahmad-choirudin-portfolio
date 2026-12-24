@@ -4,15 +4,18 @@ import en from "./locales/en.json";
 import id from "./locales/id.json";
 import zh from "./locales/zh.json";
 import ar from "./locales/ar.json";
+import { localeOf, localePath, stripLang } from "./config/seo";
 
 export const LANGS = { en: "EN", id: "ID", zh: "中文", ar: "العربية" } as const;
 export type Lang = keyof typeof LANGS;
 
 const isLang = (v: string | null): v is Lang => !!v && Object.hasOwn(LANGS, v);
 
-// Urutan: ?lang= di URL, lalu pilihan tersimpan, lalu Inggris.
+// Urutan: awalan path (/id, /zh, /ar), ?lang= (tautan lama), lalu pilihan tersimpan, lalu Inggris.
 const read = (): Lang => {
   try {
+    const p = localeOf(location.pathname);
+    if (p) return p;
     const q = new URLSearchParams(location.search).get("lang");
     if (isLang(q)) return q;
     const v = localStorage.getItem("lang");
@@ -39,6 +42,16 @@ const applyDocument = () => {
 };
 applyDocument();
 
+// Samakan URL dengan bahasa aktif, mis. /work -> /id/work.
+const syncUrl = () => {
+  if (typeof location === "undefined") return;
+  const url = new URL(location.href);
+  url.pathname = localePath(lang, stripLang(url.pathname));
+  url.searchParams.delete("lang");
+  if (url.href !== location.href) history.replaceState(history.state, "", url);
+};
+syncUrl();
+
 const listeners = new Set<() => void>();
 export const subscribe = (fn: () => void) => {
   listeners.add(fn);
@@ -52,9 +65,6 @@ export const setLang = (v: Lang) => {
   void i18next.changeLanguage(v);
   applyDocument();
   try { localStorage.setItem("lang", v); } catch { /* abaikan */ }
-  const url = new URL(location.href);
-  if (v === "en") url.searchParams.delete("lang");
-  else url.searchParams.set("lang", v);
-  history.replaceState(history.state, "", url);
+  syncUrl();
   listeners.forEach((fn) => fn());
 };

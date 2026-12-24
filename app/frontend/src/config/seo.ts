@@ -7,6 +7,13 @@ export const PERSON_JOB_TITLE = "Independent Digital Professional";
 export const PERSON_DESCRIPTION =
   "Independent digital professional from Indonesia working across Web3, frontend development, community operations, and AI data.";
 
+export const LOCALES = ["en", "id", "zh", "ar"] as const;
+export type Locale = (typeof LOCALES)[number];
+const PREFIX = /^\/(id|zh|ar)(?=\/|$)/;
+export const localeOf = (pathname: string) => pathname.match(PREFIX)?.[1] as Locale | undefined;
+export const stripLang = (pathname: string) => pathname.replace(PREFIX, "") || "/";
+export const localePath = (l: Locale, path: string) => (l === "en" ? path : path === "/" ? `/${l}` : `/${l}${path}`);
+
 export type RoutePath = "/" | "/work" | "/about" | "/credentials" | "/contact" | "/privacy" | "/terms";
 
 export type RouteMeta = {
@@ -88,19 +95,20 @@ export const routes: Record<RoutePath, RouteMeta> = {
 const clip = (text: string, max = 155) => {
   if (text.length <= max) return text;
   const cut = text.slice(0, max);
-  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+  const space = cut.lastIndexOf(" ");
+  return `${space > 100 ? cut.slice(0, space) : cut}…`;
 };
 
 export const projectPath = (p: Project) => `/work/${p.slug}`;
 
-export const projectMeta = (p: Project): RouteMeta => ({
+export const projectMeta = (p: Project, tr: (key: string) => string = (k) => k): RouteMeta => ({
   path: projectPath(p),
-  title: `${p.title} — Case Study | ${SITE_NAME}`,
-  description: clip(p.text),
+  title: `${tr(p.title)} — ${tr("Case Study")} | ${SITE_NAME}`,
+  description: clip(tr(p.text)),
   label: p.title,
   priority: "0.7",
   changefreq: "monthly",
   crumbs: [{ name: "Work", path: "/work" }],
 });
 
-export const projectRoutes = (): RouteMeta[] => projects.map(projectMeta);
+export const projectRoutes = (): RouteMeta[] => projects.map((p) => projectMeta(p));

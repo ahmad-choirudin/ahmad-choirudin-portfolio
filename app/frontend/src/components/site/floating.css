@@ -4,40 +4,19 @@
   top: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: .5;
   transform: translate3d(0, -100vh, 0);
   transition: opacity .4s;
 }
-.floating-orb__canvas { display: block; width: 100%; }
+.floating-orb__canvas { display: block; position: relative; z-index: 1; width: 100%; opacity: .5; }
 @media (prefers-reduced-motion: reduce) { .floating-orb { display: none; } }
 
-.rings-panel {
-  overflow: hidden;
-  padding: 2rem 1.5rem;
-  border: 1px solid rgb(var(--line-rgb) / .1);
-  border-radius: 1.5rem;
-  background: radial-gradient(circle at 75% 45%, rgb(var(--accent-rgb) / .16), transparent 65%), rgb(var(--card-rgb));
-}
-.rings-canvas { display: block; width: min(100%, 26rem); margin: 0 auto; }
-.rings-panel a { display: inline-flex; gap: .75rem; padding-bottom: .5rem; border-bottom: 1px solid var(--accent); font-size: .9rem; }
-
-.floating-orb__canvas { position: relative; z-index: 1; }
 .orb-tech { position: absolute; inset: 0; }
 .orb-tech__item {
   position: absolute; left: 50%; top: 50%; opacity: 0;
   display: inline-flex; align-items: center; gap: .4rem;
-  padding: .35rem .7rem; border-radius: 999px; white-space: nowrap; font-size: .75rem;
-  border: 1px solid rgb(var(--accent-rgb) / .5); background: rgb(var(--card-rgb) / .9);
+  padding: .55rem; border-radius: 999px; white-space: nowrap; font-size: .75rem;
+  color: rgb(var(--fg-rgb));
+  border: 1px solid rgb(var(--accent-rgb) / .8); background: rgb(var(--card-rgb) / .9);
+  box-shadow: 0 0 12px rgb(var(--accent-rgb) / .25);
 }
-.orb-tech__item svg { width: 1em; height: 1em; }
-
-.orb-tech__item { padding: .55rem; }
 .orb-tech__item svg { width: 1.5rem; height: 1.5rem; }
-
-/* logo terang */
-.floating-orb { opacity: 1; }
-.floating-orb__canvas { opacity: .5; }
-.orb-tech__item { color: rgb(var(--fg-rgb)); border-color: rgb(var(--accent-rgb) / .8); box-shadow: 0 0 12px rgb(var(--accent-rgb) / .25); }
-
-/* pendar logo */
-.orb-tech__item { box-shadow: 0 0 12px rgb(var(--accent-rgb) / .25); }

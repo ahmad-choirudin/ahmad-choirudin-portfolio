@@ -10,6 +10,8 @@ import {
   type RefObject,
 } from "react";
 import { BrowserRouter, useLocation, useNavigate as useRouterNavigate } from "react-router-dom";
+import { lang } from "@/i18n";
+import { localePath, stripLang } from "@/config/seo";
 
 // Lapisan tipis di atas react-router-dom v7. API lama (usePath, useNavigate, useSetGate)
 // dipertahankan supaya komponen yang sudah ada — termasuk PageTransition — tidak perlu diubah.
@@ -45,7 +47,8 @@ function LinkInterceptor() {
       if (url.origin !== window.location.origin) return;
       if (/\.[a-z0-9]+$/i.test(url.pathname)) return;
 
-      if (url.pathname === window.location.pathname) {
+      const path = stripLang(url.pathname);
+      if (path === stripLang(window.location.pathname)) {
         if (url.hash) return;
         e.preventDefault();
         toTop();
@@ -53,7 +56,7 @@ function LinkInterceptor() {
       }
 
       e.preventDefault();
-      const to = url.pathname + url.search + url.hash;
+      const to = path + url.search + url.hash;
       const gate = gateRef.current;
       if (gate) gate(to, () => navigate(to));
       else navigate(to);
@@ -67,9 +70,13 @@ function LinkInterceptor() {
 }
 
 // Scroll ke atas setiap kali halaman berganti (termasuk tombol back/forward).
+// Disimpan di luar komponen supaya ganti bahasa (router dipasang ulang) tidak menggulir ke atas.
+let lastPath = "";
 function ScrollReset() {
   const { pathname } = useLocation();
   useLayoutEffect(() => {
+    if (pathname === lastPath) return;
+    lastPath = pathname;
     toTop();
   }, [pathname]);
   return null;
@@ -83,7 +90,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   const value = useMemo(() => ({ setGate, gateRef }), [setGate]);
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={localePath(lang, "/")}>
       <GateContext.Provider value={value}>
         <LinkInterceptor />
         <ScrollReset />
