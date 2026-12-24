@@ -40,7 +40,7 @@ export default function IdCard() {
         <button type="button" className="tag-card" onClick={bounce} aria-label="Bounce the name tag again">
           <span className="tag-slot" aria-hidden="true" />
           <img src={site.heroImage} alt={site.name} width={1024} height={1280} fetchPriority="high" draggable={false} />
-          <strong>{site.name}</strong>
+          <strong>CUBBIE</strong>
           <small>{t("Frontend Developer · Indonesia")}</small>
         </button>
       </div>
