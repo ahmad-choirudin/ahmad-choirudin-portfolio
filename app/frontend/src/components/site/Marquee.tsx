@@ -11,7 +11,7 @@ export default function Marquee() {
             </svg>
             {t.name}
           </span>
-          <span className="text-accent/60" aria-hidden="true">✳</span>
+          <span className="text-accent/60" aria-hidden="true">○</span>
         </li>
       ))}
     </ul>
