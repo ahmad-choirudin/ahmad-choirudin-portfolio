@@ -3,3 +3,9 @@
 .curtain-bg { position: absolute; inset: 0; z-index: -2; background: var(--bg); }
 .curtain-rest { position: relative; margin-top: calc(var(--h, 100svh) * -1); }
 .curtain .floating-orb { visibility: visible; }
+
+/* Mengikuti scroll (--p): teks dan tombol naik lalu memudar, ID card keluar ke kiri. */
+.curtain .hero-up,
+.curtain .tag-drop { --q: min(1, calc(var(--p, 0) * 1.6)); opacity: calc(1 - var(--q)); }
+.curtain .hero-up { translate: 0 calc(var(--q) * -7rem); }
+.curtain .tag-drop { translate: calc(var(--q) * -100vw) 0; }
