@@ -13,7 +13,7 @@
 .hero-wall .tag-drop { width: 12rem; }
 
 @media (min-width: 1024px) {
-  .hero-wall { height: 32rem; }
+  .hero-wall { min-height: 32rem; }
   .wall { grid-template-columns: repeat(8, 1fr); gap: .75rem; }
   .wall-col:nth-child(n + 5) { display: block; }
   .hero-wall .tag-drop { width: 15rem; }
