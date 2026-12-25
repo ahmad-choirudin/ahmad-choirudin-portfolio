@@ -31,3 +31,12 @@
   .curtain-r .hero-wall { clip-path: inset(0 0 0 50%); translate: calc(var(--e, 0) * 50%) 0; }
   .curtain .hero-wall .tag-drop { --w: min(19rem, calc((100cqh - 9rem) * .8)); }
 }
+
+/* HP: halaman berikutnya membesar dari pojok kiri atas */
+@media (max-width: 899px) {
+  .curtain-l { translate: none; }
+  .curtain-stage {
+    --s: calc(var(--e, 0) * 100%);
+    clip-path: polygon(var(--s) 0, 100% 0, 100% 100%, 0 100%, 0 var(--s), var(--s) var(--s));
+  }
+}
