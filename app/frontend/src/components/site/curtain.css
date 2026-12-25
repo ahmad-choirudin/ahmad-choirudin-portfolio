@@ -1,9 +1,16 @@
 .curtain { height: calc(var(--h, 100svh) * 2); }
 .curtain-stage { position: sticky; top: var(--top, 0px); z-index: 10; display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; pointer-events: none; }
-.curtain-half { grid-area: 1 / 1; position: relative; isolation: isolate; background: var(--bg); pointer-events: auto; }
-.curtain-l { clip-path: inset(0 50% 0 0); translate: calc(var(--e, 0) * -50%) 0; }
-.curtain-r { clip-path: inset(0 0 0 50%); translate: calc(var(--e, 0) * 50%) 0; }
-.curtain-bg { position: absolute; inset: 0; z-index: -1; }
+.curtain-half { grid-area: 1 / 1; position: relative; }
+.curtain-bg { display: none; }
 .curtain-rest { position: relative; margin-top: calc(var(--h, 100svh) * -1); }
-/* Globe melayang baru muncul setelah tirai setengah terbuka. */
+
+/* Di atas paku: naik lalu menghilang */
+.curtain .hero-head { background: var(--bg); translate: 0 calc(var(--e, 0) * -100%); opacity: calc(1 - var(--e, 0)); pointer-events: auto; }
+.curtain-r .hero-head { visibility: hidden; }
+
+/* Dari paku ke bawah: terbelah kiri dan kanan */
+.curtain .hero-wall { background: var(--bg); pointer-events: auto; }
+.curtain-l .hero-wall { clip-path: inset(0 50% 0 0); translate: calc(var(--e, 0) * -50%) 0; }
+.curtain-r .hero-wall { clip-path: inset(0 0 0 50%); translate: calc(var(--e, 0) * 50%) 0; }
+
 .curtain .floating-orb { visibility: visible; filter: opacity(max(0, calc(var(--p, 0) * 2 - 1))); }
