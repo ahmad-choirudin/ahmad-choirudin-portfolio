@@ -4,9 +4,11 @@ import "./home-projects.css";
 
 const TOOLS_LABEL = { en: "technologies used", id: "teknologi yang dipakai", zh: "项技术", ar: "تقنيات مستخدمة" };
 
-export default function HomeProjects() {
+export default function HomeProjects({ intro = true }: { intro?: boolean }) {
+  const Title = intro ? "h2" : "h1";
   return (
     <div className="hp">
+      {intro && (
       <section id="work" className="hp-wall">
         <div className="hp-stage">
         <div className="hp-tilt" aria-hidden="true">
@@ -26,9 +28,10 @@ export default function HomeProjects() {
         </div>
         </div>
       </section>
+      )}
 
       <section id="project-list" className="hp-list">
-        <h2 className="font-display text-display-md">{t("Built to connect.")}</h2>
+        <Title className="font-display text-display-md">{t("Built to connect.")}</Title>
         {projects.map((p, i) => {
           const count = p.tools.split(",").length;
           return (

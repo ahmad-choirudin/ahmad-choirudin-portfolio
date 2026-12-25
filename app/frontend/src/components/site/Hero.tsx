@@ -1,5 +1,6 @@
 import { t, lang } from "@/i18n";
 import IdCard from "./IdCard";
+import StatusPill from "./StatusPill";
 import { Container } from "./Section";
 
 const LINES = {
@@ -35,13 +36,8 @@ export default function Hero() {
           ))}
         </h1>
 
-        <div className="hero-up relative z-10 mt-5 flex flex-wrap justify-center gap-3">
-          <a href="/work" className="rounded-full bg-[#F59E0B] px-6 py-3.5 text-sm font-medium text-black">
-            {t("Explore My Work")}
-          </a>
-          <a href="/contact" className="rounded-full border border-fg/25 bg-bg px-6 py-3.5 text-sm text-fg">
-            {t("Let’s Connect")}
-          </a>
+        <div className="hero-up relative z-10 mt-5 flex justify-center">
+          <StatusPill />
         </div>
 
         <div className="hero-tag w-full overflow-hidden pb-2">
