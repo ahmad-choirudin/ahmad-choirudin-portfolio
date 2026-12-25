@@ -109,3 +109,6 @@
 }
 @media (min-width: 900px) { .stack-card { top: calc(max(12rem, 100dvh - 74rem) + var(--n) * 2rem); } }
 @media (max-height: 600px) { .stack-card { top: 0; } .stack-list { gap: 12vh; } }
+
+/* Tekstur riak: cincin ganda dari sudut kanan bawah */
+.stack-card::before, .stack-card::after { background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 34px, rgb(var(--fg-rgb) / .08) 34px 35px, transparent 35px 41px, rgb(var(--fg-rgb) / .08) 41px 42px, transparent 42px 56px); }
