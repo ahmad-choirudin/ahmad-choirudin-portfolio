@@ -2,7 +2,7 @@ import { t } from "@/i18n";
 import { site } from "@/data/site";
 import "./id-card.css";
 
-export default function IdCard() {
+function Tag({ copy = false }: { copy?: boolean }) {
   const bounce = () => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   // Kedua belahan tirai harus memantul bersamaan.
@@ -37,13 +37,23 @@ export default function IdCard() {
           <rect x="113" y="855" width="14" height="20" rx="4" fill="url(#tag-metal)" />
           <path d="M115 872 V891 Q115 898 120 898 Q125 898 125 891 V872" fill="none" stroke="url(#tag-metal)" strokeWidth="5" />
         </svg>
-        <button type="button" className="tag-card" onClick={bounce} aria-label="Bounce the name tag again">
+        <button type="button" tabIndex={copy ? -1 : undefined} className="tag-card" onClick={bounce} aria-label="Bounce the name tag again">
           <span className="tag-slot" aria-hidden="true" />
           <img src={site.heroImage} alt={site.name} width={1024} height={1280} fetchPriority="high" draggable={false} />
           <strong>CUBBIE</strong>
           <small>{t("Frontend Developer · Indonesia")}</small>
         </button>
       </div>
+    </div>
+  );
+}
+
+// Dua salinan identik: saat digulir, masing-masing hanya menampilkan separuhnya.
+export default function IdCard() {
+  return (
+    <div className="tag-split">
+      <div className="tag-half-l"><Tag /></div>
+      <div className="tag-half-r" aria-hidden="true"><Tag copy /></div>
     </div>
   );
 }
