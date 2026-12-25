@@ -1,25 +1,27 @@
 .hero-wall { position: relative; width: 100%; min-height: 28rem; overflow: hidden; }
-.wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 100%; gap: .5rem; padding: 0 .5rem; }
+.wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 100%; gap: .6rem; padding: 0 .6rem; }
 .wall-col { min-width: 0; overflow: hidden; }
-.wall-col:nth-child(n + 5) { display: none; }
-.folder { margin-bottom: .6rem; opacity: .7; }
+.wall-col:nth-child(n + 4) { display: none; }
+.folder { margin-bottom: .75rem; opacity: .75; }
 .folder-tab {
-  width: 68%; margin-left: auto; padding: .2rem .4rem 0 .9rem; overflow: hidden; white-space: nowrap;
-  font-size: .55rem; text-align: right; background: rgb(var(--line-rgb) / .16);
-  clip-path: polygon(.7rem 0, 100% 0, 100% 100%, 0 100%);
+  width: 68%; margin-left: auto; padding: .3rem .6rem 0 1.2rem; overflow: hidden; white-space: nowrap;
+  font-size: .75rem; text-align: right; background: rgb(var(--line-rgb) / .16);
+  clip-path: polygon(.9rem 0, 100% 0, 100% 100%, 0 100%);
 }
-.folder-body { padding: .35rem; background: rgb(var(--line-rgb) / .16); border-radius: .7rem 0 .7rem .7rem; }
-.folder img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .4rem; }
-.folder-line { width: 55%; height: .25rem; margin: .4rem 0 .15rem; border-radius: 1rem; background: rgb(var(--line-rgb) / .4); }
+.folder-body { padding: .5rem; background: rgb(var(--line-rgb) / .16); border-radius: .9rem 0 .9rem .9rem; }
+.folder img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .5rem; }
+.folder-line { width: 55%; height: .35rem; margin: .5rem 0 .2rem; border-radius: 1rem; background: rgb(var(--line-rgb) / .4); }
 .wall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 75%, rgb(var(--bg-rgb))); }
 .hero-wall .hero-tag { position: relative; width: 16rem; margin: 0 auto; }
-.hero-wall .tag-drop { width: 12rem; padding-top: clamp(5rem, 12svh, 18rem); }
+.hero-wall .tag-drop { width: 13rem; padding-top: clamp(5rem, 12svh, 18rem); }
 
-@media (min-width: 1024px) {
-  .hero-wall { min-height: 32rem; }
-  .wall { grid-template-columns: repeat(8, 1fr); gap: .75rem; }
-  .wall-col:nth-child(n + 5) { display: block; }
-  .hero-wall .tag-drop { width: 15rem; }
+@media (min-width: 900px) {
+  .hero-wall { min-height: 34rem; }
+  .wall { grid-template-columns: repeat(5, 1fr); gap: 1rem; padding: 0 1rem; }
+  .wall-col:nth-child(-n + 5) { display: block; }
+  .wall-col:nth-child(n + 6) { display: none; }
+  .hero-wall .hero-tag { width: 21rem; }
+  .hero-wall .tag-drop { width: 19rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
