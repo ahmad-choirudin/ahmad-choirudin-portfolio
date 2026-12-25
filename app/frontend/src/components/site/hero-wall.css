@@ -1,0 +1,25 @@
+.hero-wall { position: relative; width: 100%; height: 28rem; overflow: hidden; }
+.wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; padding: 0 .5rem; }
+.wall-col { min-width: 0; overflow: hidden; }
+.wall-col:nth-child(n + 5) { display: none; }
+.wall-track img {
+  display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: .5rem;
+  border-radius: .6rem; border: 1px solid rgb(var(--line-rgb) / .15); opacity: .65;
+}
+.wall-track img:nth-child(even) { aspect-ratio: 1; }
+.wall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 75%, rgb(var(--bg-rgb))); }
+.hero-wall .hero-tag { position: relative; width: 16rem; margin: 0 auto; }
+.hero-wall .tag-drop { width: 12rem; }
+
+@media (min-width: 1024px) {
+  .hero-wall { height: 32rem; }
+  .wall { grid-template-columns: repeat(8, 1fr); gap: .75rem; }
+  .wall-col:nth-child(n + 5) { display: block; }
+  .hero-wall .tag-drop { width: 15rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wall-track { animation: wall-drift 40s linear infinite; }
+  .wall-col:nth-child(even) .wall-track { animation-direction: reverse; animation-duration: 52s; }
+  @keyframes wall-drift { to { transform: translateY(-50%); } }
+}
