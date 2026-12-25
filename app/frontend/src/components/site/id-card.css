@@ -69,3 +69,10 @@
   .tag-drop { width: 12.5rem; padding-top: 3.5rem; }
 }
 
+
+/* Belah dua: salinan kanan hanya muncul di dalam tirai. */
+.tag-split { position: relative; }
+.tag-half-r { display: none; position: absolute; inset: 0; }
+.curtain .tag-half-r { display: block; }
+.curtain .tag-half-l { clip-path: inset(-100vh 50% -100vh -100vw); translate: calc(var(--gl, 0px) * -1) 0; }
+.curtain .tag-half-r { clip-path: inset(-100vh -100vw -100vh 50%); translate: var(--gr, 0px) 0; }

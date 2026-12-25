@@ -32,11 +32,17 @@ export default function Curtain({ children }: { children: ReactNode }) {
       const box = s.getBoundingClientRect();
       const card = s.querySelector(".tag-card")?.getBoundingClientRect();
       const sw = s.offsetWidth;
-      const cx = card ? card.left + card.width / 2 - box.left : sw / 2;
+      const mid = s.querySelector(".tag-split")?.getBoundingClientRect(); // tidak ikut bergeser
+      const cx = mid ? mid.left + mid.width / 2 - box.left : sw / 2;
       const top0 = card ? card.top - box.top : h * 0.4;
       const bottom0 = card ? card.bottom - box.top : h * 0.8;
       const l = cx * (1 - e), rt = cx + (sw - cx) * e, a = top0 * (1 - e), b = bottom0 + (h - bottom0) * e;
-      s.style.clipPath = p > 0 && p < 1 ? `path(evenodd, "M0 0H${sw}V${h}H0ZM${l} ${a}H${rt}V${b}H${l}Z")` : "";
+      // Separuh ID card mengikuti tepi jendela.
+      w.style.setProperty("--gl", `${cx - l}px`);
+      w.style.setProperty("--gr", `${rt - cx}px`);
+      const k = Math.min(40, (rt - l) / 2, (b - a) / 2); // radius sudut jendela
+      const hole = `M${l + k} ${a}H${rt - k}Q${rt} ${a} ${rt} ${a + k}V${b - k}Q${rt} ${b} ${rt - k} ${b}H${l + k}Q${l} ${b} ${l} ${b - k}V${a + k}Q${l} ${a} ${l + k} ${a}Z`;
+      s.style.clipPath = p > 0 && p < 1 ? `path(evenodd, "M0 0H${sw}V${h}H0Z${hole}")` : "";
       // Tahan section di bawah header selama tirai membuka.
       r.style.transform = p === 1 ? "" : `translateY(${nav + (top - nav) * p - (wy + h)}px)`;
     };
