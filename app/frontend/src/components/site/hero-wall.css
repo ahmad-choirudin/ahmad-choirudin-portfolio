@@ -1,4 +1,5 @@
-.hero-wall { position: relative; width: 100%; height: 28rem; overflow: hidden; }
+.hero-wall { position: relative; width: 100%; min-height: 28rem; overflow: hidden; }
+.hero-wall .tag-drop { padding-top: clamp(6rem, 16svh, 20rem); }
 .wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; padding: 0 .5rem; }
 .wall-col { min-width: 0; overflow: hidden; }
 .wall-col:nth-child(n + 5) { display: none; }
