@@ -32,7 +32,7 @@ export default function HomeProjects() {
         {projects.map((p, i) => {
           const count = p.tools.split(",").length;
           return (
-            <article key={p.slug} className="hp-item">
+            <article key={p.slug} className="hp-item" style={{ "--i": i } as React.CSSProperties}>
               <span className="hp-tab" style={{ marginInlineStart: `${1 + i * 2}rem` }}>{t(p.category)}</span>
               <div className="hp-card">
                 <a className="hp-shot" href={`/work/${p.slug}`}>

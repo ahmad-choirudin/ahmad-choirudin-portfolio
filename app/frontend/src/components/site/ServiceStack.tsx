@@ -62,7 +62,7 @@ export default function ServiceStack() {
 
         <ol ref={list} className="stack-list">
           {services.map((s, i) => (
-            <li key={s.tab} className="stack-card" style={{ "--n": i } as React.CSSProperties}>
+            <li key={s.tab} className="stack-card" data-tab={t(s.tab)} style={{ "--n": i } as React.CSSProperties}>
               <p className="stack-label">{t(s.label)}</p>
               <h3>{t(s.title)}</h3>
               <ul>
