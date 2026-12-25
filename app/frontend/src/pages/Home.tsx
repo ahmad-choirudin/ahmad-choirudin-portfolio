@@ -1,5 +1,4 @@
 import Curtain from "@/components/site/Curtain";
-import Marquee from "@/components/site/Marquee";
 import Introduction from "@/components/site/Introduction";
 import ServiceStack from "@/components/site/ServiceStack";
 import HomeProjects from "@/components/site/HomeProjects";
@@ -13,7 +12,6 @@ export default function Home() {
     <>
       <div className="home-type">
       <Curtain>
-      <Marquee />
       <HomeProjects />
       <Introduction />
       <ServiceStack />
