@@ -2,12 +2,32 @@
 .curtain-stage { position: sticky; top: var(--top, 0px); z-index: 10; display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; pointer-events: none; }
 .curtain-half { grid-area: 1 / 1; position: relative; }
 .curtain-rest { position: relative; margin-top: calc(var(--h, 100svh) * -2 + var(--nav, 4.5rem) - var(--top, 4.5rem)); }
-
-.curtain .hero-head { background: var(--bg); translate: 0 calc(var(--e, 0) * -100%); opacity: calc(1 - var(--e, 0)); pointer-events: auto; }
-.curtain-r .hero-head { visibility: hidden; }
-
-.curtain .hero-wall { background: var(--bg); pointer-events: auto; }
-.curtain-l .hero-wall { clip-path: inset(0 50% 0 0); translate: calc(var(--e, 0) * -50%) 0; }
-.curtain-r .hero-wall { clip-path: inset(0 0 0 50%); translate: calc(var(--e, 0) * 50%) 0; }
-
 .curtain .floating-orb { visibility: visible; filter: opacity(max(0, calc(var(--p, 0) * 2 - 1))); }
+
+/* Hero pas satu layar */
+.curtain .curtain-half > section { height: calc(100svh - var(--nav, 4.5rem)); min-height: 0; }
+.curtain .hero-wall { min-height: 0; }
+
+/* ID card lebih kecil dan menyesuaikan tinggi layar */
+.curtain .hero-tag { container-type: size; }
+.curtain .hero-wall .tag-drop {
+  --w: min(14rem, 60vw, calc((100cqh - 9rem) * .8));
+  --drop: max(3rem, calc(50cqh - var(--w) * .625 - 3rem));
+  width: var(--w);
+}
+
+/* HP: seluruh Hero meluncur ke pojok kiri atas */
+.curtain-r { display: none; }
+.curtain-l { background: var(--bg); pointer-events: auto; translate: calc(var(--e, 0) * -100%) calc(var(--e, 0) * -100%); }
+
+/* Desktop: tirai belah */
+@media (min-width: 900px) {
+  .curtain-r { display: block; }
+  .curtain-l { background: none; pointer-events: none; translate: none; }
+  .curtain .hero-head { background: var(--bg); translate: 0 calc(var(--e, 0) * -100%); opacity: calc(1 - var(--e, 0)); pointer-events: auto; }
+  .curtain-r .hero-head { visibility: hidden; }
+  .curtain .hero-wall { background: var(--bg); pointer-events: auto; }
+  .curtain-l .hero-wall { clip-path: inset(0 50% 0 0); translate: calc(var(--e, 0) * -50%) 0; }
+  .curtain-r .hero-wall { clip-path: inset(0 0 0 50%); translate: calc(var(--e, 0) * 50%) 0; }
+  .curtain .hero-wall .tag-drop { --w: min(19rem, calc((100cqh - 9rem) * .8)); }
+}
