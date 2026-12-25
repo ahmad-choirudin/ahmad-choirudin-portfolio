@@ -29,7 +29,6 @@ export default function Curtain({ children }: { children: ReactNode }) {
       w.style.setProperty("--p", String(p));
       w.style.setProperty("--e", String(p * p * (3 - 2 * p)));
       s.style.visibility = p === 1 ? "hidden" : "";
-      r.style.transform = p === 1 ? "" : `translateY(${nav - (wy + h)}px)`;
     };
     const schedule = () => { raf ||= requestAnimationFrame(update); };
     const ro = new ResizeObserver(schedule);
