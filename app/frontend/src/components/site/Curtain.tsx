@@ -23,13 +23,13 @@ export default function Curtain({ children }: { children: ReactNode }) {
       const h = s.offsetHeight;
       const top = Math.min(nav, innerHeight - h);
       const wy = w.getBoundingClientRect().top;
-      const p = Math.min(1, Math.max(0, (top - wy) / h));
+      const p = Math.min(1, Math.max(0, (top - wy) / (h - nav + top)));
       w.style.setProperty("--h", `${h}px`);
       w.style.setProperty("--top", `${top}px`);
       w.style.setProperty("--p", String(p));
       w.style.setProperty("--e", String(p * p * (3 - 2 * p)));
       s.style.visibility = p === 1 ? "hidden" : "";
-      r.style.transform = p === 1 ? "" : `translateY(${nav + (top - nav) * p - (wy + h)}px)`;
+      r.style.transform = p === 1 ? "" : `translateY(${nav - (wy + h)}px)`;
     };
     const schedule = () => { raf ||= requestAnimationFrame(update); };
     const ro = new ResizeObserver(schedule);
