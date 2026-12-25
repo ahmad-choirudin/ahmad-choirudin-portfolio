@@ -26,3 +26,18 @@
 .hp-count strong { font-size: 3.5rem; font-weight: 500; margin-inline-end: .5rem; vertical-align: middle; }
 .hp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; font-size: .9rem; }
 .hp-btn { display: inline-block; background: var(--accent); color: var(--bg); padding: .75rem 1.25rem; border-radius: 99px; font-size: .9rem; font-weight: 600; }
+
+/* Selected Work satu layar penuh: gambar di tengah, teks naik mengikuti scroll. */
+.hp-wall { overflow: visible; padding: 0; }
+.hp-stage { position: relative; height: calc(100vh - 4.5rem); height: calc(100svh - 4.5rem); min-height: 34rem; overflow: hidden; }
+.hp-tilt { position: absolute; inset-inline: 0; top: 40%; margin: 0; translate: 0 -50%; }
+.hp-intro { position: absolute; inset-inline: 0; bottom: 0; padding-block: 3rem 2rem; background: linear-gradient(transparent, var(--hp-bg) 30%); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+    .hp-wall { height: 220vh; height: 220svh; view-timeline: --hp-wall block; }
+    .hp-stage { position: sticky; top: 4.5rem; }
+    .hp-row { animation-timeline: --hp-wall; }
+    .hp-intro { animation: hp-rise linear both; animation-timeline: --hp-wall; animation-range: contain 5% contain 70%; }
+  }
+}
+@keyframes hp-rise { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }

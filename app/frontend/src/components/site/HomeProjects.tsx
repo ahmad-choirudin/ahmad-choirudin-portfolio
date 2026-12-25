@@ -8,6 +8,7 @@ export default function HomeProjects() {
   return (
     <div className="hp">
       <section id="work" className="hp-wall">
+        <div className="hp-stage">
         <div className="hp-tilt" aria-hidden="true">
           {[0, 1, 2].map((row) => (
             <div key={row} className="hp-row">
@@ -22,6 +23,7 @@ export default function HomeProjects() {
           <h2 className="font-display text-display-md">{t("Selected Work")}</h2>
           <p>{t("Selected projects across Web3 research, frontend development, and digital products.")}</p>
           <a className="hp-btn" href="#project-list">{t("Explore My Work")} ↓</a>
+        </div>
         </div>
       </section>
 
