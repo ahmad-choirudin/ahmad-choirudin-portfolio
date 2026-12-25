@@ -41,10 +41,9 @@ export default function FloatingOrb() {
       el.style.transform = `translate3d(${mix(bigX, smallX) - size / 2}px, ${mix(bigY, smallY) - size / 2}px, 0)`;
       el.style.zIndex = t < 0.9 ? "-1" : "20";
 
-      // Sembunyikan bola selama bagian Selected Work ada di layar (setelah tirai hero terbuka).
       const wall = document.querySelector<HTMLElement>(".hp-wall");
       const opened = Number(document.querySelector<HTMLElement>(".curtain")?.style.getPropertyValue("--p") || 0) > 0.5;
-      el.style.opacity = wall && opened && wall.getBoundingClientRect().bottom > innerHeight * 0.5 ? "0" : "1";
+      el.style.opacity = t < 0.9 || (wall && opened && wall.getBoundingClientRect().bottom > innerHeight * 0.5 ? "0" : "1";
     };
 
     const schedule = () => {
