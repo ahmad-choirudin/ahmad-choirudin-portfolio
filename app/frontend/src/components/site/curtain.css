@@ -32,11 +32,13 @@
   .curtain .hero-wall .tag-drop { --w: min(19rem, calc((100cqh - 9rem) * .8)); }
 }
 
-/* HP: halaman berikutnya membesar dari pojok kiri atas */
+/* HP: halaman berikutnya membesar dari pojok kiri bawah */
 @media (max-width: 899px) {
   .curtain-l { translate: none; }
   .curtain-stage {
     --s: calc(var(--e, 0) * 100%);
-    clip-path: polygon(var(--s) 0, 100% 0, 100% 100%, 0 100%, 0 var(--s), var(--s) var(--s));
+    --y: calc(100% - var(--s));
+    clip-path: polygon(0 0, 100% 0, 100% 100%, var(--s) 100%, var(--s) var(--y), 0 var(--y));
   }
 }
+
