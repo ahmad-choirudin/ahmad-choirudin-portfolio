@@ -26,3 +26,13 @@
   @keyframes tag-drop { from { transform: translateY(-130vh); } }
   @keyframes tag-idle { 25% { transform: rotate(1.2deg); } 75% { transform: rotate(-1.2deg); } }
 }
+
+.tag-logo { position: absolute; z-index: 0; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; color: rgb(var(--fg-rgb)); border: 1px solid rgb(var(--accent-rgb) / .5); background: rgb(var(--card-rgb) / .95); }
+.tag-logo svg { width: 1.35rem; height: 1.35rem; }
+.tag-logo-l { left: -1.8rem; }
+.tag-logo-r { right: -1.8rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tag-logo { animation: logo-float 4s ease-in-out infinite; }
+  @keyframes logo-float { 50% { translate: 0 -.5rem; } }
+}
