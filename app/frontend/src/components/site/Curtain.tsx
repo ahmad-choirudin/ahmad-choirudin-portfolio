@@ -4,7 +4,7 @@ import NetworkBackground from "./NetworkBackground";
 import FloatingOrb from "./FloatingOrb";
 import "./curtain.css";
 
-// Hero terbelah seperti tirai saat digulir; section lain diam di baliknya.
+// Seluruh Hero terbelah dua dari atas sampai bawah saat digulir.
 export default function Curtain({ children }: { children: ReactNode }) {
   const [motion] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches);
   const wrap = useRef<HTMLDivElement>(null);
@@ -14,6 +14,7 @@ export default function Curtain({ children }: { children: ReactNode }) {
   useEffect(() => {
     const w = wrap.current, s = stage.current, r = rest.current;
     if (!motion || !w || !s || !r) return;
+    s.querySelectorAll<HTMLElement>(".curtain-r a, .curtain-r button").forEach((el) => { el.tabIndex = -1; });
 
     let raf = 0;
     const update = () => {
@@ -26,29 +27,11 @@ export default function Curtain({ children }: { children: ReactNode }) {
       w.style.setProperty("--h", `${h}px`);
       w.style.setProperty("--top", `${top}px`);
       w.style.setProperty("--p", String(p));
+      w.style.setProperty("--e", String(p * p * (3 - 2 * p)));
       s.style.visibility = p === 1 ? "hidden" : "";
-      // Jendela di tengah: celah muncul di posisi ID card, lalu membesar sampai penuh.
-      const e = p * p * (3 - 2 * p);
-      const box = s.getBoundingClientRect();
-      const card = s.querySelector(".tag-card")?.getBoundingClientRect();
-      const sw = s.offsetWidth;
-      const mid = s.querySelector(".tag-split")?.getBoundingClientRect(); // tidak ikut bergeser
-      const cx = mid ? mid.left + mid.width / 2 - box.left : sw / 2;
-      const top0 = card ? card.top - box.top : h * 0.4;
-      const bottom0 = card ? card.bottom - box.top : h * 0.8;
-      const l = cx * (1 - e), rt = cx + (sw - cx) * e, a = top0 * (1 - e), b = bottom0 + (h - bottom0) * e;
-      // Separuh ID card mengikuti tepi jendela.
-      w.style.setProperty("--gl", `${cx - l}px`);
-      w.style.setProperty("--gr", `${rt - cx}px`);
-      const k = Math.min(40, (rt - l) / 2, (b - a) / 2); // radius sudut jendela
-      const hole = `M${l + k} ${a}H${rt - k}Q${rt} ${a} ${rt} ${a + k}V${b - k}Q${rt} ${b} ${rt - k} ${b}H${l + k}Q${l} ${b} ${l} ${b - k}V${a + k}Q${l} ${a} ${l + k} ${a}Z`;
-      s.style.clipPath = p > 0 && p < 1 ? `path(evenodd, "M0 0H${sw}V${h}H0Z${hole}")` : "";
-      // Tahan section di bawah header selama tirai membuka.
       r.style.transform = p === 1 ? "" : `translateY(${nav + (top - nav) * p - (wy + h)}px)`;
     };
-    const schedule = () => {
-      raf ||= requestAnimationFrame(update);
-    };
+    const schedule = () => { raf ||= requestAnimationFrame(update); };
     const ro = new ResizeObserver(schedule);
     ro.observe(s);
     update();
@@ -78,9 +61,15 @@ export default function Curtain({ children }: { children: ReactNode }) {
     <>
       <div ref={wrap} className="curtain">
         <div ref={stage} className="curtain-stage">
-          <div className="curtain-bg" aria-hidden="true"><NetworkBackground /></div>
           <FloatingOrb />
-          <Hero />
+          <div className="curtain-half curtain-l">
+            <div className="curtain-bg" aria-hidden="true"><NetworkBackground /></div>
+            <Hero />
+          </div>
+          <div className="curtain-half curtain-r" aria-hidden="true">
+            <div className="curtain-bg"><NetworkBackground /></div>
+            <Hero />
+          </div>
         </div>
       </div>
       <div ref={rest} className="curtain-rest">{children}</div>
