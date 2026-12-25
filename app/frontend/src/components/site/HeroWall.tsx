@@ -1,6 +1,6 @@
 import "./hero-wall.css";
 
-const NAMES = ["cubbie-nft", "cubbie-home", "research-os", "balance", "airdrop", "market"];
+const NAMES = ["NFT", "Market", "Research", "Wallet", "Airdrop", "Data"];
 
 const COLUMNS = [
   [0, 3, 1, 2], [2, 0, 5, 3], [4, 2, 0, 1], [1, 5, 3, 4],
@@ -14,10 +14,12 @@ export default function HeroWall() {
         <div key={c} className="wall-col">
           <div className="wall-track">
             {Array(6).fill(items).flat().map((n: number, i: number) => (
-              <div key={i} className="doc">
-                <div className="doc-name">{NAMES[n]}.pdf</div>
-                <img src={`/hero-wall/${n}.webp`} alt="" draggable={false} />
-                <div className="doc-lines" />
+              <div key={i} className="folder">
+                <div className="folder-tab">{NAMES[n]}</div>
+                <div className="folder-body">
+                  <img src={`/hero-wall/${n}.webp`} alt="" draggable={false} />
+                  <div className="folder-line" />
+                </div>
               </div>
             ))}
           </div>
