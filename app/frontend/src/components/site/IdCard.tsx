@@ -21,7 +21,7 @@ function Tag({ copy = false }: { copy?: boolean }) {
   return (
     <div className="tag-drop">
       <div className="tag-swing">
-        <svg className="tag-lanyard" viewBox="0 0 240 900" aria-hidden="true">
+        <span className="tag-lanyard" aria-hidden="true" />
           <defs>
             <linearGradient id="tag-metal" x1="0" x2="1">
               <stop offset="0" stopColor="#6b6b6b" />
@@ -52,6 +52,7 @@ function Tag({ copy = false }: { copy?: boolean }) {
 export default function IdCard() {
   return (
     <div className="tag-split">
+      <span className="tag-nail" aria-hidden="true" />
       <div className="tag-half-l"><Tag /></div>
       <div className="tag-half-r" aria-hidden="true"><Tag copy /></div>
     </div>
