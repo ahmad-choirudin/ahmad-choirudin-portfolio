@@ -154,6 +154,9 @@ function extraJsonLd(route: RouteMeta, l: Locale): string {
   return blocks.join("");
 }
 
+const stripHeroPreload = (html: string) =>
+  replaceTag(html, /\s*<link rel="preload" as="image" href="\/hero\.webp" \/>/, "", "preload hero");
+
 function pageHtml(base: string, route: RouteMeta, l: Locale): string {
   const tr = trOf(l);
   const url = urlOf(localePath(l, route.path));
@@ -200,11 +203,13 @@ function pageHtml(base: string, route: RouteMeta, l: Locale): string {
     "JSON-LD Person"
   );
 
+  if (route.path !== "/") html = stripHeroPreload(html);
+
   return replaceTag(html, /<\/head>/, `${alternates(route.path)}${extraJsonLd(route, l)}  </head>`, "</head>");
 }
 
 function notFoundHtml(base: string): string {
-  let html = base;
+  let html = stripHeroPreload(base);
   html = replaceTag(html, /<title>[\s\S]*?<\/title>/, `<title>Page not found — ${SITE_NAME}</title>`, "title");
   html = replaceTag(
     html,
