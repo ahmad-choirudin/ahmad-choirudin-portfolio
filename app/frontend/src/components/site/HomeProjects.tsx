@@ -12,14 +12,10 @@ export default function HomeProjects({ intro = true }: { intro?: boolean }) {
       <section id="work" className="hp-wall">
         <div className="hp-stage">
         <div className="hp-tilt" aria-hidden="true">
-          {[0, 1, 2].map((row) => (
-            <div key={row} className="hp-row">
-              {Array.from({ length: 6 }, (_, i) => {
-                const p = projects[(i + row) % projects.length];
-                return <img key={i} src={p.image} alt="" width={1672} height={941} loading="lazy" />;
-              })}
-            </div>
-          ))}
+          {Array.from({ length: 9 }, (_, i) => {
+            const p = projects[(i + Math.floor(i / 3)) % projects.length];
+            return <img key={i} src={p.image} alt="" width={1672} height={941} loading="lazy" />;
+          })}
         </div>
         <div className="hp-intro">
           <h2 className="font-display text-display-md">{t("Selected Work")}</h2>
