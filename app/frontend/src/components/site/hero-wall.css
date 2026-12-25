@@ -20,7 +20,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .wall-track { animation: wall-drift 40s linear infinite; }
-  .wall-col:nth-child(even) .wall-track { animation-direction: reverse; animation-duration: 52s; }
+  .wall-track { animation: wall-drift 120s linear infinite; }
+  .wall-col:nth-child(even) .wall-track { animation-direction: reverse; animation-duration: 156s; }
   @keyframes wall-drift { to { transform: translateY(-50%); } }
 }
