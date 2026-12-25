@@ -39,7 +39,7 @@ export default function SiteNav() {
           <span className="whitespace-nowrap text-sm sm:text-base"><span className="brand-name">{site.name}</span></span>
         </a>
 
-        <nav aria-label="Primary" className="hidden gap-8 text-sm md:flex">
+        <nav aria-label={t("Primary")} className="hidden gap-8 text-sm md:flex">
           {site.nav.map((n) => (
             <a
               key={n.to}
@@ -71,7 +71,7 @@ export default function SiteNav() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t("Close menu") : t("Open menu")}
             className="grid h-10 w-10 place-items-center rounded-full border border-line md:hidden"
           >
             <span className="relative block h-3 w-5" aria-hidden="true">
@@ -91,9 +91,9 @@ export default function SiteNav() {
       </Container>
 
       {open && (
-        <div id="mobile-menu" className="absolute inset-x-0 top-full h-[calc(100dvh-100%)] border-t border-line bg-bg md:hidden">
-          <Container className="flex h-full flex-col justify-between py-8">
-            <nav aria-label="Mobile" className="flex flex-col">
+        <div id="mobile-menu" className="absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto overscroll-contain border-t border-line bg-bg md:hidden">
+          <Container className="flex min-h-full flex-col justify-between gap-8 py-8">
+            <nav aria-label={t("Mobile")} className="flex flex-col">
               {site.nav.map((n, i) => (
                 <a
                   key={n.to}
