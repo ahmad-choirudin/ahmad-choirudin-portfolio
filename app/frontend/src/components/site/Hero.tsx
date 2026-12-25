@@ -1,4 +1,4 @@
-import { t, lang } from "@/i18n";
+import { lang } from "@/i18n";
 import IdCard from "./IdCard";
 import StatusPill from "./StatusPill";
 import { Container } from "./Section";
