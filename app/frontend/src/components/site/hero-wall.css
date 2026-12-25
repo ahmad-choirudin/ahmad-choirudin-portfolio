@@ -9,7 +9,7 @@
   clip-path: polygon(.9rem 0, 100% 0, 100% 100%, 0 100%);
 }
 .folder-body { padding: .5rem; background: rgb(var(--line-rgb) / .16); border-radius: .9rem 0 .9rem .9rem; }
-.folder img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: .5rem; }
+.folder img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .5rem; }
 .folder-line { width: 55%; height: .35rem; margin: .5rem 0 .2rem; border-radius: 1rem; background: rgb(var(--line-rgb) / .4); }
 .wall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 75%, rgb(var(--bg-rgb))); }
 .hero-wall .hero-tag { position: relative; width: 16rem; margin: 0 auto; }
