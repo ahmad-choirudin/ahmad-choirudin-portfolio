@@ -39,11 +39,14 @@ export default function FloatingOrb() {
       const size = mix(bigSize, smallSize);
       el.style.width = `${size}px`;
       el.style.transform = `translate3d(${mix(bigX, smallX) - size / 2}px, ${mix(bigY, smallY) - size / 2}px, 0)`;
-      el.style.zIndex = t < 0.9 ? "-1" : "20";
+      el.style.zIndex = t < 0.9 ? "5" : "20";
+
+      const globe = el.querySelector<HTMLElement>(".floating-orb__canvas");
+      if (globe) globe.style.opacity = t < 0.9 ? "0" : "";
 
       const wall = document.querySelector<HTMLElement>(".hp-wall");
       const opened = Number(document.querySelector<HTMLElement>(".curtain")?.style.getPropertyValue("--p") || 0) > 0.5;
-      el.style.opacity = t < 0.9 || (wall && opened && wall.getBoundingClientRect().bottom > innerHeight * 0.5) ? "0" : "1";
+      el.style.opacity = wall && opened && wall.getBoundingClientRect().bottom > innerHeight * 0.5 ? "0" : "1";
     };
 
     const schedule = () => {
