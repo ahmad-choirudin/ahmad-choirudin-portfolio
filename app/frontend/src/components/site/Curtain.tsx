@@ -73,7 +73,6 @@ export default function Curtain({ children }: { children: ReactNode }) {
     <div>
       <div ref={wrap} className="curtain">
         <div ref={stage} className="curtain-stage">
-          <FloatingOrb />
           <div className="curtain-half curtain-l">
             <Hero />
           </div>
@@ -83,6 +82,7 @@ export default function Curtain({ children }: { children: ReactNode }) {
         </div>
       </div>
       <div className="curtain-rest">{children}</div>
+      <FloatingOrb />
     </div>
   );
 }
