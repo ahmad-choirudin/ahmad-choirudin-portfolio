@@ -43,7 +43,7 @@ export default function FloatingOrb() {
 
       const wall = document.querySelector<HTMLElement>(".hp-wall");
       const opened = Number(document.querySelector<HTMLElement>(".curtain")?.style.getPropertyValue("--p") || 0) > 0.5;
-      el.style.opacity = t < 0.9 || (wall && opened && wall.getBoundingClientRect().bottom > innerHeight * 0.5 ? "0" : "1";
+      el.style.opacity = t < 0.9 || (wall && opened && wall.getBoundingClientRect().bottom > innerHeight * 0.5) ? "0" : "1";
     };
 
     const schedule = () => {
