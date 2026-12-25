@@ -21,17 +21,23 @@ export default function Curtain({ children }: { children: ReactNode }) {
       const h = s.offsetHeight;
       const top = Math.min(nav, innerHeight - h);
       const p = Math.min(1, Math.max(0, (top - w.getBoundingClientRect().top) / h));
-      w.style.setProperty("--p", String(p));
-      w.style.setProperty("--e", String(p * p * (3 - 2 * p)));
-      s.style.visibility = p === 1 ? "hidden" : "";
       const e = p * p * (3 - 2 * p);
+      w.style.setProperty("--p", String(p));
+      w.style.setProperty("--e", String(e));
+      s.style.visibility = p === 1 ? "hidden" : "";
+
+      // HP: kotak halaman berikutnya membesar dari kanan, setinggi batas bawah ID card.
       const W = s.offsetWidth;
-      const x = W * e;
-      const y = h - h * e;
-      const k = Math.min(32, x / 2, (h - y) / 2); // besar lengkungan
+      const card = s.querySelector(".curtain-l .tag-card")?.getBoundingClientRect();
+      const b = card ? Math.min(h, card.bottom - s.getBoundingClientRect().top) : h * 0.75;
+      const x = W * (1 - e);
+      const y1 = b * (1 - e);
+      const y2 = b + (h - b) * e;
+      const k = Math.min(32, (W - x) / 2, (y2 - y1) / 2);
       s.style.clipPath = innerWidth < 900 && p > 0 && p < 1
-      ? `path("M0 0H${W}V${h}H${x}V${y + k}Q${x} ${y} ${x - k} ${y}H0Z")`
-      : "";
+        ? `path("M0 0H${W}V${y1}H${x + k}Q${x} ${y1} ${x} ${y1 + k}V${y2 - k}Q${x} ${y2} ${x + k} ${y2}H${W}V${h}H0Z")`
+        : "";
+
       const root = w.parentElement;
       root?.style.setProperty("--h", `${h}px`);
       root?.style.setProperty("--top", `${top}px`);
