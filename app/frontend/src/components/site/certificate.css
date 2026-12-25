@@ -1,0 +1,20 @@
+.cert-marquee { display: grid; gap: 1.25rem; margin-top: 3rem; overflow: hidden; direction: ltr; }
+.cert-track { display: flex; width: max-content; animation: cert-run 60s linear infinite; }
+.cert-track:nth-child(2) { animation-direction: reverse; }
+.cert-marquee:hover .cert-track, .cert-marquee:focus-within .cert-track { animation-play-state: paused; }
+@keyframes cert-run { to { transform: translateX(-50%); } }
+.cert-set { display: flex; gap: 1rem; padding-right: 1rem; }
+.cert-set .cert-item { width: 15rem; flex: none; }
+.cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 3rem; }
+@media (min-width: 768px) { .cert-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cert-item button { display: block; width: 100%; text-align: start; }
+.cert-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: .75rem; border: 1px solid rgb(var(--line-rgb) / .15); }
+.cert-caption { display: flex; justify-content: space-between; gap: .5rem; margin-top: .5rem; font-size: .75rem; }
+.cert-caption span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--fg); }
+.cert-caption small { flex: none; color: rgb(var(--muted-rgb)); }
+.cert-grid .cert-caption { flex-direction: column; gap: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .cert-marquee { overflow-x: auto; }
+  .cert-track { animation: none; }
+  .cert-set[aria-hidden="true"] { display: none; }
+}

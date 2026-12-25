@@ -1,8 +1,9 @@
 import { t } from "@/i18n";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { certificates } from "../../data/certificate";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
+import "./certificate.css";
 
 type Cert = (typeof certificates)[number];
 
@@ -89,21 +90,7 @@ function Lightbox({ cert, onClose }: { cert: Cert; onClose: () => void }) {
 export function Certificate() {
   const [zoom, setZoom] = useState<Cert | null>(null);
   const [expanded, setExpanded] = useState(false);
-  const [tab, setTab] = useState("All");
   const trigger = useRef<HTMLElement | null>(null);
-
-  const issuers = useMemo(
-    () => Array.from(new Set(certificates.map((c) => c.issuer))),
-    []
-  );
-  
-  const featured = useMemo(
-    () => issuers.map((i) => certificates.find((c) => c.issuer === i)!),
-    [issuers]
-  );
-  const list = tab === "All" ? certificates : certificates.filter((c) => c.issuer === tab);
-  const count = (name: string) =>
-    name === "All" ? certificates.length : certificates.filter((c) => c.issuer === name).length;
 
   const open = (c: Cert, el: HTMLElement) => {
     trigger.current = el;
@@ -117,11 +104,27 @@ export function Certificate() {
 
   const toggle = () => {
     if (expanded) {
-      setTab("All");
       document.getElementById("credentials")?.scrollIntoView({ block: "start" });
     }
     setExpanded(!expanded);
   };
+
+  const card = (c: Cert, copy: boolean) => (
+    <li key={c.image} className="cert-item">
+      <button
+        type="button"
+        tabIndex={copy ? -1 : undefined}
+        onClick={(e) => open(c, e.currentTarget)}
+        aria-label={`Enlarge ${c.title} certificate`}
+      >
+        <img src={c.image} alt={`${c.title} certificate`} loading="lazy" />
+        <span className="cert-caption">
+          <span>{c.title}</span>
+          <small>{c.issuer}</small>
+        </span>
+      </button>
+    </li>
+  );
 
   return (
     <Section id="credentials">
@@ -132,94 +135,19 @@ export function Certificate() {
       />
 
       {!expanded ? (
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
-          {featured.map((c) => (
-            <li
-              key={c.image}
-              data-tilt
-              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-accent/40"
-            >
-              <button
-                type="button"
-                onClick={(e) => open(c, e.currentTarget)}
-                aria-label={`Enlarge ${c.title} certificate`}
-                className="relative aspect-[4/3] overflow-hidden bg-black/30"
-              >
-                <img
-                  src={c.image}
-                  alt={`${c.title} certificate`}
-                  loading="lazy"
-                  className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.03]"
-                />
-              </button>
-
-              <div className="flex flex-1 flex-col p-5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-accent">{c.issuer}</p>
-                <h3 className="mt-2 font-display text-lg font-semibold leading-snug tracking-tight text-fg">
-                  {c.title}
-                </h3>
-                <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted">{c.learned}</p>
-                <a
-                  href={c.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-medium text-accent transition-colors hover:text-fg"
-                >
-                  {t("View Certificate ↗")}
-                </a>
-              </div>
-            </li>
+        <div className="cert-marquee">
+          {[0, 1].map((row) => (
+            <div key={row} className="cert-track">
+              {[0, 1].map((copy) => (
+                <ul key={copy} className="cert-set" aria-hidden={copy === 1}>
+                  {certificates.filter((_, i) => i % 2 === row).map((c) => card(c, copy === 1))}
+                </ul>
+              ))}
+            </div>
           ))}
-        </ul>
-      ) : (
-        <div className="mt-12">
-          <div className="flex flex-wrap gap-2">
-            {["All", ...issuers].map((name) => (
-              <button
-                key={name}
-                type="button"
-                onClick={() => setTab(name)}
-                aria-pressed={tab === name}
-                className={`rounded-full border px-4 py-2 text-xs transition-colors ${
-                  tab === name
-                    ? "border-accent text-accent"
-                    : "border-fg/15 text-muted hover:text-fg"
-                }`}
-              >
-                {name} <span className="text-subtle">{count(name)}</span>
-              </button>
-            ))}
-          </div>
-
-          <ul className="mt-6 border-t border-line">
-            {list.map((c) => (
-              <li key={c.image} className="flex items-center gap-4 border-b border-line py-4">
-                <button
-                  type="button"
-                  onClick={(e) => open(c, e.currentTarget)}
-                  aria-label={`Enlarge ${c.title} certificate`}
-                  className="group flex min-w-0 flex-1 flex-col gap-1 text-left sm:flex-row sm:items-baseline sm:gap-6"
-                >
-                  <span className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-accent sm:w-40">
-                    {c.issuer}
-                  </span>
-                  <span className="text-base text-fg transition-colors group-hover:text-accent">
-                    {c.title}
-                  </span>
-                </button>
-                <a
-                  href={c.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View ${c.title} certificate (opens in a new tab)`}
-                  className="shrink-0 text-sm text-muted transition-colors hover:text-accent"
-                >
-                  {t("View ↗")}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
+      ) : (
+        <ul className="cert-grid">{certificates.map((c) => card(c, false))}</ul>
       )}
 
       <div className="mt-10 flex justify-center">
