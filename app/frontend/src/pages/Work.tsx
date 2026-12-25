@@ -6,7 +6,7 @@ export default function Work() {
   usePageMeta(routes["/work"]);
   return (
     <div className="home-type">
-      <HomeProjects />
+      <HomeProjects intro={false} />
     </div>
   );
 }
