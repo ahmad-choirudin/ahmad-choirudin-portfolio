@@ -24,6 +24,14 @@ export default function Curtain({ children }: { children: ReactNode }) {
       w.style.setProperty("--p", String(p));
       w.style.setProperty("--e", String(p * p * (3 - 2 * p)));
       s.style.visibility = p === 1 ? "hidden" : "";
+      const e = p * p * (3 - 2 * p);
+      const W = s.offsetWidth;
+      const x = W * e;
+      const y = h - h * e;
+      const k = Math.min(32, x / 2, (h - y) / 2); // besar lengkungan
+      s.style.clipPath = innerWidth < 900 && p > 0 && p < 1
+      ? `path("M0 0H${W}V${h}H${x}V${y + k}Q${x} ${y} ${x - k} ${y}H0Z")`
+      : "";
       const root = w.parentElement;
       root?.style.setProperty("--h", `${h}px`);
       root?.style.setProperty("--top", `${top}px`);
