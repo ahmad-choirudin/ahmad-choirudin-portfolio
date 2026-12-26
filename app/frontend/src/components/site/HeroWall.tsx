@@ -17,7 +17,7 @@ export default function HeroWall() {
 
           <div className="wall-window">
             <div className="wall-track">
-              {Array(2)
+              {Array(4)
                 .fill(items)
                 .flat()
                 .map((n: number, i: number) => (
