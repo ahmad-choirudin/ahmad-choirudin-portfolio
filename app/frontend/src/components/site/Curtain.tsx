@@ -8,16 +8,16 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const ease = (n: number) => n * n * (3 - 2 * n);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-// Transisi hero: kotak di belakang ID card membesar lalu memudar, membuka Selected Work.
+// Transisi hero: kotak di belakang ID card jadi jendela ke Selected Work, lalu membesar.
 export default function Curtain({ children }: { children: ReactNode }) {
   const [motion] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches);
   const wrap = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const portal = useRef<HTMLDivElement>(null);
+  const backdrop = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const w = wrap.current, s = stage.current, box = portal.current;
-    if (!motion || !w || !s || !box) return;
+    const w = wrap.current, s = stage.current, bg = backdrop.current;
+    if (!motion || !w || !s || !bg) return;
 
     let raf = 0;
     const update = () => {
@@ -35,25 +35,30 @@ export default function Curtain({ children }: { children: ReactNode }) {
         s.style.setProperty("--p", String(p));
         s.style.setProperty("--side", String(1 - clamp(p / 0.6)));
         s.style.setProperty("--card", String(1 - clamp((p - 0.15) / 0.4)));
-        s.style.setProperty("--fade", String(1 - clamp((p - 0.45) / 0.45)));
         s.toggleAttribute("data-moving", p > 0);
         s.toggleAttribute("data-gone", p > 0.4);
 
         const column = s.querySelector(".wall-col:nth-child(3) .wall-window");
-        if (column) {
+        bg.style.clipPath = "";
+        if (column && p > 0) {
+          // Lubang di latar hero: Selected Work langsung terlihat di dalamnya.
           const from = column.getBoundingClientRect();
           const base = s.getBoundingClientRect();
           const t = ease(clamp((p - 0.05) / 0.7));
-          box.style.left = `${mix(from.left - base.left, 0, t)}px`;
-          box.style.top = `${mix(from.top - base.top, 0, t)}px`;
-          box.style.width = `${mix(from.width, base.width, t)}px`;
-          box.style.height = `${mix(from.height, base.height, t)}px`;
+          const x = mix(from.left - base.left, 0, t);
+          const y = mix(from.top - base.top, 0, t);
+          const width = mix(from.width, base.width, t);
+          const height = mix(from.height, base.height, t);
+          const r = mix(14, 0, t);
+          const hole = `M${x + r} ${y}H${x + width - r}Q${x + width} ${y} ${x + width} ${y + r}V${y + height - r}Q${x + width} ${y + height} ${x + width - r} ${y + height}H${x + r}Q${x} ${y + height} ${x} ${y + height - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`;
+          bg.style.clipPath = `path(evenodd, "M0 0H${base.width}V${base.height}H0Z ${hole}")`;
         }
       } else {
         // HP: transisi lama, halaman berikutnya membesar dari kanan.
-        ["--p", "--side", "--card", "--fade"].forEach((v) => s.style.removeProperty(v));
+        ["--p", "--side", "--card"].forEach((v) => s.style.removeProperty(v));
         s.removeAttribute("data-moving");
         s.removeAttribute("data-gone");
+        bg.style.clipPath = "";
 
         const e = ease(p);
         const W = s.offsetWidth;
@@ -103,8 +108,7 @@ export default function Curtain({ children }: { children: ReactNode }) {
     <div>
       <div ref={wrap} className="curtain">
         <div ref={stage} className="curtain-stage">
-          <div className="curtain-backdrop" aria-hidden="true" />
-          <div ref={portal} className="curtain-portal" aria-hidden="true" />
+          <div ref={backdrop} className="curtain-backdrop" aria-hidden="true" />
           <div className="curtain-hero">
             <Hero />
           </div>
