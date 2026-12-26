@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { orbIcons } from "@/data/orbIcons";
 
-const COLORS: Record<string, string> = {
+export const COLORS: Record<string, string> = {
   TypeScript: "#3178C6",
   JavaScript: "#F7DF1E",
   React: "#61DAFB",
