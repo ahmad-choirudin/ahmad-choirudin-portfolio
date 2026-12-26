@@ -1,8 +1,6 @@
 import { t } from "@/i18n";
 import { useEffect, useRef, useState } from "react";
 import { certificates } from "../../data/certificate";
-import { projects } from "../../data/projects";
-import { expertise } from "../../data/expertise";
 
 const START_YEAR = 2020;
 const YEARS = new Date().getFullYear() - START_YEAR;
