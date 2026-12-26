@@ -79,3 +79,17 @@
   .stack-list { gap: 12vh; }
   .stack-card { position: relative; top: 0; min-height: 0; }
 }
+
+/* Judul "What I Do" ikut bersama tumpukan */
+@media (min-height: 601px) {
+  #services { --stack-top: max(13rem, 100dvh - 74rem); }
+
+  #services > div > div:first-child {
+    position: sticky;
+    top: calc(var(--stack-top) - 8.5rem);
+    z-index: 1;
+    margin-bottom: 31rem;
+  }
+  #services .stack { margin-top: calc(2.5rem - 31rem); }
+  #services .stack-card { top: calc(var(--stack-top) + var(--n) * 2rem); }
+}
