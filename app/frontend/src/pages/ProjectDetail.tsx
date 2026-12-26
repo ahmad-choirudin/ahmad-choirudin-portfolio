@@ -148,6 +148,20 @@ export default function ProjectDetail() {
         </p>
       </section>
 
+      {/* Case study */}
+      {[
+        { title: t("The problem"), body: project.problem },
+        { title: t("The challenge"), body: project.challenge },
+        { title: t("The outcome"), body: project.outcome },
+      ].map(({ title, body }) =>
+        body ? (
+          <section key={title} className="mt-12 max-w-3xl">
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-fg">{title}</h2>
+            <p className="mt-4 text-base leading-8 text-muted">{t(body)}</p>
+          </section>
+        ) : null
+      )}
+
       {/* Key highlights */}
       {project.highlights && project.highlights.length > 0 && (
         <section className="mt-20">
