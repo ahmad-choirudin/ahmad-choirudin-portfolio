@@ -30,6 +30,9 @@ export default function Curtain({ children }: { children: ReactNode }) {
       s.style.visibility = p === 1 ? "hidden" : "";
 
       if (innerWidth >= 900) {
+        // Gambar Selected Work mulai besar lalu mengecil mengikuti scroll.
+        const q = clamp((top - w.getBoundingClientRect().top) / (h * 1.3));
+        w.parentElement?.style.setProperty("--zoom", String(mix(2, 1, ease(q))));
         // Desktop: kotak di belakang ID card membesar.
         s.style.clipPath = "";
         s.style.setProperty("--p", String(p));
@@ -68,6 +71,7 @@ export default function Curtain({ children }: { children: ReactNode }) {
         bg.style.clipPath = "";
         s.querySelector<HTMLElement>(".curtain-hero")?.style.removeProperty("clip-path");
         w.parentElement?.removeAttribute("data-opening");
+        w.parentElement?.style.removeProperty("--zoom");
 
         const e = ease(p);
         const W = s.offsetWidth;
