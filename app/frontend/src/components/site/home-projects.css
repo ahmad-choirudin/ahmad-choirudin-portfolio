@@ -102,3 +102,8 @@ html { scroll-snap-type: y proximity; }
   }
 }
 @keyframes hp-up { from { opacity: 0; translate: 0 4rem; } to { opacity: 1; translate: 0 0; } }
+
+/* Desktop: beri jarak lebih sebelum ke Projects */
+@media (min-width: 900px) and (min-height: 600px) {
+  .hp-wall.hp-wall { height: 320svh; }
+}
