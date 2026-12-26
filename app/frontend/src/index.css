@@ -278,7 +278,7 @@ main { counter-reset: sec; }
 [dir="rtl"] [aria-label="Tools and ecosystems I work with"] { direction: ltr; }
 [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] p { letter-spacing: 0 !important; }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   header:has(.lang-sw[data-open]) .brand-name { display: none; }
 }
 
