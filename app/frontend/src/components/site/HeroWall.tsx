@@ -14,11 +14,23 @@ export default function HeroWall() {
       {COLUMNS.map(({ name, items }, c) => (
         <div key={c} className="wall-col">
           {name && <div className="wall-tab">&nbsp;</div>}
+
           <div className="wall-window">
             <div className="wall-track">
-              {Array(6).fill(items).flat().map((n: number, i: number) => (
-                <img key={i} className="wall-shot" src={`/hero-wall/${n}.webp`} alt="" draggable={false} />
-              ))}
+              {Array(2)
+                .fill(items)
+                .flat()
+                .map((n: number, i: number) => (
+                  <img
+                    key={i}
+                    className="wall-shot"
+                    src={`/hero-wall/${n}.webp`}
+                    alt=""
+                    loading="eager"
+                    decoding="async"
+                    draggable={false}
+                  />
+                ))}
             </div>
           </div>
         </div>
