@@ -93,3 +93,20 @@
   #services .stack { margin-top: calc(2.5rem - 31rem); }
   #services .stack-card { top: calc(var(--stack-top) + var(--n) * 2rem); }
 }
+
+/* Riak tunggal, rapat */
+.stack-card::after, .hp-card {
+  background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .09) 11px 12px);
+  transition: background-color .5s;
+}
+/* Tab hitam polos */
+.stack-card::before, .hp-tab {
+  background-image: none;
+  background-color: #050505;
+  color: #fff;
+}
+/* Kartu yang sudah tertimpa */
+.stack-card[data-past]::after,
+.hp-item[data-past] .hp-card {
+  background-color: color-mix(in srgb, rgb(var(--card-rgb)), #fff 35%);
+}
