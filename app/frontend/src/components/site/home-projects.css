@@ -67,3 +67,20 @@
 .hp-card, .hp-tab {
   background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 14px, rgb(var(--fg-rgb) / .09) 14px 15px, transparent 15px 19px, rgb(var(--fg-rgb) / .09) 19px 20px, transparent 20px 26px);
 }
+
+/* Riak tunggal, rapat */
+.stack-card::after, .hp-card {
+  background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .09) 11px 12px);
+  transition: background-color .5s;
+}
+/* Tab hitam polos */
+.stack-card::before, .hp-tab {
+  background-image: none;
+  background-color: #050505;
+  color: #fff;
+}
+/* Kartu yang sudah tertimpa */
+.stack-card[data-past]::after,
+.hp-item[data-past] .hp-card {
+  background-color: color-mix(in srgb, rgb(var(--card-rgb)), #fff 35%);
+}
