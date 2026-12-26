@@ -84,8 +84,3 @@
 .stack-card:nth-child(n + 3)::before,
 .hp-item:nth-of-type(n + 3) .hp-tab { clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
 
-/* Titik rapat di latar Selected Work */
-.hp-stage {
-  background-image: radial-gradient(rgb(var(--fg-rgb) / .16) 1px, transparent 1.5px);
-  background-size: 8px 8px;
-}
