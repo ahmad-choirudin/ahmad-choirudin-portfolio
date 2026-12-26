@@ -51,10 +51,16 @@
 .curtain [data-moving] .hero-wall { overflow: visible; }
 .curtain [data-moving] .hero-head { z-index: 1; }
 
-/* HP: ruang ID card dijamin cukup */
+/* HP: teks diringkas supaya ID card muat satu layar */
 @media (max-width: 899px) {
-  .curtain .curtain-hero > section { height: auto; min-height: calc(100svh - var(--nav, 4.5rem)); }
-  .curtain .hero-wall { min-height: 27rem; }
+  .curtain .hero-head { padding-block: .75rem; }
+  .curtain .hero-head h1 { font-size: 1.85rem; line-height: 1.12; }
+  .curtain .hero-head p { margin-top: .4rem; font-size: .85rem; line-height: 1.4; }
+  .curtain .hero-head a { padding-block: .6rem; font-size: .85rem; }
   .curtain .hero-wall .hero-tag { top: 0; }
-  .curtain .hero-wall .tag-drop { --w: min(12rem, 52vw); --drop: 4rem; width: var(--w); }
+  .curtain .hero-wall .tag-drop {
+    --w: min(10rem, 46vw, calc((100cqh - 7rem) * .75));
+    --drop: 2rem;
+    width: var(--w);
+  }
 }
