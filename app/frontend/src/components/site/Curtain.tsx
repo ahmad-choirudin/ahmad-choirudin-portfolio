@@ -33,13 +33,17 @@ export default function Curtain({ children }: { children: ReactNode }) {
         // Desktop: kotak di belakang ID card membesar.
         s.style.clipPath = "";
         s.style.setProperty("--p", String(p));
-        s.style.setProperty("--side", String(1 - clamp(p / 0.2)));
-        s.style.setProperty("--card", String(1 - clamp(p / 0.2)));
+        s.style.setProperty("--side", String(1 - clamp(p / 0.6)));
+        s.style.setProperty("--card", String(1 - clamp(p / 0.12)));
         s.toggleAttribute("data-moving", p > 0);
         s.toggleAttribute("data-gone", p > 0.15);
 
         const column = s.querySelector(".wall-col:nth-child(3) .wall-window");
+        const front = s.querySelector<HTMLElement>(".curtain-hero");
         bg.style.clipPath = "";
+        if (front) front.style.clipPath = "";
+        // Judul "Selected Work" disembunyikan sampai jendela selesai terbuka.
+        w.parentElement?.toggleAttribute("data-opening", p > 0 && p < 0.9);
         if (column && p > 0) {
           // Lubang di latar hero: Selected Work langsung terlihat di dalamnya.
           const from = column.getBoundingClientRect();
@@ -51,7 +55,10 @@ export default function Curtain({ children }: { children: ReactNode }) {
           const height = mix(from.height, base.height, t);
           const r = mix(14, 0, t);
           const hole = `M${x + r} ${y}H${x + width - r}Q${x + width} ${y} ${x + width} ${y + r}V${y + height - r}Q${x + width} ${y + height} ${x + width - r} ${y + height}H${x + r}Q${x} ${y + height} ${x} ${y + height - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`;
-          bg.style.clipPath = `path(evenodd, "M0 0H${base.width}V${base.height}H0Z ${hole}")`;
+          const clip = `path(evenodd, "M0 0H${base.width}V${base.height}H0Z ${hole}")`;
+          bg.style.clipPath = clip;
+          // Jendela juga menutupi kolom, ID card, dan judul.
+          if (front) front.style.clipPath = clip;
         }
       } else {
         // HP: transisi lama, halaman berikutnya membesar dari kanan.
@@ -59,6 +66,8 @@ export default function Curtain({ children }: { children: ReactNode }) {
         s.removeAttribute("data-moving");
         s.removeAttribute("data-gone");
         bg.style.clipPath = "";
+        s.querySelector<HTMLElement>(".curtain-hero")?.style.removeProperty("clip-path");
+        w.parentElement?.removeAttribute("data-opening");
 
         const e = ease(p);
         const W = s.offsetWidth;
