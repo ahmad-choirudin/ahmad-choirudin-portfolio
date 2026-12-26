@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-// --lit: 0 (gelap) sampai 1 (tersinari), mengikuti naiknya kartu berikutnya.
+// --lit: 0 sampai 1, mengikuti naiknya kartu berikutnya.
 export function useStackPast() {
   useEffect(() => {
     const update = () => {
