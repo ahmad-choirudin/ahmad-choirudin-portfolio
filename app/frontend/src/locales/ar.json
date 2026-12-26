@@ -220,5 +220,22 @@
   "Primary": "الرئيسية",
   "Mobile": "الجوال",
   "Open menu": "فتح القائمة",
-  "Close menu": "إغلاق القائمة"
+  "Close menu": "إغلاق القائمة",
+  "I designed and built the dashboard, including the CoinGecko and DefiLlama integrations, crypto news, and a read-only wallet checker.": "صمّمت وبنيت لوحة المعلومات، بما في ذلك ربط CoinGecko وDefiLlama وأخبار العملات المشفرة وفاحص محافظ للقراءة فقط.",
+  "Crypto research meant juggling many tabs: CoinGecko for prices, DefiLlama for DeFi data, news sites for market updates, and block explorers for wallets. I wanted it all in one dashboard so research would be more practical and organized.": "كان البحث في العملات المشفرة يتطلب فتح علامات تبويب كثيرة: CoinGecko للأسعار، وDefiLlama لبيانات DeFi، ومواقع الأخبار لمتابعة السوق، ومستكشفات الكتل للمحافظ. أردت جمعها في لوحة واحدة ليصبح البحث أكثر عملية وتنظيمًا.",
+  "The hardest part was combining APIs with different structures and behavior while keeping the dashboard light and easy to use. I studied each API's documentation, organized data fetching, and built the features step by step. The wallet checker is read-only, so users never connect a wallet or grant transaction access.": "كان التحدي الأكبر هو دمج واجهات برمجية تختلف في بنيتها وطريقة عملها مع إبقاء اللوحة خفيفة وسهلة الاستخدام. درست توثيق كل واجهة، ونظّمت جلب البيانات، وبنيت الميزات خطوة بخطوة. فاحص المحفظة للقراءة فقط، فلا يحتاج المستخدم إلى ربط محفظته أو منح صلاحية للمعاملات.",
+  "The dashboard tracks crypto prices, shows DeFi TVL and ecosystem data, follows crypto news, and checks wallets read-only. I built it for my own research and now use it as one of my research tools and as a portfolio piece for Web3 and API integration work.": "تتابع اللوحة أسعار العملات المشفرة، وتعرض بيانات TVL ومنظومة DeFi، وأخبار العملات، وتفحص المحافظ للقراءة فقط. بنيتها لأبحاثي الشخصية، وأستخدمها الآن ضمن أدوات بحثي وكعمل يعرض قدراتي في Web3 وربط الواجهات البرمجية.",
+  "The problem": "المشكلة",
+  "The challenge": "التحدي",
+  "The outcome": "النتيجة",
+  "Built solo: concept, app structure, UI/UX design and frontend implementation, with technical documentation and references along the way.": "عملت عليه منفردًا: الفكرة وبنية التطبيق وتصميم الواجهة والتنفيذ الأمامي، بالاستعانة بالتوثيق والمراجع التقنية.",
+  "Every airdrop has its own tasks, deadlines, requirements and progress. Tracking them across Telegram, project sites and spreadsheets made it easy to miss a task or deadline.": "لكل إيردروب مهامه ومواعيده وشروطه وتقدمه. ومتابعتها بين تيليجرام ومواقع المشاريع والجداول كانت تعرّض المهام والمواعيد للنسيان.",
+  "Keeping tracking simple and the dashboard uncluttered as projects and tasks grow. I split the app into components, structured the data, and saved progress in the browser with LocalStorage. Data is entered and updated manually.": "كان التحدي إبقاء المتابعة بسيطة واللوحة غير مزدحمة مع ازدياد المشاريع والمهام. قسّمت التطبيق إلى مكونات ونظّمت البيانات وحفظت التقدم في LocalStorage. تُدخل البيانات وتُحدّث يدويًا.",
+  "A dashboard I can use to manage my airdrop activity in a more organized way. Built for my own needs, it is also a portfolio piece for frontend work and understanding Web3 users.": "لوحة أستطيع بها تنظيم نشاط الإيردروب. بنيتها لحاجتي الشخصية، وهي أيضًا عمل يعرض قدراتي في الواجهات وفهمي لمستخدمي Web3.",
+  "Built solo: product concept, visual direction, UI/UX design, character and asset selection, brand identity and frontend implementation.": "عملت عليه منفردًا: فكرة المنتج والتوجه البصري وتصميم الواجهة واختيار الشخصيات والأصول والهوية والتنفيذ الأمامي.",
+  "I wanted an NFT marketplace experience with its own identity: a collectible ecosystem, not just a page that lists and sells NFTs.": "أردت تجربة سوق NFT بهوية خاصة: منظومة مقتنيات، لا مجرد صفحة لعرض الرموز وبيعها.",
+  "Avoiding a template look while balancing visuals, performance and usability. I set a consistent design direction, structured the frontend into components, and optimized the visual assets.": "كان التحدي تجنب مظهر القوالب مع الموازنة بين الجمال والأداء وسهولة الاستخدام. حددت توجهًا تصميميًا ثابتًا ونظّمت المكونات وحسّنت الأصول البصرية.",
+  "A working frontend prototype with sample data and assets: no smart contract or on-chain transactions yet. Next: wallet integration, smart contracts and on-chain NFT trading.": "نموذج أولي للواجهة متاح للتجربة ببيانات وأصول تجريبية، دون عقد ذكي أو معاملات على السلسلة بعد. التالي: ربط المحفظة والعقود الذكية وتداول NFT على السلسلة.",
+  "Built with React, Vite, Tailwind CSS, and Lucide React, with progress saved in LocalStorage.": "بُني باستخدام React وVite وTailwind CSS وLucide React، ويُحفظ التقدم في LocalStorage.",
+  "NFT Marketplace · Frontend Prototype": "سوق NFT · نموذج أولي للواجهة"
 }
