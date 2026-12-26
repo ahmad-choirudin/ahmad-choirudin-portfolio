@@ -27,23 +27,45 @@ export default function Curtain({ children }: { children: ReactNode }) {
       const top = Math.min(nav, innerHeight - h);
       const p = clamp((top - w.getBoundingClientRect().top) / h);
 
-      s.style.setProperty("--p", String(p));
-      s.style.setProperty("--side", String(1 - clamp(p / 0.6)));
-      s.style.setProperty("--card", String(1 - clamp((p - 0.15) / 0.4)));
-      s.style.setProperty("--fade", String(1 - clamp((p - 0.45) / 0.45)));
       s.style.visibility = p === 1 ? "hidden" : "";
-      s.toggleAttribute("data-moving", p > 0);
-      s.toggleAttribute("data-gone", p > 0.4);
 
-      const column = s.querySelector(".wall-col:nth-child(3) .wall-window");
-      if (column) {
-        const from = column.getBoundingClientRect();
-        const base = s.getBoundingClientRect();
-        const t = ease(clamp((p - 0.05) / 0.7));
-        box.style.left = `${mix(from.left - base.left, 0, t)}px`;
-        box.style.top = `${mix(from.top - base.top, 0, t)}px`;
-        box.style.width = `${mix(from.width, base.width, t)}px`;
-        box.style.height = `${mix(from.height, base.height, t)}px`;
+      if (innerWidth >= 900) {
+        // Desktop: kotak di belakang ID card membesar.
+        s.style.clipPath = "";
+        s.style.setProperty("--p", String(p));
+        s.style.setProperty("--side", String(1 - clamp(p / 0.6)));
+        s.style.setProperty("--card", String(1 - clamp((p - 0.15) / 0.4)));
+        s.style.setProperty("--fade", String(1 - clamp((p - 0.45) / 0.45)));
+        s.toggleAttribute("data-moving", p > 0);
+        s.toggleAttribute("data-gone", p > 0.4);
+
+        const column = s.querySelector(".wall-col:nth-child(3) .wall-window");
+        if (column) {
+          const from = column.getBoundingClientRect();
+          const base = s.getBoundingClientRect();
+          const t = ease(clamp((p - 0.05) / 0.7));
+          box.style.left = `${mix(from.left - base.left, 0, t)}px`;
+          box.style.top = `${mix(from.top - base.top, 0, t)}px`;
+          box.style.width = `${mix(from.width, base.width, t)}px`;
+          box.style.height = `${mix(from.height, base.height, t)}px`;
+        }
+      } else {
+        // HP: transisi lama, halaman berikutnya membesar dari kanan.
+        ["--p", "--side", "--card", "--fade"].forEach((v) => s.style.removeProperty(v));
+        s.removeAttribute("data-moving");
+        s.removeAttribute("data-gone");
+
+        const e = ease(p);
+        const W = s.offsetWidth;
+        const card = s.querySelector(".tag-card")?.getBoundingClientRect();
+        const bottom = card ? Math.min(h, card.bottom - s.getBoundingClientRect().top) : h * 0.75;
+        const x = W * (1 - e);
+        const y1 = bottom * (1 - e);
+        const y2 = bottom + (h - bottom) * e;
+        const k = Math.min(32, (W - x) / 2, (y2 - y1) / 2);
+        s.style.clipPath = p > 0 && p < 1
+          ? `path("M0 0H${W}V${y1}H${x + k}Q${x} ${y1} ${x} ${y1 + k}V${y2 - k}Q${x} ${y2} ${x + k} ${y2}H${W}V${h}H0Z")`
+          : "";
       }
 
       const root = w.parentElement;
