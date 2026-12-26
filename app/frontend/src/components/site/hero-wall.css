@@ -36,3 +36,10 @@
 @media (min-width: 900px) {
   .hero-wall .tag-drop { --w: 22rem; }
 }
+
+/* Tekstur titik halus di belakang ID card */
+.wall-col:nth-child(3) .wall-window {
+  background-image: radial-gradient(rgb(var(--fg-rgb) / .2) 1px, transparent 1.6px);
+  background-size: 14px 14px;
+  background-position: center top;
+}
