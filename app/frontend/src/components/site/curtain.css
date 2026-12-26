@@ -34,9 +34,8 @@
 /* Judul naik sambil memudar; kolom samping tetap terang dan menjauh ke belakang */
 .curtain .hero-head { translate: 0 calc(var(--p, 0) * -9rem); opacity: var(--side, 1); }
 .curtain .hero-wall .wall-col:not(:nth-child(3)) {
-  transform-origin: 50% 0; /* tetap di jalurnya, tidak berkumpul ke tengah */
-  translate: 0 calc(var(--p, 0) * -35%);
-  scale: calc(1 - var(--p, 0) * .35);
+  transform-origin: 50% 100%; /* bawah diam, atas menjauh */
+  transform: perspective(900px) rotateX(calc(var(--p, 0) * 40deg));
   filter: brightness(calc(1 - var(--p, 0) * .5));
 }
 
