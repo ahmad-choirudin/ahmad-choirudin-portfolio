@@ -79,8 +79,11 @@
   background-color: #050505;
   color: #fff;
 }
-/* Kartu yang sudah tertimpa */
-.stack-card[data-past]::after,
-.hp-item[data-past] .hp-card {
-  background-color: color-mix(in srgb, rgb(var(--card-rgb)), #fff 35%);
+
+/* Awalnya gelap, lalu disinari dari atas */
+.stack-card::after, .hp-card {
+  background-color: color-mix(in srgb, rgb(var(--card-rgb)), #000 15%);
+  background-image:
+    linear-gradient(rgb(255 255 255 / calc(var(--lit, 0) * .4)), transparent 70%),
+    repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .09) 11px 12px);
 }
