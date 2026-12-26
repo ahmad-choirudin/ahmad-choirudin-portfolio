@@ -6,10 +6,12 @@ import Contact from "@/components/site/Contact";
 import { usePageMeta } from "@/usePageMeta";
 import { routes } from "@/config/seo";
 import { useStackPast } from "@/hooks/useStackPast";
+import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
 export default function Home() {
   usePageMeta(routes["/"]);
   useStackPast();
+  useSmoothScroll();
   return (
     <>
       <div className="home-type">
