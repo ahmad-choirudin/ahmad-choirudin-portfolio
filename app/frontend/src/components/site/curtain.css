@@ -1,43 +1,54 @@
 .curtain { height: calc(var(--h, 100svh) * 2); }
-.curtain-stage { position: sticky; top: var(--top, 0px); z-index: 10; display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; pointer-events: none; }
-.curtain-half { grid-area: 1 / 1; position: relative; }
+.curtain-stage { position: sticky; top: var(--top, 0px); z-index: 10; isolation: isolate; overflow: clip; pointer-events: none; }
 .curtain-rest { position: relative; isolation: isolate; margin-top: calc(var(--h, 100svh) * -2 + var(--nav, 4.5rem) - var(--top, 4.5rem)); }
 
 /* Hero pas satu layar */
-.curtain .curtain-half > section { height: calc(100svh - var(--nav, 4.5rem)); min-height: 0; }
+.curtain .curtain-hero > section { height: calc(100svh - var(--nav, 4.5rem)); min-height: 0; }
 .curtain .hero-wall { min-height: 0; }
+.curtain .hero-head, .curtain .hero-wall { pointer-events: auto; }
+.curtain [data-gone] .hero-head, .curtain [data-gone] .hero-wall { pointer-events: none; }
 
-/* ID card lebih kecil dan menyesuaikan tinggi layar */
-.curtain .hero-tag { container-type: size; }
+/* ID card menyesuaikan tinggi layar */
+.curtain .hero-wall .hero-tag { container-type: size; top: 1.4rem; }
 .curtain .hero-wall .tag-drop {
   --w: min(14rem, 60vw, calc((100cqh - 9rem) * .8));
   --drop: max(3rem, calc(50cqh - var(--w) * .625 - 3rem));
   width: var(--w);
 }
-
-/* HP: seluruh Hero meluncur ke pojok kiri atas */
-.curtain-r { display: none; }
-.curtain-l { background: var(--bg); pointer-events: auto; translate: calc(var(--e, 0) * -100%) calc(var(--e, 0) * -100%); }
-
-/* Desktop: tirai belah */
 @media (min-width: 900px) {
-  .curtain-r { display: block; }
-  .curtain-l { background: none; pointer-events: none; translate: none; }
-  .curtain .hero-head { background: var(--bg); translate: 0 calc(var(--e, 0) * -100%); opacity: calc(1 - var(--e, 0)); pointer-events: auto; }
-  .curtain-r .hero-head { visibility: hidden; }
-  .curtain .hero-wall { background: var(--bg); pointer-events: auto; }
-  .curtain-l .hero-wall { clip-path: inset(0 50% 0 0); translate: calc(var(--e, 0) * -50%) 0; }
-  .curtain-r .hero-wall { clip-path: inset(0 0 0 50%); translate: calc(var(--e, 0) * 50%) 0; }
   .curtain .hero-wall .tag-drop { --w: min(19rem, calc((100cqh - 9rem) * .8)); }
 }
 
-/* HP: halaman berikutnya membesar dari pojok kiri bawah */
-@media (max-width: 899px) {
-  .curtain-l { translate: none; }
-  .curtain-stage {
-    --s: calc(var(--e, 0) * 100%);
-    --y: calc(100% - var(--s));
-    clip-path: polygon(0 0, 100% 0, 100% 100%, var(--s) 100%, var(--s) var(--y), 0 var(--y));
-  }
+/* Bentuk kolom: tengah sejajar, ujung atas hitam, sudut membulat */
+.hero-wall.hero-wall .wall-col:nth-child(3) { margin-top: 2.4rem; }
+.hero-wall.hero-wall .wall-tab { background: #000; border-radius: .7rem .7rem 0 0; }
+.hero-wall.hero-wall .wall-window { border-top-color: #000; border-radius: 0 0 1.4rem 1.4rem; }
+.hero-wall.hero-wall .wall-col:nth-child(3) .wall-window { border-radius: .8rem .8rem 1.4rem 1.4rem; }
+.hero-wall.hero-wall .wall::after { display: none; }
+
+/* Lapisan transisi */
+.curtain-backdrop, .curtain-portal { position: absolute; opacity: var(--fade, 1); }
+.curtain-backdrop { inset: 0; z-index: 0; background: var(--bg); }
+.curtain-portal {
+  z-index: 1;
+  visibility: hidden;
+  box-sizing: border-box;
+  border-top: .3rem solid #000;
+  border-radius: .8rem .8rem 1.4rem 1.4rem;
+  background:
+    radial-gradient(rgb(var(--fg-rgb) / .2) 1px, transparent 1.6px) center top / 14px 14px,
+    color-mix(in srgb, rgb(var(--line-rgb)) 8%, rgb(var(--bg-rgb)));
+}
+.curtain-hero { position: relative; z-index: 2; }
+.curtain [data-moving] .curtain-portal { visibility: visible; }
+.curtain [data-moving] .hero-wall .wall-col:nth-child(3) { visibility: hidden; }
+
+/* Teks dan kolom samping naik pelan sambil memudar */
+.curtain .hero-head,
+.curtain .hero-wall .wall-col:not(:nth-child(3)) {
+  translate: 0 calc(var(--p, 0) * -9rem);
+  opacity: var(--side, 1);
 }
 
+/* ID card hanya memudar */
+.curtain .hero-wall .hero-tag { opacity: var(--card, 1); }
