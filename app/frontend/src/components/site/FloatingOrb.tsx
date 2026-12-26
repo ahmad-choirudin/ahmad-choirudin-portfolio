@@ -42,8 +42,16 @@ export default function FloatingOrb() {
 
       // Bola: melayang kiri-kanan sambil turun mengikuti scroll.
       const radius = vw >= 900 ? 64 : 48;
-      const cx = mix(radius + 24, vw - radius - 24, 0.5 + 0.5 * Math.cos(scrollY / 600));
-      const cy = vh * (0.45 + 0.35 * clamp(scrollY / max));
+      let cx = mix(radius + 24, vw - radius - 24, 0.5 + 0.5 * Math.cos(scrollY / 600));
+      let cy = vh * (0.45 + 0.35 * clamp(scrollY / max));
+
+      // Di layar lebar, bola berhenti di bawah judul kontak.
+      const stop = vw >= 768 ? document.getElementById("orb-stop")?.getBoundingClientRect() : undefined;
+      if (stop) {
+        const d = ease(clamp((vh - stop.top) / (stop.height + 40)));
+        cx = mix(cx, stop.left + stop.width / 2, d);
+        cy = mix(cy, stop.top + stop.height / 2, d);
+      }
       const spin = time * 0.0006 + scrollY * 0.003;
 
       items.forEach((el, i) => {
