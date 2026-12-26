@@ -3,7 +3,7 @@
 .curtain-rest { position: relative; isolation: isolate; margin-top: calc(var(--h, 100svh) * -2 + var(--nav, 4.5rem) - var(--top, 4.5rem)); }
 
 /* Hero pas satu layar */
-.curtain .curtain-hero > section { height: calc(100svh - var(--nav, 4.5rem)); min-height: 0; }
+.curtain .curtain-hero > section { height: calc(100dvh - var(--nav, 4.5rem)); min-height: 0; }
 .curtain .hero-wall { min-height: 0; }
 .curtain .hero-head, .curtain .hero-wall { pointer-events: auto; }
 .curtain [data-gone] .hero-head, .curtain [data-gone] .hero-wall { pointer-events: none; }
