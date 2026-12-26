@@ -5,7 +5,7 @@
 .stack-list { display: grid; gap: 8vh; margin-top: 3.5rem; padding-bottom: 4rem; }
 .stack-card {
   position: sticky;
-  top: calc(6.75rem + var(--n) * 2rem);
+  top: calc(max(6.75rem, 100dvh - 74rem) + var(--n) * 2rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
