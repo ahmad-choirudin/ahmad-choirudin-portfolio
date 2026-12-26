@@ -7,7 +7,7 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const ease = (n: number) => n * n * (3 - 2 * n);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-// Logo keluar dari ID card, berkeliaran, lalu bersatu jadi bola di "Projects I've built".
+// Di belakang konten: logo berkeliaran lalu bersatu jadi bola mulai "Projects I've built".
 export default function FloatingOrb() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -30,16 +30,18 @@ export default function FloatingOrb() {
       raf = 0;
       const vw = document.documentElement.clientWidth;
       const vh = innerHeight;
-      const appear = ease(clamp((scrollY - vh * 0.5) / (vh * 0.5)));
+      // Hilang total di Selected Work, muncul lagi saat "Projects I've built" masuk layar.
+      const list = document.getElementById("project-list");
+      const top = list ? list.getBoundingClientRect().top : vh;
+      const appear = ease(clamp((vh - top) / (vh * 0.3)));
       box.style.visibility = appear ? "visible" : "hidden";
       if (!appear || document.hidden) return;
 
-      const list = document.getElementById("project-list");
-      const gather = list ? clamp((vh - list.getBoundingClientRect().top) / (vh * 0.9)) : 0;
+      const gather = clamp((vh * 0.8 - top) / (vh * 0.8));
       const max = Math.max(1, document.documentElement.scrollHeight - vh);
 
       // Bola: melayang kiri-kanan sambil turun mengikuti scroll.
-      const radius = vw >= 900 ? 80 : 50;
+      const radius = vw >= 900 ? 180 : 130;
       const cx = mix(radius + 24, vw - radius - 24, 0.5 + 0.5 * Math.cos(scrollY / 600));
       const cy = vh * (0.45 + 0.35 * clamp(scrollY / max));
       const spin = time * 0.0006 + scrollY * 0.003;
@@ -55,8 +57,8 @@ export default function FloatingOrb() {
 
         // Bersatu satu per satu, bukan serentak.
         const g = ease(clamp(gather * 1.6 - (i / n) * 0.6));
-        const px = mix(mix(vw / 2, wx, appear), cx + rx * radius, g);
-        const py = mix(mix(vh / 2, wy, appear), cy + y * radius, g);
+        const px = mix(wx, cx + rx * radius, g);
+        const py = mix(wy, cy + y * radius, g);
 
         el.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%) scale(${mix(0.8, 0.7 + rz * 0.2, g)})`;
         el.style.opacity = String(appear * mix(0.35, 0.65 + rz * 0.35, g));
