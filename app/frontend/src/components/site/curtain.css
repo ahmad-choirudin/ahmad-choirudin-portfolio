@@ -1,8 +1,7 @@
 .curtain { height: calc(var(--h, 100svh) * 2); }
 .curtain-stage { position: sticky; top: var(--top, 0px); z-index: 10; display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; pointer-events: none; }
 .curtain-half { grid-area: 1 / 1; position: relative; }
-.curtain-rest { position: relative; margin-top: calc(var(--h, 100svh) * -2 + var(--nav, 4.5rem) - var(--top, 4.5rem)); }
-.curtain .floating-orb { visibility: visible; filter: opacity(max(0, calc(var(--p, 0) * 2 - 1))); }
+.curtain-rest { position: relative; isolation: isolate; margin-top: calc(var(--h, 100svh) * -2 + var(--nav, 4.5rem) - var(--top, 4.5rem)); }
 
 /* Hero pas satu layar */
 .curtain .curtain-half > section { height: calc(100svh - var(--nav, 4.5rem)); min-height: 0; }
