@@ -112,3 +112,39 @@
 
 /* Tekstur riak: cincin ganda dari sudut kanan bawah */
 .stack-card::before, .stack-card::after { background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 34px, rgb(var(--fg-rgb) / .08) 34px 35px, transparent 35px 41px, rgb(var(--fg-rgb) / .08) 41px 42px, transparent 42px 56px); }
+
+/* What I Do: kartu gantung dengan tali */
+.stack-side { display: none; }
+.stack-list { gap: 3.5rem; margin-top: 3.5rem; }
+
+.stack-card,
+.stack-card:nth-child(n) {
+  position: relative;
+  top: 0;
+  min-height: 0;
+  transform-origin: 50% -3.5rem;
+}
+
+/* Dua tali + simpul */
+.stack-card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 18%;
+  bottom: calc(100% - .5rem);
+  width: auto;
+  height: 4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(circle, var(--fg) 4px, transparent 5px) left bottom / 12px 12px no-repeat,
+    radial-gradient(circle, var(--fg) 4px, transparent 5px) right bottom / 12px 12px no-repeat,
+    linear-gradient(rgb(var(--fg-rgb) / .5), rgb(var(--fg-rgb) / .5)) 5px 0 / 2px 100% no-repeat,
+    linear-gradient(rgb(var(--fg-rgb) / .5), rgb(var(--fg-rgb) / .5)) calc(100% - 5px) 0 / 2px 100% no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stack-card { animation: hang 5s ease-in-out infinite alternate; }
+  .stack-card:nth-child(even) { animation-direction: alternate-reverse; }
+  @keyframes hang { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
+}
