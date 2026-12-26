@@ -45,3 +45,8 @@
 
 [data-opening] .hp-intro { visibility: hidden; }
 .curtain-rest .hp-tilt { scale: var(--zoom, 1); }
+
+/* Ujung kolom tidak terpotong saat bergerak ke atas */
+.curtain [data-moving] .curtain-hero > section,
+.curtain [data-moving] .hero-wall { overflow: visible; }
+.curtain [data-moving] .hero-head { z-index: 1; }
