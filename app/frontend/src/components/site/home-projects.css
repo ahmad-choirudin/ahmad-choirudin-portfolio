@@ -54,3 +54,11 @@
   .hp-tilt { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; width: 108%; margin-inline: -4%; top: 45%; translate: 0 -50%; }
   .hp-tilt img { aspect-ratio: 16 / 10; }
 }
+
+/* HP berlayar pendek: kartu tetap menumpuk */
+@media (max-width: 767px) and (min-height: 560px) {
+  .hp-item { position: sticky; top: calc(4.75rem + var(--i) * 2.25rem); }
+  .hp-card { box-shadow: 0 -10px 24px rgb(0 0 0 / .35); gap: .75rem; padding: 1rem; }
+  .hp-count { margin-block: .5rem; }
+  .hp-count strong { font-size: 2rem; }
+}
