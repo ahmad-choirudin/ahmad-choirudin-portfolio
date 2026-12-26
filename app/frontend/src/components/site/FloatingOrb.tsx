@@ -38,6 +38,13 @@ export default function FloatingOrb() {
       if (!appear || document.hidden) return;
 
       const gather = clamp((vh * 0.8 - top) / (vh * 0.8));
+
+      // Pencar di About Me, lalu bersatu lagi di What I Do.
+      const passed = (id: string, at: number) => {
+        const rect = document.getElementById(id)?.getBoundingClientRect();
+        return rect ? ease(clamp((vh * at - rect.top) / (vh * 0.25))) : 0;
+      };
+      const scatter = passed("about", 0.6) * (1 - passed("services", 0.45));
       const max = Math.max(1, document.documentElement.scrollHeight - vh);
 
       // Bola: melayang kiri-kanan sambil turun mengikuti scroll.
@@ -49,7 +56,7 @@ export default function FloatingOrb() {
       const stop = vw >= 768 ? document.getElementById("orb-stop")?.getBoundingClientRect() : undefined;
       if (stop) {
         const d = ease(clamp((vh - stop.top) / (stop.height + 40)));
-        cx = mix(cx, stop.left + radius + 20, d);
+        cx = mix(cx, stop.left + stop.width / 2, d);
         cy = mix(cy, stop.top + stop.height / 2, d);
       }
       const spin = time * 0.0006 + scrollY * 0.003;
@@ -64,7 +71,7 @@ export default function FloatingOrb() {
         const rz = z * Math.cos(spin) - x * Math.sin(spin);
 
         // Bersatu satu per satu, bukan serentak.
-        const g = ease(clamp(gather * 1.6 - (i / n) * 0.6));
+        const g = ease(clamp(gather * 1.6 - (i / n) * 0.6)) * (1 - scatter);
         const px = mix(wx, cx + rx * radius, g);
         const py = mix(wy, cy + y * radius, g);
 
