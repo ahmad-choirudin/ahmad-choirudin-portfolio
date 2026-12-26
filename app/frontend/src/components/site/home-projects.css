@@ -62,3 +62,8 @@
   .hp-count { margin-block: .5rem; }
   .hp-count strong { font-size: 2rem; }
 }
+
+/* Riak lebih rapat */
+.hp-card, .hp-tab {
+  background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 14px, rgb(var(--fg-rgb) / .09) 14px 15px, transparent 15px 19px, rgb(var(--fg-rgb) / .09) 19px 20px, transparent 20px 26px);
+}
