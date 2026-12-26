@@ -36,8 +36,8 @@ export default function Curtain({ children }: { children: ReactNode }) {
         // Desktop: kotak di belakang ID card membesar.
         s.style.clipPath = "";
         s.style.setProperty("--p", String(p));
-        s.style.setProperty("--side", String(1 - clamp(p / 0.6)));
-        s.style.setProperty("--card", String(1 - clamp(p / 0.12)));
+        s.style.setProperty("--side", String(1 - clamp(p / 0.3)));
+        s.style.setProperty("--card", String(1 - clamp(p / 0.2)));
         s.toggleAttribute("data-moving", p > 0);
         s.toggleAttribute("data-gone", p > 0.15);
 
@@ -55,7 +55,10 @@ export default function Curtain({ children }: { children: ReactNode }) {
           const x = mix(from.left - base.left, 0, t);
           const y = mix(from.top - base.top, 0, t);
           const width = mix(from.width, base.width, t);
-          const height = mix(from.height, base.height, t);
+          // Ujung bawah jendela mengikuti ujung kolom samping supaya tidak menonjol sendiri.
+          const side = s.querySelector(".wall-col:nth-child(2) .wall-window")?.getBoundingClientRect();
+          const bottom = mix((side ?? from).bottom - base.top, base.height, t);
+          const height = Math.max(0, bottom - y);
           const r = mix(14, 0, t);
           const hole = `M${x + r} ${y}H${x + width - r}Q${x + width} ${y} ${x + width} ${y + r}V${y + height - r}Q${x + width} ${y + height} ${x + width - r} ${y + height}H${x + r}Q${x} ${y + height} ${x} ${y + height - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`;
           const clip = `path(evenodd, "M0 0H${base.width}V${base.height}H0Z ${hole}")`;
