@@ -15,12 +15,12 @@ export default function LanguageSwitch() {
           aria-label={LANGS[k]}
           aria-pressed={lang === k}
           onClick={() => {
-            if (!open && lang === k && matchMedia("(max-width: 767px)").matches) return setOpen(true);
+            if (!open && lang === k && matchMedia("(max-width: 1023px)").matches) return setOpen(true);
             setOpen(false);
             setLang(k);
           }}
           className={`h-8 min-w-8 rounded-full px-2 text-xs font-bold ${
-            lang === k ? "bg-fg text-bg" : `text-muted ${open ? "" : "max-md:hidden"}`
+            lang === k ? "bg-fg text-bg" : `text-muted ${open ? "" : "max-lg:hidden"}`
           }`}
         >
           {SHORT[k]}
