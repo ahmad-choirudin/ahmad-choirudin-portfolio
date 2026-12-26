@@ -1,6 +1,5 @@
 import { t } from "@/i18n";
 import { site } from "@/data/site";
-import OrbTech from "./OrbTech";
 import "./id-card.css";
 
 const bounce = () => {
@@ -17,13 +16,6 @@ export default function IdCard() {
       <span className="tag-nail" aria-hidden="true" />
       <div className="tag-drop">
         <div className="tag-swing">
-          {/* Orbit logo, selalu di belakang kartu */}
-          <div
-            aria-hidden="true"
-            style={{ position: "absolute", left: "50%", top: "50%", width: "150%", aspectRatio: "1", translate: "-50% -50%", zIndex: 0, pointerEvents: "none" }}
-          >
-            <OrbTech />
-          </div>
           <span className="tag-lanyard" aria-hidden="true" />
           <button type="button" className="tag-card" onClick={bounce} aria-label="Bounce the name tag again">
             <span className="tag-slot" aria-hidden="true" />
