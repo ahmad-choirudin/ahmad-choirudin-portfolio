@@ -83,7 +83,6 @@
 /* Judul "What I Do" ikut bersama tumpukan */
 @media (min-height: 601px) {
   #services { --stack-top: max(13rem, 100dvh - 74rem); }
-
   #services > div > div:first-child {
     position: sticky;
     top: calc(var(--stack-top) - 8.5rem);
@@ -94,22 +93,23 @@
   #services .stack-card { top: calc(var(--stack-top) + var(--n) * 2rem); }
 }
 
-/* Riak tunggal, rapat */
+/* Agak terang dari awal, yang tertimpa jadi lebih terang */
 .stack-card::after, .hp-card {
-  background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .09) 11px 12px);
-  transition: background-color .5s;
-}
-/* Tab hitam polos */
-.stack-card::before, .hp-tab {
-  background-image: none;
-  background-color: #050505;
-  color: #fff;
-}
-
-/* Awalnya gelap, lalu disinari dari atas */
-.stack-card::after, .hp-card {
-  background-color: color-mix(in srgb, rgb(var(--card-rgb)), #000 15%);
+  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(12% + var(--lit, 0) * 18%));
   background-image:
-    linear-gradient(rgb(255 255 255 / calc(var(--lit, 0) * .4)), transparent 70%),
+    linear-gradient(rgb(255 255 255 / calc(var(--lit, 0) * .25)), transparent 70%),
     repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .09) 11px 12px);
 }
+:root:not([data-theme="light"]) :is(.stack-card, .hp-card) { --muted-rgb: 225 225 225; }
+
+/* Ujung miring seperti di hero */
+.stack-card::before, .hp-tab {
+  border: 0;
+  border-radius: .4rem .4rem 0 0;
+  background-image: none;
+  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 22%);
+  color: var(--fg);
+  clip-path: polygon(0 0, 80% 0, 100% 100%, 0 100%);
+}
+.stack-card:nth-child(n + 3)::before,
+.hp-item:nth-of-type(n + 3) .hp-tab { clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
