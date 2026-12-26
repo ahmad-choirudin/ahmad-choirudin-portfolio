@@ -87,3 +87,18 @@
 /* Berhenti di batas bawah Selected Work */
 html { scroll-snap-type: y proximity; }
 .hp-wall { scroll-snap-align: end; scroll-snap-stop: always; }
+
+/* Selected Work naik bergantian dari bawah */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+    .hp-wall .hp-intro { animation: none; }
+    .hp-wall .hp-intro > * {
+      animation: hp-up linear both;
+      animation-timeline: --hp-wall;
+      animation-range: contain 70% contain 85%;
+    }
+    .hp-wall .hp-intro > :nth-child(2) { animation-range: contain 77% contain 92%; }
+    .hp-wall .hp-intro > :nth-child(3) { animation-range: contain 84% contain 99%; }
+  }
+}
+@keyframes hp-up { from { opacity: 0; translate: 0 4rem; } to { opacity: 1; translate: 0 0; } }
