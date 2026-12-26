@@ -1,74 +1,93 @@
 import { useEffect, useRef } from "react";
-import Orb from "./Orb";
-import OrbTech from "./OrbTech";
+import { orbIcons } from "@/data/orbIcons";
+import { COLORS } from "./OrbTech";
 import "./floating.css";
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
+const ease = (n: number) => n * n * (3 - 2 * n);
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
+// Logo keluar dari ID card, berkeliaran, lalu bersatu jadi bola di "Projects I've built".
 export default function FloatingOrb() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const box = ref.current;
+    if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const items = Array.from(box.children) as HTMLElement[];
+    const n = items.length;
+    // Titik tersebar rata di permukaan bola (spiral Fibonacci).
+    const sphere = items.map((_, i) => {
+      const y = 1 - (2 * (i + 0.5)) / n;
+      const r = Math.sqrt(1 - y * y);
+      const a = i * Math.PI * (3 - Math.sqrt(5));
+      return [Math.cos(a) * r, y, Math.sin(a) * r] as const;
+    });
     let raf = 0;
 
-    const update = () => {
+    const update = (time: number) => {
       raf = 0;
-      const tag = document.querySelector<HTMLElement>(".hero-tag");
-      const drop = tag?.querySelector<HTMLElement>(".tag-drop");
-      const card = tag?.querySelector<HTMLElement>(".tag-card");
-      if (!tag || !drop || !card) return;
+      const vw = document.documentElement.clientWidth;
+      const vh = innerHeight;
+      const appear = ease(clamp((scrollY - vh * 0.5) / (vh * 0.5)));
+      box.style.visibility = appear ? "visible" : "hidden";
+      if (!appear || document.hidden) return;
 
-      const y = scrollY;
-      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      const t = clamp(y / (innerHeight * 0.7));
-      const p = t * t * (3 - 2 * t);
+      const list = document.getElementById("project-list");
+      const gather = list ? clamp((vh - list.getBoundingClientRect().top) / (vh * 0.9)) : 0;
+      const max = Math.max(1, document.documentElement.scrollHeight - vh);
 
-      const box = tag.getBoundingClientRect();
-      const bigSize = Math.min(Math.max(card.offsetWidth * 2.1, 320), innerWidth * 1.25, 800);
-      const bigX = box.left + box.width / 2;
-      const bigY = box.top + parseFloat(getComputedStyle(drop).paddingTop) + card.offsetHeight / 2;
+      // Bola: melayang kiri-kanan sambil turun mengikuti scroll.
+      const radius = vw >= 900 ? 80 : 50;
+      const cx = mix(radius + 24, vw - radius - 24, 0.5 + 0.5 * Math.cos(scrollY / 600));
+      const cy = vh * (0.45 + 0.35 * clamp(scrollY / max));
+      const spin = time * 0.0006 + scrollY * 0.003;
 
-      const smallSize = innerWidth >= 900 ? 192 : 128;
-      const travel = innerWidth - smallSize - 16;
-      const smallX = 8 + travel * ((w) => (innerWidth >= 900 ? w : w + (1 - w) * clamp(1 + (y - max) / (innerHeight * 0.6))))(0.5 + 0.5 * Math.cos(y / 600)) + smallSize / 2;
-      const smallY = innerHeight * (0.1 + 0.4 * clamp(y / innerHeight) + 0.3 * clamp(y / max)) + smallSize / 2;
+      items.forEach((el, i) => {
+        // Fase mencari: tiap logo punya lintasan acak sendiri.
+        const wx = vw * (0.5 + 0.42 * Math.sin(time * 0.0004 * (1 + (i % 3) * 0.3) + i * 2.4));
+        const wy = vh * (0.5 + 0.36 * Math.cos(time * 0.0003 * (1 + (i % 4) * 0.2) + i * 1.7));
 
-      const mix = (a: number, b: number) => a + (b - a) * p;
-      const size = mix(bigSize, smallSize);
-      el.style.width = `${size}px`;
-      el.style.transform = `translate3d(${mix(bigX, smallX) - size / 2}px, ${mix(bigY, smallY) - size / 2}px, 0)`;
-      el.style.zIndex = t < 0.9 ? "5" : "20";
+        const [x, y, z] = sphere[i];
+        const rx = x * Math.cos(spin) + z * Math.sin(spin);
+        const rz = z * Math.cos(spin) - x * Math.sin(spin);
 
-      const globe = el.querySelector<HTMLElement>(".floating-orb__canvas");
-      if (globe) globe.style.opacity = t < 0.9 ? "0" : "";
+        // Bersatu satu per satu, bukan serentak.
+        const g = ease(clamp(gather * 1.6 - (i / n) * 0.6));
+        const px = mix(mix(vw / 2, wx, appear), cx + rx * radius, g);
+        const py = mix(mix(vh / 2, wy, appear), cy + y * radius, g);
 
-      const wall = document.querySelector<HTMLElement>(".hp-wall");
-      const opened = Number(document.querySelector<HTMLElement>(".curtain")?.style.getPropertyValue("--p") || 0) > 0.5;
-      el.style.opacity = wall && opened && wall.getBoundingClientRect().bottom > innerHeight * 0.5 ? "0" : "1";
+        el.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%) scale(${mix(0.8, 0.7 + rz * 0.2, g)})`;
+        el.style.opacity = String(appear * mix(0.35, 0.65 + rz * 0.35, g));
+        el.style.zIndex = String(Math.round(rz * 10) + 10);
+      });
+
+      raf = requestAnimationFrame(update);
     };
 
-    const schedule = () => {
-      raf ||= requestAnimationFrame(update);
-    };
-    const ro = new ResizeObserver(schedule);
-    ro.observe(document.body);
-    update();
-    addEventListener("scroll", schedule, { passive: true });
-    addEventListener("resize", schedule);
+    const start = () => { raf ||= requestAnimationFrame(update); };
+    start();
+    addEventListener("scroll", start, { passive: true });
+    addEventListener("resize", start);
+    document.addEventListener("visibilitychange", start);
     return () => {
       cancelAnimationFrame(raf);
-      ro.disconnect();
-      removeEventListener("scroll", schedule);
-      removeEventListener("resize", schedule);
+      removeEventListener("scroll", start);
+      removeEventListener("resize", start);
+      document.removeEventListener("visibilitychange", start);
     };
   }, []);
 
   return (
-    <div ref={ref} className="floating-orb" aria-hidden="true">
-      <Orb className="floating-orb__canvas" />
-      <OrbTech />
+    <div ref={ref} className="logo-swarm" aria-hidden="true">
+      {orbIcons.map((icon) => (
+        <span key={icon.name} className="orb-tech__item" style={{ color: COLORS[icon.name] }}>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d={icon.path} />
+          </svg>
+        </span>
+      ))}
     </div>
   );
 }
