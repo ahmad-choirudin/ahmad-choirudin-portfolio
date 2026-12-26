@@ -31,11 +31,17 @@
 .curtain-hero { position: relative; z-index: 2; }
 .curtain [data-moving] .hero-wall .wall-col:nth-child(3) { visibility: hidden; }
 
-/* Judul naik sambil memudar; kolom samping tetap terang dan naik pelan */
+/* Judul naik sambil memudar; kolom samping tetap terang dan menjauh ke belakang */
 .curtain .hero-head { translate: 0 calc(var(--p, 0) * -9rem); opacity: var(--side, 1); }
-.curtain .hero-wall .wall-col:not(:nth-child(3)) { translate: 0 calc(var(--p, 0) * -4rem); }
+.curtain .hero-wall .wall-col:not(:nth-child(3)) {
+  transform-origin: 50% 0; /* tetap di jalurnya, tidak berkumpul ke tengah */
+  translate: 0 calc(var(--p, 0) * -35%);
+  scale: calc(1 - var(--p, 0) * .35);
+  filter: brightness(calc(1 - var(--p, 0) * .5));
+}
 
 /* ID card cepat hilang */
 .curtain .hero-wall .hero-tag { opacity: var(--card, 1); }
 
 [data-opening] .hp-intro { visibility: hidden; }
+.curtain-rest .hp-tilt { scale: var(--zoom, 1); }
