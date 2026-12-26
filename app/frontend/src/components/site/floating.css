@@ -1,14 +1,6 @@
-.floating-orb {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: -1;
-  pointer-events: none;
-  transform: translate3d(0, -100vh, 0);
-  transition: opacity .4s;
-}
-.floating-orb__canvas { display: block; position: relative; z-index: 1; width: 100%; opacity: .5; }
-@media (prefers-reduced-motion: reduce) { .floating-orb { display: none; } }
+.logo-swarm { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; visibility: hidden; }
+.logo-swarm .orb-tech__item { left: 0; top: 0; }
+@media (prefers-reduced-motion: reduce) { .logo-swarm { display: none; } }
 
 .orb-tech { position: absolute; inset: 0; }
 .orb-tech__item {
