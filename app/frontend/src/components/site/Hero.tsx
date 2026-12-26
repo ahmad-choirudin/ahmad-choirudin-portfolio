@@ -13,18 +13,18 @@ const GREETING = {
 };
 
 const HEADLINE = {
-  en: "I research Web3 and build digital products.",
-  id: "Saya meriset Web3 dan membangun produk digital.",
-  zh: "我研究 Web3，也打造数字产品。",
-  ar: "أبحث في Web3 وأبني منتجات رقمية.",
+  en: "I build websites and web apps, mostly for Web3.",
+  id: "Saya membuat website dan aplikasi web, terutama untuk Web3.",
+  zh: "我打造网站和网页应用，主要面向 Web3。",
+  ar: "أبني مواقع وتطبيقات ويب، خصوصًا لمجال Web3.",
 };
 
 const VIEW_WORK = { en: "View projects", id: "Lihat proyek", zh: "查看项目", ar: "عرض المشاريع" };
 const SUBLINE = {
-  en: "AI data evaluator & frontend developer, open to remote work.",
-  id: "Evaluator data AI & frontend developer, terbuka untuk kerja remote.",
-  zh: "AI 数据评估员与前端开发者，可远程工作。",
-  ar: "مقيّم بيانات الذكاء الاصطناعي ومطوّر واجهات، متاح للعمل عن بُعد.",
+  en: "Frontend developer. I also research crypto projects and evaluate AI outputs. Open to remote work.",
+  id: "Frontend developer. Saya juga meriset proyek kripto dan mengevaluasi output AI. Terbuka untuk kerja remote.",
+  zh: "前端开发者，同时研究加密项目并评估 AI 输出。可远程工作。",
+  ar: "مطوّر واجهات، وأبحث أيضًا في مشاريع العملات المشفرة وأقيّم مخرجات الذكاء الاصطناعي. متاح للعمل عن بُعد.",
 };
 
 export default function Hero() {
