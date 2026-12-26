@@ -50,3 +50,11 @@
 .curtain [data-moving] .curtain-hero > section,
 .curtain [data-moving] .hero-wall { overflow: visible; }
 .curtain [data-moving] .hero-head { z-index: 1; }
+
+/* HP: ruang ID card dijamin cukup */
+@media (max-width: 899px) {
+  .curtain .curtain-hero > section { height: auto; min-height: calc(100svh - var(--nav, 4.5rem)); }
+  .curtain .hero-wall { min-height: 27rem; }
+  .curtain .hero-wall .hero-tag { top: 0; }
+  .curtain .hero-wall .tag-drop { --w: min(12rem, 52vw); --drop: 4rem; width: var(--w); }
+}
