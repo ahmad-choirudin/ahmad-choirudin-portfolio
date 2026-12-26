@@ -1,4 +1,4 @@
-.logo-swarm { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; visibility: hidden; }
+.logo-swarm { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; visibility: hidden; }
 .logo-swarm .orb-tech__item { left: 0; top: 0; }
 @media (prefers-reduced-motion: reduce) { .logo-swarm { display: none; } }
 
@@ -12,3 +12,6 @@
   box-shadow: 0 0 12px rgb(var(--accent-rgb) / .25);
 }
 .orb-tech__item svg { width: 1.5rem; height: 1.5rem; }
+
+.hero-logos { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.hero-logos .orb-tech__item { left: 0; top: 0; }
