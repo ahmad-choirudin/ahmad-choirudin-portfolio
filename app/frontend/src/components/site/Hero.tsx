@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { lang, t } from "@/i18n";
 import HeroWall from "./HeroWall";
 import IdCard from "./IdCard";
+import HeroLogos from "./HeroLogos";
 import { Container } from "./Section";
 
 const GREETING = {
@@ -23,7 +24,8 @@ const VIEW_WORK = { en: "View projects", id: "Lihat proyek", zh: "查看项目",
 export default function Hero() {
   return (
     <section className="flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden">
-      <div className="hero-head pb-6 pt-6 md:pt-8">
+      <div className="hero-head relative isolate pb-6 pt-6 md:pt-8">
+        <HeroLogos />
         <Container className="flex flex-col items-center text-center">
           <p className="hero-up relative z-10 mb-2 font-display text-lg font-bold text-muted md:text-2xl">
             {GREETING[lang]}
