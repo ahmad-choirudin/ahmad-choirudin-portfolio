@@ -84,10 +84,6 @@
 .stack-card:nth-child(n + 3)::before,
 .hp-item:nth-of-type(n + 3) .hp-tab { clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
 
-/* Berhenti di batas bawah Selected Work */
-html { scroll-snap-type: y proximity; }
-.hp-wall { scroll-snap-align: end; scroll-snap-stop: always; }
-
 /* Selected Work naik bergantian dari bawah */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
