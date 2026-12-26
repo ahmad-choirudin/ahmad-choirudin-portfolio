@@ -20,6 +20,12 @@ const HEADLINE = {
 };
 
 const VIEW_WORK = { en: "View projects", id: "Lihat proyek", zh: "查看项目", ar: "عرض المشاريع" };
+const SUBLINE = {
+  en: "AI data evaluator & frontend developer, open to remote work.",
+  id: "Evaluator data AI & frontend developer, terbuka untuk kerja remote.",
+  zh: "AI 数据评估员与前端开发者，可远程工作。",
+  ar: "مقيّم بيانات الذكاء الاصطناعي ومطوّر واجهات، متاح للعمل عن بُعد.",
+};
 
 export default function Hero() {
   return (
@@ -32,6 +38,9 @@ export default function Hero() {
           </p>
           <h1 className="hero-up relative z-10 max-w-3xl font-display text-[clamp(2rem,7vw,3.5rem)] font-bold leading-[1.1] tracking-tight">
             {HEADLINE[lang]}
+            <p className="hero-up relative z-10 mt-3 max-w-xl text-base text-muted md:text-lg">
+            {SUBLINE[lang]}
+            </p>
           </h1>
           <div className="hero-up relative z-10 mt-5 flex flex-wrap justify-center gap-3">
             <Link to="/work" className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg">
