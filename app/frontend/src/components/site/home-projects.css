@@ -63,27 +63,23 @@
   .hp-count strong { font-size: 2rem; }
 }
 
-/* Riak lebih rapat */
-.hp-card, .hp-tab {
-  background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 14px, rgb(var(--fg-rgb) / .09) 14px 15px, transparent 15px 19px, rgb(var(--fg-rgb) / .09) 19px 20px, transparent 20px 26px);
-}
-
-/* Riak tunggal, rapat */
+/* Agak terang dari awal, yang tertimpa jadi lebih terang */
 .stack-card::after, .hp-card {
-  background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .09) 11px 12px);
-  transition: background-color .5s;
-}
-/* Tab hitam polos */
-.stack-card::before, .hp-tab {
-  background-image: none;
-  background-color: #050505;
-  color: #fff;
-}
-
-/* Awalnya gelap, lalu disinari dari atas */
-.stack-card::after, .hp-card {
-  background-color: color-mix(in srgb, rgb(var(--card-rgb)), #000 15%);
+  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(12% + var(--lit, 0) * 18%));
   background-image:
-    linear-gradient(rgb(255 255 255 / calc(var(--lit, 0) * .4)), transparent 70%),
+    linear-gradient(rgb(255 255 255 / calc(var(--lit, 0) * .25)), transparent 70%),
     repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .09) 11px 12px);
 }
+:root:not([data-theme="light"]) :is(.stack-card, .hp-card) { --muted-rgb: 225 225 225; }
+
+/* Ujung miring seperti di hero */
+.stack-card::before, .hp-tab {
+  border: 0;
+  border-radius: .4rem .4rem 0 0;
+  background-image: none;
+  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 22%);
+  color: var(--fg);
+  clip-path: polygon(0 0, 80% 0, 100% 100%, 0 100%);
+}
+.stack-card:nth-child(n + 3)::before,
+.hp-item:nth-of-type(n + 3) .hp-tab { clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
