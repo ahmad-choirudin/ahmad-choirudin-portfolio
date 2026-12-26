@@ -4,15 +4,20 @@ import NetworkBackground from "./NetworkBackground";
 import FloatingOrb from "./FloatingOrb";
 import "./curtain.css";
 
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
+const ease = (n: number) => n * n * (3 - 2 * n);
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+// Transisi hero: kotak di belakang ID card membesar lalu memudar, membuka Selected Work.
 export default function Curtain({ children }: { children: ReactNode }) {
   const [motion] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches);
   const wrap = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const portal = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const w = wrap.current, s = stage.current;
-    if (!motion || !w || !s) return;
-    s.querySelectorAll<HTMLElement>(".curtain-r a, .curtain-r button").forEach((el) => { el.tabIndex = -1; });
+    const w = wrap.current, s = stage.current, box = portal.current;
+    if (!motion || !w || !s || !box) return;
 
     let raf = 0;
     const update = () => {
@@ -20,23 +25,26 @@ export default function Curtain({ children }: { children: ReactNode }) {
       const nav = document.querySelector("header")?.offsetHeight ?? 0;
       const h = s.offsetHeight;
       const top = Math.min(nav, innerHeight - h);
-      const p = Math.min(1, Math.max(0, (top - w.getBoundingClientRect().top) / h));
-      const e = p * p * (3 - 2 * p);
-      w.style.setProperty("--p", String(p));
-      w.style.setProperty("--e", String(e));
-      s.style.visibility = p === 1 ? "hidden" : "";
+      const p = clamp((top - w.getBoundingClientRect().top) / h);
 
-      // HP: kotak halaman berikutnya membesar dari kanan, setinggi batas bawah ID card.
-      const W = s.offsetWidth;
-      const card = s.querySelector(".curtain-l .tag-card")?.getBoundingClientRect();
-      const b = card ? Math.min(h, card.bottom - s.getBoundingClientRect().top) : h * 0.75;
-      const x = W * (1 - e);
-      const y1 = b * (1 - e);
-      const y2 = b + (h - b) * e;
-      const k = Math.min(32, (W - x) / 2, (y2 - y1) / 2);
-      s.style.clipPath = innerWidth < 900 && p > 0 && p < 1
-        ? `path("M0 0H${W}V${y1}H${x + k}Q${x} ${y1} ${x} ${y1 + k}V${y2 - k}Q${x} ${y2} ${x + k} ${y2}H${W}V${h}H0Z")`
-        : "";
+      s.style.setProperty("--p", String(p));
+      s.style.setProperty("--side", String(1 - clamp(p / 0.6)));
+      s.style.setProperty("--card", String(1 - clamp((p - 0.15) / 0.4)));
+      s.style.setProperty("--fade", String(1 - clamp((p - 0.45) / 0.45)));
+      s.style.visibility = p === 1 ? "hidden" : "";
+      s.toggleAttribute("data-moving", p > 0);
+      s.toggleAttribute("data-gone", p > 0.4);
+
+      const column = s.querySelector(".wall-col:nth-child(3) .wall-window");
+      if (column) {
+        const from = column.getBoundingClientRect();
+        const base = s.getBoundingClientRect();
+        const t = ease(clamp((p - 0.05) / 0.7));
+        box.style.left = `${mix(from.left - base.left, 0, t)}px`;
+        box.style.top = `${mix(from.top - base.top, 0, t)}px`;
+        box.style.width = `${mix(from.width, base.width, t)}px`;
+        box.style.height = `${mix(from.height, base.height, t)}px`;
+      }
 
       const root = w.parentElement;
       root?.style.setProperty("--h", `${h}px`);
@@ -73,10 +81,9 @@ export default function Curtain({ children }: { children: ReactNode }) {
     <div>
       <div ref={wrap} className="curtain">
         <div ref={stage} className="curtain-stage">
-          <div className="curtain-half curtain-l">
-            <Hero />
-          </div>
-          <div className="curtain-half curtain-r" aria-hidden="true">
+          <div className="curtain-backdrop" aria-hidden="true" />
+          <div ref={portal} className="curtain-portal" aria-hidden="true" />
+          <div className="curtain-hero">
             <Hero />
           </div>
         </div>
