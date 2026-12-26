@@ -1,13 +1,15 @@
 import { useEffect } from "react";
 
-// Tandai kartu yang sudah tertimpa kartu berikutnya.
+// --lit: 0 (gelap) sampai 1 (tersinari), mengikuti naiknya kartu berikutnya.
 export function useStackPast() {
   useEffect(() => {
     const update = () => {
       document.querySelectorAll<HTMLElement>(".stack-card, .hp-item").forEach((el) => {
         const next = el.nextElementSibling;
-        const past = !!next && next.getBoundingClientRect().top - el.getBoundingClientRect().top < el.offsetHeight * 0.4;
-        el.toggleAttribute("data-past", past);
+        if (!next) return;
+        const dist = next.getBoundingClientRect().top - el.getBoundingClientRect().top;
+        const lit = Math.min(1, Math.max(0, 1 - (dist - 36) / el.offsetHeight));
+        el.style.setProperty("--lit", lit.toFixed(3));
       });
     };
     update();
