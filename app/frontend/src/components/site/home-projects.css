@@ -1,4 +1,5 @@
-.hp { --hp-bg: #232325; --hp-card: #2f2f32; background: var(--hp-bg); color: var(--fg); }
+.hp { --hp-bg: #232325; --hp-card: #2f2f32; color: var(--fg); }
+.hp-wall { background: var(--hp-bg); }
 :root[data-theme="light"] .hp { --hp-bg: #e6e6e8; --hp-card: #fff; }
 .hp-wall { overflow: hidden; padding: 6rem 0 4rem; }
 .hp-tilt { rotate: -5deg; display: grid; gap: .75rem; margin-block: 2rem 4rem; direction: ltr; }
@@ -6,7 +7,7 @@
 .hp-row img { width: clamp(12rem, 30vw, 24rem); aspect-ratio: 16/9; object-fit: cover; border-radius: .75rem; }
 .hp-intro, .hp-list { max-width: 64rem; margin-inline: auto; padding-inline: 1.25rem; }
 .hp-intro p { margin-block: 1rem 1.5rem; color: rgb(var(--muted-rgb)); }
-.hp-list { max-width: none; background: var(--bg); padding-inline: max(1.25rem, 50% - 30.75rem); padding-block: 4rem 6rem; display: grid; gap: 3rem; }
+.hp-list { max-width: none; padding-inline: max(1.25rem, 50% - 30.75rem); padding-block: 4rem 6rem; display: grid; gap: 3rem; }
 .hp-tab { display: inline-block; background: var(--hp-card); padding: .6rem 1.2rem; border-radius: .9rem .9rem 0 0; font-size: .8rem; font-weight: 600; }
 .hp-card { display: grid; gap: 1.5rem; padding: 1.25rem; background: var(--hp-card); border: 1px solid rgb(var(--line-rgb) / .12); border-radius: 1.25rem; }
 @media (min-width: 768px) { .hp-card { grid-template-columns: 1fr 1fr; align-items: center; padding: 2rem; } .hp-shot { order: 1; } }
