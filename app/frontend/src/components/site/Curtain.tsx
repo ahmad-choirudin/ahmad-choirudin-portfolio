@@ -81,8 +81,10 @@ export default function Curtain({ children }: { children: ReactNode }) {
           </div>
         </div>
       </div>
-      <div className="curtain-rest">{children}</div>
-      <FloatingOrb />
+      <div className="curtain-rest">
+        <FloatingOrb />
+        {children}
+      </div>
     </div>
   );
 }
