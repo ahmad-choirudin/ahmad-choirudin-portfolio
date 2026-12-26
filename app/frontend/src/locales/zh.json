@@ -220,5 +220,22 @@
   "Primary": "主导航",
   "Mobile": "移动导航",
   "Open menu": "打开菜单",
-  "Close menu": "关闭菜单"
+  "Close menu": "关闭菜单",
+  "I designed and built the dashboard, including the CoinGecko and DefiLlama integrations, crypto news, and a read-only wallet checker.": "我设计并开发了这个仪表板，包括 CoinGecko 和 DefiLlama 集成、加密新闻以及只读钱包查询。",
+  "Crypto research meant juggling many tabs: CoinGecko for prices, DefiLlama for DeFi data, news sites for market updates, and block explorers for wallets. I wanted it all in one dashboard so research would be more practical and organized.": "做加密研究时需要同时打开许多标签页：用 CoinGecko 看价格，用 DefiLlama 查 DeFi 数据，用新闻网站了解市场动态，用区块链浏览器查钱包。我希望把它们整合到一个仪表板中，让研究更高效、更有条理。",
+  "The hardest part was combining APIs with different structures and behavior while keeping the dashboard light and easy to use. I studied each API's documentation, organized data fetching, and built the features step by step. The wallet checker is read-only, so users never connect a wallet or grant transaction access.": "最大的挑战是整合结构和运作方式各不相同的 API，同时保持仪表板轻量易用。我研读了各 API 文档，梳理数据获取流程，并逐步开发功能。钱包查询为只读模式，用户无需连接钱包或授予交易权限。",
+  "The dashboard tracks crypto prices, shows DeFi TVL and ecosystem data, follows crypto news, and checks wallets read-only. I built it for my own research and now use it as one of my research tools and as a portfolio piece for Web3 and API integration work.": "该仪表板可追踪加密货币价格、展示 DeFi TVL 和生态数据、跟踪加密新闻，并以只读方式查询钱包。它最初为我的个人研究而建，现在是我的研究工具之一，也是展示 Web3 开发和 API 集成能力的作品。",
+  "The problem": "问题",
+  "The challenge": "挑战",
+  "The outcome": "成果",
+  "Built solo: concept, app structure, UI/UX design and frontend implementation, with technical documentation and references along the way.": "独立完成：概念、应用结构、UI/UX 设计和前端实现，过程中参考了技术文档与资料。",
+  "Every airdrop has its own tasks, deadlines, requirements and progress. Tracking them across Telegram, project sites and spreadsheets made it easy to miss a task or deadline.": "每个空投都有不同的任务、截止日期、要求和进度。分散在 Telegram、项目网站和表格中记录，很容易漏掉任务或错过期限。",
+  "Keeping tracking simple and the dashboard uncluttered as projects and tasks grow. I split the app into components, structured the data, and saved progress in the browser with LocalStorage. Data is entered and updated manually.": "难点是在项目和任务增多时，仍保持操作简单、界面不拥挤。我将应用拆分为组件，整理数据结构，并用浏览器 LocalStorage 保存进度。数据由用户手动录入和更新。",
+  "A dashboard I can use to manage my airdrop activity in a more organized way. Built for my own needs, it is also a portfolio piece for frontend work and understanding Web3 users.": "一个让我能更有条理地管理空投活动的仪表板。它为个人需要而建，也是展示前端开发能力和对 Web3 用户需求理解的作品。",
+  "Built solo: product concept, visual direction, UI/UX design, character and asset selection, brand identity and frontend implementation.": "独立完成：产品概念、视觉方向、UI/UX 设计、角色与素材挑选、品牌形象和前端实现。",
+  "I wanted an NFT marketplace experience with its own identity: a collectible ecosystem, not just a page that lists and sells NFTs.": "我想打造有自身特色的 NFT 市场体验：一个收藏品生态，而不只是展示和出售 NFT 的页面。",
+  "Avoiding a template look while balancing visuals, performance and usability. I set a consistent design direction, structured the frontend into components, and optimized the visual assets.": "难点是避免模板感，同时兼顾视觉、性能和易用性。我确定了统一的设计方向，将前端组织为组件，并优化了视觉素材。",
+  "A working frontend prototype with sample data and assets: no smart contract or on-chain transactions yet. Next: wallet integration, smart contracts and on-chain NFT trading.": "目前是可访问的前端原型，使用示例数据和素材，尚无智能合约或链上交易。下一步：接入钱包、智能合约和链上 NFT 交易。",
+  "Built with React, Vite, Tailwind CSS, and Lucide React, with progress saved in LocalStorage.": "使用 React、Vite、Tailwind CSS 和 Lucide React 构建，进度保存在 LocalStorage。",
+  "NFT Marketplace · Frontend Prototype": "NFT 市场 · 前端原型"
 }
