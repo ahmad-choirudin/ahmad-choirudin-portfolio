@@ -52,12 +52,19 @@ export default function FloatingOrb() {
       let cx = mix(radius + 24, vw - radius - 24, 0.5 + 0.5 * Math.cos(scrollY / 600));
       let cy = vh * (0.45 + 0.35 * clamp(scrollY / max));
 
-      // Di layar lebar, bola berhenti di bawah judul kontak.
-      const stop = vw >= 768 ? document.getElementById("orb-stop")?.getBoundingClientRect() : undefined;
-      if (stop) {
-        const d = ease(clamp((vh - stop.top) / (stop.height + 40)));
-        cx = mix(cx, stop.left + stop.width / 2, d);
-        cy = mix(cy, stop.top + stop.height / 2, d);
+      if (vw >= 768) {
+        // Layar lebar: berhenti di bawah judul kontak.
+        const stop = document.getElementById("orb-stop")?.getBoundingClientRect();
+        if (stop) {
+          const d = ease(clamp((vh - stop.top) / (stop.height + 40)));
+          cx = mix(cx, stop.left + stop.width / 2, d);
+          cy = mix(cy, stop.top + stop.height / 2, d);
+        }
+      } else {
+        // HP: berhenti di pojok kanan bawah saat halaman hampir habis.
+        const d = ease(clamp(1 - (max - scrollY) / (vh * 0.5)));
+        cx = mix(cx, vw - radius - 20, d);
+        cy = mix(cy, vh - radius - 24, d);
       }
       const spin = time * 0.0006 + scrollY * 0.003;
 
