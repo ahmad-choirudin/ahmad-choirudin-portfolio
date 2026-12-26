@@ -9,6 +9,7 @@ import { routes } from "@/config/seo";
 
 export default function Home() {
   usePageMeta(routes["/"]);
+  useStackPast();
   return (
     <>
       <div className="home-type">
