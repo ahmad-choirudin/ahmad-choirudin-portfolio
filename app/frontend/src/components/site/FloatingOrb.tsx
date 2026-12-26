@@ -41,7 +41,7 @@ export default function FloatingOrb() {
       const max = Math.max(1, document.documentElement.scrollHeight - vh);
 
       // Bola: melayang kiri-kanan sambil turun mengikuti scroll.
-      const radius = vw >= 900 ? 80 : 50;
+      const radius = vw >= 900 ? 64 : 48;
       const cx = mix(radius + 24, vw - radius - 24, 0.5 + 0.5 * Math.cos(scrollY / 600));
       const cy = vh * (0.45 + 0.35 * clamp(scrollY / max));
       const spin = time * 0.0006 + scrollY * 0.003;
