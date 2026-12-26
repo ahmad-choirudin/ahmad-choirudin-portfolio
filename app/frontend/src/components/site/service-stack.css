@@ -113,3 +113,25 @@
 }
 .stack-card:nth-child(n + 3)::before,
 .hp-item:nth-of-type(n + 3) .hp-tab { clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
+
+/* What I Do: gaya folder dan file */
+.stack-card { padding: 2rem 1.75rem; }
+
+.stack-card::after {
+  border-radius: 14px;
+  background-image: none;
+  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(6% + var(--lit, 0) * 14%));
+  outline: 1px solid rgb(var(--fg-rgb) / .3);
+  outline-offset: -12px;
+}
+
+.stack-card:nth-child(n)::before {
+  clip-path: none;
+  border-radius: 12px 12px 0 0;
+  background-color: rgb(var(--fg-rgb));
+  color: rgb(var(--card-rgb));
+}
+
+@media (min-width: 900px) {
+  .stack-card { padding: 3rem; }
+}
