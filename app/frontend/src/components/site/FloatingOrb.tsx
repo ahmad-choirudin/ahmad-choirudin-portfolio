@@ -49,7 +49,7 @@ export default function FloatingOrb() {
       const stop = vw >= 768 ? document.getElementById("orb-stop")?.getBoundingClientRect() : undefined;
       if (stop) {
         const d = ease(clamp((vh - stop.top) / (stop.height + 40)));
-        cx = mix(cx, stop.left + stop.width / 2, d);
+        cx = mix(cx, stop.left + radius + 20, d);
         cy = mix(cy, stop.top + stop.height / 2, d);
       }
       const spin = time * 0.0006 + scrollY * 0.003;
