@@ -33,10 +33,10 @@ export default function Curtain({ children }: { children: ReactNode }) {
         // Desktop: kotak di belakang ID card membesar.
         s.style.clipPath = "";
         s.style.setProperty("--p", String(p));
-        s.style.setProperty("--side", String(1 - clamp(p / 0.3)));
-        s.style.setProperty("--card", String(1 - clamp((p - 0.35)));
+        s.style.setProperty("--side", String(1 - clamp(p / 0.2)));
+        s.style.setProperty("--card", String(1 - clamp(p / 0.2)));
         s.toggleAttribute("data-moving", p > 0);
-        s.toggleAttribute("data-gone", p > 0.4);
+        s.toggleAttribute("data-gone", p > 0.15);
 
         const column = s.querySelector(".wall-col:nth-child(3) .wall-window");
         bg.style.clipPath = "";
@@ -44,7 +44,7 @@ export default function Curtain({ children }: { children: ReactNode }) {
           // Lubang di latar hero: Selected Work langsung terlihat di dalamnya.
           const from = column.getBoundingClientRect();
           const base = s.getBoundingClientRect();
-          const t = ease(clamp((p - 0.05) / 0.7));
+          const t = ease(clamp((p - 0.08) / 0.67));
           const x = mix(from.left - base.left, 0, t);
           const y = mix(from.top - base.top, 0, t);
           const width = mix(from.width, base.width, t);
