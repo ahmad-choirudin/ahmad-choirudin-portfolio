@@ -9,6 +9,9 @@ export type Project = {
   demo: string;
   github: string;
   role?: string;
+  problem?: string;
+  challenge?: string;
+  outcome?: string;
   highlights?: string[];
   gallery?: { src: string; alt: string }[];
 };
@@ -34,6 +37,10 @@ export const projects: Project[] = [
   {
     image: "/projects/web3-research-os.webp",
     slug: "web3-research-os",
+    role: "I designed and built the dashboard, including the CoinGecko and DefiLlama integrations, crypto news, and a read-only wallet checker.",
+    problem: "Crypto research meant juggling many tabs: CoinGecko for prices, DefiLlama for DeFi data, news sites for market updates, and block explorers for wallets. I wanted it all in one dashboard so research would be more practical and organized.",
+    challenge: "The hardest part was combining APIs with different structures and behavior while keeping the dashboard light and easy to use. I studied each API's documentation, organized data fetching, and built the features step by step. The wallet checker is read-only, so users never connect a wallet or grant transaction access.",
+    outcome: "The dashboard tracks crypto prices, shows DeFi TVL and ecosystem data, follows crypto news, and checks wallets read-only. I built it for my own research and now use it as one of my research tools and as a portfolio piece for Web3 and API integration work.",
     title: "CUBBIE Web3 Research OS",
     category: "Dashboard",
     period: "Web3 Analytics · Research Dashboard",
