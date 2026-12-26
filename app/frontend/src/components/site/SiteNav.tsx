@@ -33,13 +33,13 @@ export default function SiteNav() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur">
-      <Container className="flex items-center justify-between py-4">
+      <Container className="flex items-center justify-between gap-6 py-4">
         <a href="/" className="flex items-center gap-2 font-medium" onClick={() => setOpen(false)}>
           <Logo className="h-7 w-7" />
           <span className="whitespace-nowrap text-sm sm:text-base"><span className="brand-name">{site.name}</span></span>
         </a>
 
-        <nav aria-label={t("Primary")} className="hidden gap-8 text-sm lg:flex">
+        <nav aria-label={t("Primary")} className="hidden gap-8 text-sm md:flex">
           {site.nav.map((n) => (
             <a
               key={n.to}
@@ -55,7 +55,7 @@ export default function SiteNav() {
         <div className="flex items-center gap-2 sm:gap-3">
           <LanguageSwitch />
           <ThemeToggle />
-          <div className="hidden lg:block">
+          <div className="hidden sm:block">
             <Magnetic>
               <a
                 href="/contact"
@@ -72,7 +72,7 @@ export default function SiteNav() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t("Close menu") : t("Open menu")}
-            className="grid h-10 w-10 place-items-center rounded-full border border-line lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full border border-line md:hidden"
           >
             <span className="relative block h-3 w-5" aria-hidden="true">
               <span
@@ -91,7 +91,7 @@ export default function SiteNav() {
       </Container>
 
       {open && (
-        <div id="mobile-menu" className="absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto overscroll-contain border-t border-line bg-bg lg:hidden">
+        <div id="mobile-menu" className="absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto overscroll-contain border-t border-line bg-bg md:hidden">
           <Container className="flex min-h-full flex-col justify-between gap-8 py-8">
             <nav aria-label={t("Mobile")} className="flex flex-col">
               {site.nav.map((n, i) => (
