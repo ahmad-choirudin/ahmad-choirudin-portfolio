@@ -42,9 +42,6 @@
   .hp-card { box-shadow: 0 -10px 24px rgb(0 0 0 / .35); }
 }
 
-/* Tekstur riak: cincin ganda dari sudut kanan bawah */
-.hp-card, .hp-tab { background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 34px, rgb(var(--fg-rgb) / .08) 34px 35px, transparent 35px 41px, rgb(var(--fg-rgb) / .08) 41px 42px, transparent 42px 56px); }
-
 /* HP: 2 kolom besar, miring */
 .hp-tilt { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; width: 112%; margin-inline: -8%; top: 0; translate: none; rotate: -5deg; }
 .hp-tilt img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: .6rem; }
@@ -63,26 +60,18 @@
   .hp-count strong { font-size: 2rem; }
 }
 
-/* Agak terang dari awal, yang tertimpa jadi lebih terang */
-.stack-card::after, .hp-card {
-  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(12% + var(--lit, 0) * 18%));
-  background-image:
-    linear-gradient(rgb(255 255 255 / calc(var(--lit, 0) * .25)), transparent 70%),
-    repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .09) 11px 12px);
+/* Kartu proyek berbentuk map: tab di kanan, makin terang saat tertimpa */
+.hp-list .hp-tab, .hp-list .hp-card {
+  background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(12% + var(--lit, 0) * 18%));
 }
-:root:not([data-theme="light"]) :is(.stack-card, .hp-card) { --muted-rgb: 225 225 225; }
-
-/* Ujung miring seperti di hero */
-.stack-card::before, .hp-tab {
-  border: 0;
-  border-radius: .4rem .4rem 0 0;
-  background-image: none;
-  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 22%);
-  color: var(--fg);
-  clip-path: polygon(0 0, 80% 0, 100% 100%, 0 100%);
+.hp-list .hp-tab {
+  display: block; width: 42%; margin-inline: auto 0 !important; padding: .45rem .5rem;
+  text-align: center; border-radius: 0 .9rem 0 0;
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
 }
-.stack-card:nth-child(n + 3)::before,
-.hp-item:nth-of-type(n + 3) .hp-tab { clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
+[dir="rtl"] .hp-list .hp-tab { border-radius: .9rem 0 0 0; clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%); }
+.hp-list .hp-card { border: 0; border-radius: .9rem; border-start-end-radius: 0; }
+:root:not([data-theme="light"]) .hp-card { --muted-rgb: 225 225 225; }
 
 /* Selected Work naik bergantian dari bawah */
 @supports (animation-timeline: view()) {
@@ -102,26 +91,4 @@
 /* Desktop: beri jarak lebih sebelum ke Projects */
 @media (min-width: 900px) and (min-height: 600px) {
   .hp-wall.hp-wall { height: 320svh; }
-}
-
-.hp-list .hp-tab {
-  margin-inline-start: 0 !important; min-width: 45%; border-radius: 1rem 0 0 0;
-  background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 24%);
-  clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%);
-}
-.hp-list .hp-card {
-  padding: 1rem; border-radius: 0 1.25rem 1.25rem 1.25rem; background-image: none;
-  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 24%);
-}
-.hp-list .hp-shot {
-  background: #f4f4f4; padding: .4rem; overflow: visible; rotate: -2deg;
-  box-shadow: .7rem -.4rem 0 -.2rem #bdbdbd;
-}
-.hp-list .hp-shot span { display: none; }
-@media (max-width: 767px) {
-  .hp-list .hp-card > div {
-    position: relative; margin: -2.5rem -1rem -1rem; padding: 1.25rem 1rem;
-    border-radius: 0 0 1.25rem 1.25rem;
-    background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 12%);
-  }
 }
