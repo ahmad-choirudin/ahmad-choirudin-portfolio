@@ -305,3 +305,24 @@ header a.rounded-full[href="/contact"] {
 header a.rounded-full[href="/contact"]:hover {
   box-shadow: 0 0 20px rgb(196 245 106 / .45);
 }
+
+/* View projects (hero) dan Case study: putih */
+.hero-head a[href$="/work"],
+.hp-actions .hp-btn {
+  background: #fff;
+  border: 1px solid #0a0a0a;
+  color: #0a0a0a;
+}
+
+/* Explore My Work: oranye */
+.hp-intro .hp-btn {
+  background: #ff7a1a;
+  border-color: #ff7a1a;
+  color: #0a0a0a;
+}
+
+.hero-head a[href$="/work"]:hover,
+.hp-actions .hp-btn:hover,
+.hp-intro .hp-btn:hover {
+  box-shadow: none;
+}
