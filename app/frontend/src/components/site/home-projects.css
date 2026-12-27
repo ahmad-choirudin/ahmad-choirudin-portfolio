@@ -1,15 +1,13 @@
 .hp { --hp-bg: #232325; --hp-card: #2f2f32; color: var(--fg); }
-.hp-wall { background: var(--hp-bg); }
 :root[data-theme="light"] .hp { --hp-bg: #e6e6e8; --hp-card: #fff; }
-.hp-wall { overflow: hidden; padding: 6rem 0 4rem; }
-.hp-tilt { rotate: -5deg; display: grid; gap: .75rem; margin-block: 2rem 4rem; direction: ltr; }
+.hp-wall { background: var(--hp-bg); overflow: visible; padding: 0; }
 .hp-row { display: flex; gap: .75rem; width: max-content; translate: -20rem 0; }
 .hp-row img { width: clamp(12rem, 30vw, 24rem); aspect-ratio: 16/9; object-fit: cover; border-radius: .75rem; }
 .hp-intro, .hp-list { max-width: 64rem; margin-inline: auto; padding-inline: 1.25rem; }
 .hp-intro p { margin-block: 1rem 1.5rem; color: rgb(var(--muted-rgb)); }
-.hp-list { max-width: none; padding-inline: max(1.25rem, 50% - 30.75rem); padding-block: 4rem 6rem; display: grid; gap: 3rem; }
-.hp-tab { display: inline-block; background: var(--hp-card); padding: .6rem 1.2rem; border-radius: .9rem .9rem 0 0; font-size: .8rem; font-weight: 600; }
-.hp-card { display: grid; gap: 1.5rem; padding: 1.25rem; background: var(--hp-card); border: 1px solid rgb(var(--line-rgb) / .12); border-radius: 1.25rem; }
+.hp-list { display: flex; flex-direction: column; gap: 3rem; max-width: none; padding-inline: max(1.25rem, 50% - 30.75rem); padding-block: 4rem 6rem; }
+.hp-tab { font-size: .8rem; font-weight: 600; }
+.hp-card { display: grid; gap: 1.5rem; padding: 1.25rem; }
 @media (min-width: 768px) { .hp-card { grid-template-columns: 1fr 1fr; align-items: center; padding: 2rem; } .hp-shot { order: 1; } }
 .hp-shot { display: block; overflow: hidden; border-radius: .75rem; border: 1px solid rgb(var(--line-rgb) / .15); }
 .hp-shot span { display: block; padding: .25rem .75rem; font-size: .5rem; opacity: .5; }
@@ -21,172 +19,67 @@
 .hp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; font-size: .9rem; }
 .hp-btn { display: inline-block; background: var(--accent); color: var(--bg); padding: .75rem 1.25rem; border-radius: 99px; font-size: .9rem; font-weight: 600; }
 
-/* Selected Work satu layar penuh: gambar di tengah, teks naik mengikuti scroll. */
-.hp-wall { overflow: visible; padding: 0; }
+/* Selected Work satu layar penuh */
 .hp-stage { position: relative; height: calc(100vh - 4.5rem); height: calc(100svh - 4.5rem); min-height: 34rem; overflow: hidden; }
-.hp-tilt { position: absolute; inset-inline: 0; top: 40%; margin: 0; translate: 0 -50%; }
 .hp-intro { position: absolute; inset-inline: 0; bottom: 0; padding-block: 3rem 2rem; background: linear-gradient(transparent, var(--hp-bg) 30%); }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
-    .hp-wall { height: 220vh; height: 220svh; view-timeline: --hp-wall block; }
-    .hp-stage { position: sticky; top: 4.5rem; }
-    .hp-intro { animation: hp-rise linear both; animation-timeline: --hp-wall; animation-range: contain 5% contain 70%; }
-  }
-}
-@keyframes hp-rise { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
-
-/* Kartu proyek menumpuk; tab tiap kartu tetap terlihat. */
-.hp-list { display: flex; flex-direction: column; }
-@media (min-height: 700px) {
-  .hp-item { position: sticky; top: calc(4.75rem + var(--i) * 2.25rem); }
-  .hp-card { box-shadow: 0 -10px 24px rgb(0 0 0 / .35); }
-}
-
-/* HP: 2 kolom besar, miring */
-.hp-tilt { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; width: 112%; margin-inline: -8%; top: 0; translate: none; rotate: -5deg; }
+.hp-tilt { position: absolute; inset-inline: 0; top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; width: 112%; margin: 0 -8%; rotate: -5deg; direction: ltr; }
 .hp-tilt img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: .6rem; }
-
-/* Desktop: 3 x 3 di tengah */
 @media (min-width: 900px) {
   .hp-tilt { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; width: 108%; margin-inline: -4%; top: 45%; translate: 0 -50%; }
   .hp-tilt img { aspect-ratio: 16 / 10; }
 }
-
-/* HP berlayar pendek: kartu tetap menumpuk */
-@media (max-width: 767px) and (min-height: 560px) {
-  .hp-item { position: sticky; top: calc(4.75rem + var(--i) * 2.25rem); }
-  .hp-card { box-shadow: 0 -10px 24px rgb(0 0 0 / .35); gap: .75rem; padding: 1rem; }
-  .hp-count { margin-block: .5rem; }
-  .hp-count strong { font-size: 2rem; }
-}
-
-/* Kartu proyek berbentuk map: tab di kanan, makin terang saat tertimpa */
-.hp-list .hp-tab, .hp-list .hp-card {
-  background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(12% + var(--lit, 0) * 18%));
-}
-.hp-list .hp-tab {
-  display: block; width: 42%; margin-inline: auto 0 !important; padding: .45rem .5rem;
-  text-align: center; border-radius: 0 .9rem 0 0;
-  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
-}
-[dir="rtl"] .hp-list .hp-tab { border-radius: .9rem 0 0 0; clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%); }
-.hp-list .hp-card { border: 0; border-radius: .9rem; border-start-end-radius: 0; }
-:root:not([data-theme="light"]) .hp-card { --muted-rgb: 225 225 225; }
-
-/* Selected Work naik bergantian dari bawah */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
-    .hp-wall .hp-intro { animation: none; }
-    .hp-wall .hp-intro > * {
-      animation: hp-up linear both;
-      animation-timeline: --hp-wall;
-      animation-range: contain 70% contain 85%;
-    }
-    .hp-wall .hp-intro > :nth-child(2) { animation-range: contain 77% contain 92%; }
-    .hp-wall .hp-intro > :nth-child(3) { animation-range: contain 84% contain 99%; }
+    .hp-wall { height: 220vh; height: 220svh; view-timeline: --hp-wall block; }
+    .hp-stage { position: sticky; top: 4.5rem; }
+    .hp-intro > * { animation: hp-up linear both; animation-timeline: --hp-wall; animation-range: contain 70% contain 85%; }
+    .hp-intro > :nth-child(2) { animation-range: contain 77% contain 92%; }
+    .hp-intro > :nth-child(3) { animation-range: contain 84% contain 99%; }
   }
 }
 @keyframes hp-up { from { opacity: 0; translate: 0 4rem; } to { opacity: 1; translate: 0 0; } }
-
-/* Desktop: beri jarak lebih sebelum ke Projects */
 @media (min-width: 900px) and (min-height: 600px) {
   .hp-wall.hp-wall { height: 320svh; }
 }
 
-/* Riak dari kanan bawah, tab hitam */
-.hp-list .hp-card { background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .1) 11px 12px); }
-.hp-list .hp-tab { background: #000; color: #fff; }
+/* Kartu menumpuk */
+@media (min-height: 700px), (max-width: 767px) and (min-height: 560px) {
+  .hp-item { position: sticky; top: calc(4.75rem + var(--i) * 2.25rem); }
+}
+@media (max-width: 767px) and (min-height: 560px) {
+  .hp-card { gap: .75rem; padding: 1rem; }
+  .hp-count { margin-block: .5rem; }
+  .hp-count strong { font-size: 2rem; }
+}
+.hp-list .hp-item { scale: calc(1 - var(--lit, 0) * .06); transform-origin: top center; }
 
-/* Garis tepi kartu dan tab */
-.hp-list .hp-card { border: 1px solid rgb(var(--line-rgb) / .35); }
-.hp-list .hp-tab { position: relative; isolation: isolate; background: rgb(var(--line-rgb) / .45); }
-.hp-list .hp-tab::before { content: ""; position: absolute; inset: 1px 1px 0; z-index: -1; background: #000; clip-path: inherit; }
-
-/* Kartu tertimpa: perubahan warna lebih kuat */
-.hp-list .hp-card { background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(12% + var(--lit, 0) * 30%)); }
+/* Kartu */
+.hp-list .hp-card {
+  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(12% + var(--lit, 0) * 30%));
+  background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .1) 11px 12px);
+  border: 1px solid rgb(var(--line-rgb) / .35);
+  border-top: 8px solid #1c1c1e;
+  border-radius: 1.75rem;
+  box-shadow: 0 12px 28px rgb(0 0 0 / .14);
+}
+.hp-list .hp-card > * { opacity: calc(1 - var(--lit, 0) * .55); }
 :root:not([data-theme="light"]) .hp-card { --muted-rgb: 240 240 240; }
 :root[data-theme="light"] .hp-card { --muted-rgb: 20 20 20; }
 
-/* Gambar dan teks ikut meredup saat kartunya tertimpa */
-.hp-list .hp-card > * { opacity: calc(1 - var(--lit, 0) * .55); }
-
-/* ===== Tab map melengkung, posisi selang-seling ===== */
+/* Tab hitam */
 .hp-list .hp-tab {
   --tab: #1c1c1e;
-  width: 56%; padding: .8rem .5rem; overflow: visible; isolation: auto;
-  background: var(--tab); clip-path: none; border-radius: 1.25rem 1.25rem 0 0 !important;
-  filter: drop-shadow(0 -1px 0 rgb(var(--line-rgb) / .4));
+  display: block; position: relative; z-index: 1;
+  width: 56%; margin-bottom: -1px; padding: .8rem .5rem;
+  text-align: center; background: var(--tab); color: #fff;
+  border-radius: 1.25rem 1.25rem 0 0;
 }
-/* Lengkungan di kaki tab */
 .hp-list .hp-tab::before,
-.hp-list .hp-tab::after {
-  content: ""; position: absolute; bottom: 0; width: 20px; height: 20px; z-index: 0; clip-path: none;
-}
-.hp-list .hp-tab::before { inset: auto 100% 0 auto; background: radial-gradient(circle at 0 0, transparent 19.5px, var(--tab) 20px); }
-.hp-list .hp-tab::after { inset: auto auto 0 100%; background: radial-gradient(circle at 100% 0, transparent 19.5px, var(--tab) 20px); }
+.hp-list .hp-tab::after { content: ""; position: absolute; bottom: 0; width: 20px; height: 20px; }
+.hp-list .hp-tab::before { right: 100%; background: radial-gradient(circle at 0 0, transparent 19.5px, var(--tab) 20px); }
+.hp-list .hp-tab::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent 19.5px, var(--tab) 20px); }
 
-/* Posisi: kiri, tengah, kanan */
-.hp-list .hp-item:nth-of-type(3n+1) .hp-tab { margin-inline: 8% auto !important; }
-.hp-list .hp-item:nth-of-type(3n+2) .hp-tab { margin-inline: auto !important; }
-.hp-list .hp-item:nth-of-type(3n) .hp-tab { margin-inline: auto 8% !important; }
-
-/* Ujung card membulat; card yang tertimpa mengecil sedikit */
-.hp-list .hp-card { border-radius: 1.75rem; }
-
-/* ===== Tab menyatu dengan kartu ===== */
-.hp-list .hp-item {
-  --fill: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(12% + var(--lit, 0) * 30%));
-  --edge: color-mix(in srgb, var(--fill), rgb(var(--line-rgb)) 35%);
-}
-
-.hp-list .hp-card {
-  background-color: var(--fill);
-  border: 1px solid var(--edge);
-  box-shadow: 0 12px 28px rgb(0 0 0 / .14);
-}
-
-.hp-list .hp-tab {
-  position: relative;
-  z-index: 1;
-  margin-bottom: -1px; /* menutup garis atas kartu di bawah tab */
-  background: var(--fill);
-  color: var(--fg);
-  border: 1px solid var(--edge);
-  border-bottom: 0;
-  filter: none;
-}
-
-/* Kaki lengkung: warna dan garisnya sama dengan kartu */
-.hp-list .hp-tab::before {
-  background: radial-gradient(circle at 0 0, transparent 18.5px, var(--edge) 19px 20px, var(--fill) 20.5px);
-}
-.hp-list .hp-tab::after {
-  background: radial-gradient(circle at 100% 0, transparent 18.5px, var(--edge) 19px 20px, var(--fill) 20.5px);
-}
-
-/* Jauhkan tab dari sudut bulat kartu */
+/* Posisi tab: kiri, tengah, kanan */
 .hp-list .hp-item:nth-of-type(3n+1) .hp-tab { margin-inline: 3rem auto !important; }
+.hp-list .hp-item:nth-of-type(3n+2) .hp-tab { margin-inline: auto !important; }
 .hp-list .hp-item:nth-of-type(3n) .hp-tab { margin-inline: auto 3rem !important; }
-.hp-list .hp-item { scale: calc(1 - var(--lit, 0) * .06); transform-origin: top center; }
-
-/* ===== Kartu dan tab hitam di kedua tema ===== */
-.hp-list .hp-item {
-  --fill: color-mix(in srgb, #111113, #fff calc(var(--lit, 0) * 10%));
-  --edge: color-mix(in srgb, var(--fill), #fff 18%);
-}
-
-/* Teks terang di atas hitam */
-:root .hp-list .hp-item .hp-card,
-:root .hp-list .hp-item .hp-tab {
-  --fg-rgb: 244 244 244;
-  --muted-rgb: 190 190 190;
-  --line-rgb: 255 255 255;
-  color: #f4f4f4;
-}
-
-/* Tombol Case study putih supaya terlihat */
-html .hp-list .hp-item .hp-actions .hp-btn {
-  background: #fff;
-  border-color: #fff;
-  color: #0a0a0a;
-}
