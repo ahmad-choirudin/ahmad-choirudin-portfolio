@@ -98,7 +98,6 @@ export default function Contact() {
             {t("Get in touch")}
           </p>
           <h2 className="mt-6 font-display text-display-lg font-semibold text-fg"><LetterRise text={t("Interested in working together? ")} accent={t("Let’s talk.")} delay={150} /></h2>
-          <div id="orb-stop" className="hidden h-52 md:block" aria-hidden="true" />
         </div>
 
         <form data-reveal onSubmit={onSubmit} noValidate className="md:col-span-6">
