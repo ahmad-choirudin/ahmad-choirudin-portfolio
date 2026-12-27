@@ -1,6 +1,5 @@
 import { lang, t } from "@/i18n";
-import HeroWall from "./HeroWall";
-import IdCard from "./IdCard";
+import HeroFolder from "./HeroFolder";
 import HeroLogos from "./HeroLogos";
 import { Container } from "./Section";
 
@@ -19,6 +18,7 @@ const HEADLINE = {
 };
 
 const VIEW_WORK = { en: "View projects", id: "Lihat proyek", zh: "查看项目", ar: "عرض المشاريع" };
+
 const SUBLINE = {
   en: "Frontend developer. I also research crypto projects and evaluate AI outputs. Open to remote work.",
   id: "Frontend developer. Saya juga meriset proyek kripto dan mengevaluasi output AI. Terbuka untuk kerja remote.",
@@ -38,28 +38,11 @@ export default function Hero() {
           <h1 className="hero-up relative z-10 max-w-3xl font-display text-[clamp(2rem,7vw,3.5rem)] font-bold leading-[1.1] tracking-tight">
             {HEADLINE[lang]}
           </h1>
-          <p className="hero-up relative z-10 mt-3 font-display font-bold tracking-tight max-w-xl text-base text-muted md:text-lg">
+          <p className="hero-up relative z-10 mt-3 max-w-xl font-display text-base font-bold tracking-tight text-muted md:text-lg">
             {SUBLINE[lang]}
           </p>
           <div className="hero-up relative z-10 mt-5 flex flex-wrap justify-center gap-3">
             <a href="/work" className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg">
               {VIEW_WORK[lang]}
             </a>
-            <a href="/cv.pdf" download="Ahmad-Choirudin-CV.pdf" className="rounded-full border border-fg/40 bg-bg px-6 py-3 text-sm font-medium text-fg">
-              {t("Download CV")}
-            </a>
-          </div>
-        </Container>
-      </div>
-
-      <div className="hero-wall flex-1">
-        <div className="hero-up absolute inset-0">
-          <HeroWall />
-        </div>
-        <div className="hero-tag z-10 overflow-hidden pb-2">
-          <IdCard />
-        </div>
-      </div>
-    </section>
-  );
-}
+            <a href="/cv.pdf" download="Ahmad-Choirudin-CV.pdf" className="rounded-full border border-
