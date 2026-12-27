@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { lang, t } from "@/i18n";
 import HeroWall from "./HeroWall";
 import IdCard from "./IdCard";
@@ -38,14 +37,14 @@ export default function Hero() {
           </p>
           <h1 className="hero-up relative z-10 max-w-3xl font-display text-[clamp(2rem,7vw,3.5rem)] font-bold leading-[1.1] tracking-tight">
             {HEADLINE[lang]}
-            <p className="hero-up relative z-10 mt-3 max-w-xl text-base text-muted md:text-lg">
-            {SUBLINE[lang]}
-            </p>
           </h1>
+          <p className="hero-up relative z-10 mt-3 font-display font-bold tracking-tight max-w-xl text-base text-muted md:text-lg">
+            {SUBLINE[lang]}
+          </p>
           <div className="hero-up relative z-10 mt-5 flex flex-wrap justify-center gap-3">
-            <Link to="/work" className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg">
+            <a href="/work" className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg">
               {VIEW_WORK[lang]}
-            </Link>
+            </a>
             <a href="/cv.pdf" download="Ahmad-Choirudin-CV.pdf" className="rounded-full border border-fg/40 bg-bg px-6 py-3 text-sm font-medium text-fg">
               {t("Download CV")}
             </a>
