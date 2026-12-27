@@ -1,77 +1,52 @@
 .drawer { max-width: 44rem; margin: 2.5rem auto 3rem; }
-.drawer-item { --tone: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(32% - var(--n) * 8%)); position: relative; margin-top: -.6rem; }
+
+/* Kartu blueprint, sudut terpotong */
+.drawer-item {
+  --cut: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+  position: relative;
+  isolation: isolate;
+  margin-top: .75rem;
+  background: rgb(var(--fg-rgb));
+  clip-path: var(--cut);
+}
+.drawer-item::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  clip-path: var(--cut);
+  background-color: rgb(var(--card-rgb));
+  background-image:
+    linear-gradient(rgb(var(--fg-rgb) / .09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--fg-rgb) / .09) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
 .drawer-item button { display: block; width: 100%; text-align: start; }
-.drawer-tab {
-  display: block; width: 40%; margin-inline-start: calc(var(--n) * 20%); padding: .5rem 0;
-  text-align: center; font-size: .75rem; font-weight: 600; white-space: nowrap;
-  background: var(--tone); border-radius: .8rem .8rem 0 0;
-  clip-path: polygon(0 0, 80% 0, 100% 100%, 0 100%);
-}
-.drawer-item:last-child .drawer-tab { margin-inline: auto 0; clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
-[dir="rtl"] .drawer-tab { clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
-[dir="rtl"] .drawer-item:last-child .drawer-tab { clip-path: polygon(0 0, 80% 0, 100% 100%, 0 100%); }
+.drawer-item button:focus-visible { outline: 2px solid #ff7a1a; outline-offset: -6px; }
+
+.drawer-tab { display: block; padding: 1rem 1.25rem 0; font-size: .75rem; font-weight: 600; }
 .drawer-head {
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem 1.25rem;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .5rem 1.25rem 1.25rem;
   font-family: "Space Grotesk", system-ui, sans-serif; font-size: 1.35rem; font-weight: 700; line-height: 1.2;
-  background: var(--tone); border-start-end-radius: .9rem;
 }
-.drawer-item:first-child .drawer-head { border-start-end-radius: .9rem; }
-.drawer-item:last-child .drawer-head { border-start-end-radius: 0; border-start-start-radius: .9rem; }
-.drawer-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; background: var(--tone); transition: grid-template-rows .4s, visibility .4s; }
+
+/* Isi laci */
+.drawer-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s, visibility .4s; }
 .drawer-panel > div { overflow: hidden; padding-inline: 1.25rem; }
 .drawer-item.is-open .drawer-panel { grid-template-rows: 1fr; visibility: visible; }
 .drawer-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
 .drawer-panel ul { display: grid; gap: .5rem; margin-top: .75rem; font-size: .95rem; }
-.drawer-panel ul li::before { content: "✓"; margin-inline-end: .5rem; }
-.drawer-panel a { display: inline-flex; gap: .75rem; margin-block: 1.25rem 1.75rem; padding: .65rem 1.1rem; font-size: .85rem; font-weight: 600; border-radius: 99px; background: rgb(var(--fg-rgb) / .16); }
+.drawer-panel ul li::before { content: "//"; color: #ff7a1a; margin-inline-end: .6rem; }
+
+/* Tombol putih */
+.drawer-panel a {
+  display: inline-flex; gap: .75rem;
+  margin-block: 1.25rem 1.75rem; padding: .65rem 1.1rem;
+  font-size: .85rem; font-weight: 600;
+  background: #fff; color: #0a0a0a;
+  border: 1px solid #0a0a0a; border-radius: 99px;
+}
+
 @media (prefers-reduced-motion: reduce) { .drawer-panel { transition: none; } }
-
-/* Butiran kertas, tab hitam */
-.drawer-head, .drawer-panel { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 -.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.drawer-tab { background: #000; color: #fff; }
-
-/* Garis tepi What I Do */
-.drawer-tab { position: relative; isolation: isolate; background: rgb(var(--line-rgb) / .45); }
-.drawer-tab::before { content: ""; position: absolute; inset: 1px 1px 0; z-index: -1; background: #000; clip-path: inherit; }
-.drawer-head, .drawer-panel { border: 1px solid rgb(var(--line-rgb) / .35); }
-.drawer-panel { border-top: 0; }
-.drawer-item.is-open .drawer-head { border-bottom: 0; }
-
-/* ===== Service: hitam bergaris, sudut asimetris ===== */
-.drawer .drawer-item {
-  --fg-rgb: 244 244 244;
-  margin-top: .75rem;
-  overflow: hidden;
-  color: #f4f4f4;
-  background: #111 repeating-linear-gradient(135deg, transparent 0 8px, rgb(255 255 255 / .07) 8px 9px);
-  border: 1px solid #8a8a8e;
-  border-radius: 2rem .375rem;
-}
-
-/* Tab lama jadi label kecil di dalam kartu */
-.drawer.drawer .drawer-item .drawer-tab {
-  width: auto;
-  margin: 0;
-  padding: 1rem 1.25rem 0;
-  text-align: start;
-  color: #ff7a1a;
-  background: none;
-  clip-path: none;
-}
-.drawer .drawer-item .drawer-tab::before { display: none; }
-
-/* Hilangkan warna, grain, dan garis lama */
-.drawer .drawer-item .drawer-head,
-.drawer .drawer-item .drawer-panel {
-  background: none;
-  border: 0;
-  border-radius: 0;
-}
-.drawer .drawer-item .drawer-head { padding-top: .5rem; }
-
-/* Ganti tanda centang */
-.drawer .drawer-panel ul li::before {
-  content: "//";
-  color: #ff7a1a;
-  margin-inline-end: .6rem;
-}
