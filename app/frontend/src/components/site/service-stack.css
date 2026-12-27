@@ -1,25 +1,27 @@
-.svc-stage { display: grid; justify-items: center; margin-top: 2.5rem; overflow: hidden; touch-action: pan-y; user-select: none; direction: ltr; }
-.svc-card {
-  grid-area: 1 / 1; display: flex; flex-direction: column; overflow: hidden;
-  width: min(78%, 24rem); border-radius: 1rem; border: 1px solid rgb(var(--fg-rgb) / .2);
-  background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 6%);
-  transition: transform .45s, opacity .45s; cursor: pointer;
+.drawer { max-width: 44rem; margin: 2.5rem auto 3rem; }
+.drawer-item { --tone: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(32% - var(--n) * 8%)); position: relative; margin-top: -.6rem; }
+.drawer-item button { display: block; width: 100%; text-align: start; }
+.drawer-tab {
+  display: block; width: 40%; margin-inline-start: calc(var(--n) * 20%); padding: .5rem 0;
+  text-align: center; font-size: .75rem; font-weight: 600; white-space: nowrap;
+  background: var(--tone); border-radius: .8rem .8rem 0 0;
+  clip-path: polygon(0 0, 80% 0, 100% 100%, 0 100%);
 }
-.svc-card:dir(ltr) { text-align: start; }
-.svc-card.is-front { z-index: 2; cursor: auto; background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 16%); }
-.svc-card.is-prev { transform: translateX(-82%) scale(.86); opacity: .55; }
-.svc-card.is-next { transform: translateX(82%) scale(.86); opacity: .55; }
-.svc-card.is-back { transform: scale(.7); opacity: 0; pointer-events: none; }
-.svc-card:not(.is-front) a { pointer-events: none; }
-.svc-body { flex: 1; padding: 1.25rem; }
-[dir="rtl"] .svc-body { direction: rtl; }
-.svc-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
-.svc-card h3 { margin-block: .6rem 1rem; font-family: "Space Grotesk", system-ui, sans-serif; font-size: 1.6rem; font-weight: 700; line-height: 1.15; }
-.svc-card ul { display: grid; gap: .5rem; font-size: .85rem; }
-.svc-card ul li::before { content: "✓"; margin-inline-end: .5rem; }
-.svc-card a { display: inline-flex; gap: .75rem; margin-top: 1.25rem; padding: .65rem 1.1rem; font-size: .85rem; font-weight: 600; border-radius: 99px; background: rgb(var(--fg-rgb) / .18); }
-.svc-card img { width: 100%; height: 10rem; object-fit: cover; object-position: left top; filter: grayscale(1); }
-.svc-nav { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-block: 1.25rem 3rem; font-size: .85rem; direction: ltr; }
-.svc-nav button { width: 2.75rem; height: 2.75rem; border-radius: 99px; border: 1px solid rgb(var(--fg-rgb) / .3); }
-.svc-nav span { min-width: 8rem; text-align: center; }
-@media (prefers-reduced-motion: reduce) { .svc-card { transition: none; } }
+.drawer-item:last-child .drawer-tab { margin-inline: auto 0; clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
+[dir="rtl"] .drawer-tab { clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
+[dir="rtl"] .drawer-item:last-child .drawer-tab { clip-path: polygon(0 0, 80% 0, 100% 100%, 0 100%); }
+.drawer-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem 1.25rem;
+  font-family: "Space Grotesk", system-ui, sans-serif; font-size: 1.35rem; font-weight: 700; line-height: 1.2;
+  background: var(--tone); border-start-end-radius: .9rem;
+}
+.drawer-item:first-child .drawer-head { border-start-end-radius: .9rem; }
+.drawer-item:last-child .drawer-head { border-start-end-radius: 0; border-start-start-radius: .9rem; }
+.drawer-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; background: var(--tone); transition: grid-template-rows .4s, visibility .4s; }
+.drawer-panel > div { overflow: hidden; padding-inline: 1.25rem; }
+.drawer-item.is-open .drawer-panel { grid-template-rows: 1fr; visibility: visible; }
+.drawer-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
+.drawer-panel ul { display: grid; gap: .5rem; margin-top: .75rem; font-size: .95rem; }
+.drawer-panel ul li::before { content: "✓"; margin-inline-end: .5rem; }
+.drawer-panel a { display: inline-flex; gap: .75rem; margin-block: 1.25rem 1.75rem; padding: .65rem 1.1rem; font-size: .85rem; font-weight: 600; border-radius: 99px; background: rgb(var(--fg-rgb) / .16); }
+@media (prefers-reduced-motion: reduce) { .drawer-panel { transition: none; } }
