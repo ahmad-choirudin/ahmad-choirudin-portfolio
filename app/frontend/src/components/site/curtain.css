@@ -15,9 +15,9 @@
 /* Judul naik sambil memudar */
 .curtain .hero-head { translate: 0 calc(var(--p, 0) * -9rem); opacity: var(--side, 1); }
 
-/* Foto cepat hilang, kolom samping naik dan meredup */
-.curtain .hf-photo, .curtain .hf-label { opacity: var(--card, 1); }
-.curtain .hf-col {
+.curtain .hf { opacity: var(--card, 1); }
+.curtain [data-moving] .hero-tag { overflow: visible; }
+.curtain .wall-col:not(:nth-child(2)) {
   translate: 0 calc(var(--p, 0) * -35%);
   filter: brightness(calc(1 - var(--p, 0) * .5));
 }
