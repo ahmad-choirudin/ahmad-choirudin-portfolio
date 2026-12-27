@@ -36,3 +36,42 @@
 .drawer-head, .drawer-panel { border: 1px solid rgb(var(--line-rgb) / .35); }
 .drawer-panel { border-top: 0; }
 .drawer-item.is-open .drawer-head { border-bottom: 0; }
+
+/* ===== Service: hitam bergaris, sudut asimetris ===== */
+.drawer .drawer-item {
+  --fg-rgb: 244 244 244;
+  margin-top: .75rem;
+  overflow: hidden;
+  color: #f4f4f4;
+  background: #111 repeating-linear-gradient(135deg, transparent 0 8px, rgb(255 255 255 / .07) 8px 9px);
+  border: 1px solid #8a8a8e;
+  border-radius: 2rem .375rem;
+}
+
+/* Tab lama jadi label kecil di dalam kartu */
+.drawer.drawer .drawer-item .drawer-tab {
+  width: auto;
+  margin: 0;
+  padding: 1rem 1.25rem 0;
+  text-align: start;
+  color: #ff7a1a;
+  background: none;
+  clip-path: none;
+}
+.drawer .drawer-item .drawer-tab::before { display: none; }
+
+/* Hilangkan warna, grain, dan garis lama */
+.drawer .drawer-item .drawer-head,
+.drawer .drawer-item .drawer-panel {
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.drawer .drawer-item .drawer-head { padding-top: .5rem; }
+
+/* Ganti tanda centang */
+.drawer .drawer-panel ul li::before {
+  content: "//";
+  color: #ff7a1a;
+  margin-inline-end: .6rem;
+}
