@@ -83,3 +83,24 @@
 .hp-list .hp-item:nth-of-type(3n+1) .hp-tab { margin-inline: 3rem auto !important; }
 .hp-list .hp-item:nth-of-type(3n+2) .hp-tab { margin-inline: auto !important; }
 .hp-list .hp-item:nth-of-type(3n) .hp-tab { margin-inline: auto 3rem !important; }
+
+/* ===== Stroke kartu dan tab ===== */
+.hp-list { --stroke: #8a8a8e; }
+
+.hp-list .hp-card {
+  box-shadow: 0 0 0 1px var(--stroke), 0 12px 28px rgb(0 0 0 / .14);
+}
+
+.hp-list .hp-tab {
+  margin-bottom: 0;
+  border: 1px solid var(--stroke);
+  border-bottom: 0;
+}
+
+/* Stroke ikut melengkung di kaki tab */
+.hp-list .hp-tab::before {
+  background: radial-gradient(circle at 0 0, transparent 18.5px, var(--stroke) 19px 20px, var(--tab) 20.5px);
+}
+.hp-list .hp-tab::after {
+  background: radial-gradient(circle at 100% 0, transparent 18.5px, var(--stroke) 19px 20px, var(--tab) 20.5px);
+}
