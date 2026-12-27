@@ -3,8 +3,6 @@
 .wall-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .wall-col:nth-child(2), .wall-col:nth-child(4) { margin-top: 2.4rem; }
 .wall-col:nth-child(3) { margin-top: 1rem; }
-.wall-tab { width: 75%; padding: .2rem .4rem 0; font-size: .6rem; background: rgb(var(--line-rgb) / .22); border-radius: .4rem .4rem 0 0; clip-path: polygon(0 0, 80% 0, 100% 100%, 0 100%); }
-.wall-col:nth-child(n + 4) .wall-tab { align-self: flex-end; text-align: right; clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
 .wall-window { flex: 1; min-height: 0; overflow: hidden; border-top: .3rem solid rgb(var(--line-rgb) / .22); border-radius: 0 0 .75rem .75rem; background: rgb(var(--line-rgb) / .08); }
 .wall-shot { display: block; width: 100%; height: 10rem; margin-bottom: .4rem; object-fit: cover; object-position: left top; border-radius: .6rem; opacity: .8; }
 .wall-shot:nth-child(even) { height: 8rem; }
@@ -44,14 +42,14 @@
   background-position: center top;
 }
 
-.wall-col:not(:nth-child(3)) .wall-tab { display: none; }
-.wall-col:not(:nth-child(3)) .wall-window {
-  position: relative; border: 0; border-radius: 0; padding-inline: .25rem;
-  background: rgb(var(--fg-rgb) / .2);
-  clip-path: polygon(0 1.5rem, 1.5rem 0, 100% 0, 100% calc(100% - 1.5rem), 70% calc(100% - 1.5rem), 50% 100%, 0 100%);
-}
-.wall-col:not(:nth-child(3)) .wall-window::after {
-  content: ""; position: absolute; z-index: 1; top: 0; right: 0; width: 45%; height: 2rem;
-  background: #f4f4f4; clip-path: polygon(0 0, 100% 0, 100% 100%, 45% 100%);
-}
+/* Bagian atas kolom: folder berlapis, bercermin kiri dan kanan */
+.wall { direction: ltr; }
+.wall-tab { position: relative; flex: none; height: 3.6rem; margin-bottom: -1px; }
+.wall-col:nth-child(-n + 2) .wall-tab { transform: scaleX(-1); }
+.wall-tab i { position: absolute; inset: 0; border-radius: 0 .6rem 0 0; clip-path: polygon(0 .7rem, 55% .7rem, 68% 0, 100% 0, 100% 100%, 0 100%); }
+.wall-tab i:nth-child(1) { background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 25%); }
+.wall-tab i:nth-child(2) { top: 1.2rem; background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 50%); }
+.wall-tab i:nth-child(3) { top: 2.4rem; background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 80%); }
+.wall-col:not(:nth-child(3)) .wall-window { border: 0; border-radius: 0 0 .75rem .75rem; padding: 0 .3rem; background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 80%); }
+.wall-col:not(:nth-child(3)) .wall-shot { filter: grayscale(1); opacity: 1; }
 .wall::after { background: linear-gradient(transparent 90%, rgb(var(--bg-rgb))); }
