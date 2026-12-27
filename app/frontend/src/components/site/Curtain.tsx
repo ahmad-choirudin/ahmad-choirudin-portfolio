@@ -8,7 +8,7 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const ease = (n: number) => n * n * (3 - 2 * n);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-// Transisi hero: kotak di belakang ID card jadi jendela ke Selected Work, lalu membesar.
+// Transisi hero: area di belakang foto jadi jendela ke Selected Work, lalu membesar.
 export default function Curtain({ children }: { children: ReactNode }) {
   const [motion] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches);
   const wrap = useRef<HTMLDivElement>(null);
@@ -33,42 +33,39 @@ export default function Curtain({ children }: { children: ReactNode }) {
         // Gambar Selected Work mulai besar lalu mengecil mengikuti scroll.
         const q = clamp((top - w.getBoundingClientRect().top) / (h * 1.3));
         w.parentElement?.style.setProperty("--zoom", String(mix(2, 1, ease(q))));
-        // Desktop: kotak di belakang ID card membesar.
         s.style.clipPath = "";
         s.style.setProperty("--p", String(p));
-        s.style.setProperty("--side", String(1 - clamp(p / 0.3)));
-        s.style.setProperty("--card", String(1 - clamp(p / 0.2)));
         s.toggleAttribute("data-moving", p > 0);
         s.toggleAttribute("data-gone", p > 0.15);
 
-        const column = s.querySelector(".wall-col:nth-child(3) .wall-window");
+        const column = s.querySelector(".hs-photo");
         const front = s.querySelector<HTMLElement>(".curtain-hero");
         bg.style.clipPath = "";
         if (front) front.style.clipPath = "";
         // Judul "Selected Work" disembunyikan sampai jendela selesai terbuka.
         w.parentElement?.toggleAttribute("data-opening", p > 0 && p < 0.9);
-        if (column && p > 0) {
+        if (column && p > 0.35) {
           // Lubang di latar hero: Selected Work langsung terlihat di dalamnya.
           const from = column.getBoundingClientRect();
           const base = s.getBoundingClientRect();
-          const t = ease(clamp((p - 0.08) / 0.67));
+          const t = ease(clamp((p - 0.35) / 0.6));
           const x = mix(from.left - base.left, 0, t);
           const y = mix(from.top - base.top, 0, t);
           const width = mix(from.width, base.width, t);
-          // Ujung bawah jendela mengikuti ujung kolom samping supaya tidak menonjol sendiri.
-          const side = s.querySelector(".wall-col:nth-child(2) .wall-window")?.getBoundingClientRect();
-          const bottom = mix((side ?? from).bottom - base.top, base.height, t);
+          // Ujung bawah jendela mengikuti ujung folder.
+          const folder = s.querySelector(".hs-folder")?.getBoundingClientRect();
+          const bottom = mix((folder ?? from).bottom - base.top, base.height, t);
           const height = Math.max(0, bottom - y);
           const r = mix(14, 0, t);
           const hole = `M${x + r} ${y}H${x + width - r}Q${x + width} ${y} ${x + width} ${y + r}V${y + height - r}Q${x + width} ${y + height} ${x + width - r} ${y + height}H${x + r}Q${x} ${y + height} ${x} ${y + height - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`;
           const clip = `path(evenodd, "M0 0H${base.width}V${base.height}H0Z ${hole}")`;
           bg.style.clipPath = clip;
-          // Jendela juga menutupi kolom, ID card, dan judul.
+          // Jendela juga menutupi kolom, folder, dan judul.
           if (front) front.style.clipPath = clip;
         }
       } else {
-        // HP: transisi lama, halaman berikutnya membesar dari kanan.
-        ["--p", "--side", "--card"].forEach((v) => s.style.removeProperty(v));
+        // HP: halaman berikutnya membesar dari kanan.
+        s.style.removeProperty("--p");
         s.removeAttribute("data-moving");
         s.removeAttribute("data-gone");
         bg.style.clipPath = "";
@@ -76,15 +73,15 @@ export default function Curtain({ children }: { children: ReactNode }) {
         w.parentElement?.removeAttribute("data-opening");
         w.parentElement?.style.removeProperty("--zoom");
 
-        const e = ease(p);
+        const e = ease(clamp((p - 0.15) / 0.85));
         const W = s.offsetWidth;
-        const card = s.querySelector(".tag-card")?.getBoundingClientRect();
+        const card = s.querySelector(".hs-folder")?.getBoundingClientRect();
         const bottom = card ? Math.min(h, card.bottom - s.getBoundingClientRect().top) : h * 0.75;
         const x = W * (1 - e);
         const y1 = bottom * (1 - e);
         const y2 = bottom + (h - bottom) * e;
         const k = Math.min(32, (W - x) / 2, (y2 - y1) / 2);
-        s.style.clipPath = p > 0 && p < 1
+        s.style.clipPath = e > 0 && p < 1
           ? `path("M0 0H${W}V${y1}H${x + k}Q${x} ${y1} ${x} ${y1 + k}V${y2 - k}Q${x} ${y2} ${x + k} ${y2}H${W}V${h}H0Z")`
           : "";
       }
