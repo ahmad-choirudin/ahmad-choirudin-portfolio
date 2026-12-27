@@ -1,11 +1,11 @@
 import "./hero-wall.css";
 
 const COLUMNS = [
-  { name: "NFT", items: [2, 0, 3, 1] },
-  { name: "Wallet", items: [3, 4, 0, 5] },
+  { name: "NFT", items: [0, 1] },
+  { name: "Wallet", items: [1, 0] },
   { name: "", items: [] },
-  { name: "Market", items: [4, 2, 1, 5] },
-  { name: "Research", items: [0, 5, 2, 3] },
+  { name: "Market", items: [0, 1] },
+  { name: "Research", items: [1, 0] },
 ];
 
 export default function HeroWall() {
@@ -13,7 +13,7 @@ export default function HeroWall() {
     <div className="wall" aria-hidden="true">
       {COLUMNS.map(({ name, items }, c) => (
         <div key={c} className="wall-col">
-          {name && <div className="wall-tab"><i /><i /><i /></div>}
+          {name && <div className="wall-tab"><i /></div>}
 
           <div className="wall-window">
             <div className="wall-track">
