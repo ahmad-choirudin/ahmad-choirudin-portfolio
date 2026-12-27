@@ -109,3 +109,19 @@
 
 /* Gambar dan teks ikut meredup saat kartunya tertimpa */
 .hp-list .hp-card > * { opacity: calc(1 - var(--lit, 0) * .70); }
+
+/* Ujung card: angka makin besar makin bulat */
+.hp-list .hp-card {
+  border-radius: 2rem;
+  border-start-end-radius: 0;
+}
+
+/* Selang-seling: card ke-2 punya tab di kiri */
+[dir="ltr"] .hp-list .hp-item:nth-of-type(even) .hp-tab {
+  margin-inline: 0 auto !important;
+  border-radius: .9rem 0 0 0;
+  clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%);
+}
+[dir="ltr"] .hp-list .hp-item:nth-of-type(even) .hp-card {
+  border-radius: 0 2rem 2rem 2rem;
+}
