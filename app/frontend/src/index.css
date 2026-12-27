@@ -5,13 +5,13 @@
 :root {
 --bg-rgb: 0 0 0;
 --card-rgb: 11 13 7;
---accent-rgb: 198 255 61;
+--accent-rgb: 255 255 255;
 --fg-rgb: 244 244 244;
 --muted-rgb: 168 168 168;
 --subtle-rgb: 135 135 135;
 --line-rgb: 255 255 255;
 --danger-rgb: 248 113 113;
---accent-hi-rgb: 160 210 40;
+--accent-hi-rgb: 160 190 190;
 
 --bg: rgb(var(--bg-rgb));
 --card: rgb(var(--card-rgb));
