@@ -1,32 +1,44 @@
-.hero-wall { position: relative; width: 100%; min-height: 30rem; overflow: hidden; }
+.hero-wall { position: relative; width: 100%; min-height: 32rem; overflow: hidden; }
 .hero-tag { position: absolute; inset: 0; }
-.hf { height: 100%; display: flex; justify-content: center; align-items: flex-start; padding-top: .75rem; container-type: size; }
-.hf-stage { position: relative; flex: none; width: min(23.4rem, 96cqw, 90cqh); aspect-ratio: 374 / 402; }
 
-.hf-col { position: absolute; top: 0; width: 23.5%; height: 52%; background: rgb(var(--card-rgb)); clip-path: polygon(0 16px, 16px 0, 100% 0, 100% 100%, 0 100%); }
-.hf-left { left: 0; }
-.hf-right { right: 0; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
-.hf-col b { position: absolute; inset: 8px 0 auto; text-align: center; font-size: .6rem; }
-.hf-window { position: absolute; inset: 28px 6px; overflow: hidden; border-radius: 6px; }
-.hf-track img { display: block; width: 100%; height: 6rem; margin-bottom: 6px; object-fit: cover; object-position: left top; border-radius: 6px; filter: grayscale(1); opacity: .7; }
+.wall {
+  position: absolute; inset: 0 .4rem .8rem; direction: ltr;
+  display: grid; grid-template-columns: 1fr 1.7fr 1fr;
+  grid-template-rows: 100%; gap: .25rem;
+}
+.wall-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.wall-col:nth-child(2) { margin-top: 2.4rem; visibility: hidden; }
+.wall-tab { position: relative; flex: none; height: 1.8rem; margin-bottom: -1px; z-index: 1; }
+.wall-tab svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wall-tab path { fill: #000; stroke: #777; vector-effect: non-scaling-stroke; }
+.wall-tab b { position: absolute; top: .5rem; left: .75rem; font-size: .6rem; color: #ddd; }
+.wall-col:last-child .wall-tab svg { transform: scaleX(-1); }
+.wall-col:last-child .wall-tab b { left: auto; right: .75rem; }
+.wall-window {
+  flex: 1; min-height: 0; overflow: hidden; background: #000;
+  border: 1px solid #555; border-top: 0; border-radius: 0 0 .9rem .9rem;
+}
+.wall-shot { display: block; width: 100%; height: 14rem; margin-bottom: .4rem; object-fit: cover; object-position: left top; border-radius: .6rem; }
 
-.hf-photo { position: absolute; top: 0; left: 26%; width: 48%; height: 58%; overflow: hidden; border: 4px solid #fff; border-radius: 22px; background: #cfcfd1; box-shadow: 0 18px 40px rgb(0 0 0 / .5); }
+.hf { position: absolute; inset: 0; z-index: 2; container-type: size; display: flex; justify-content: center; pointer-events: none; }
+.hf-stage { position: relative; flex: none; width: min(46cqw, 20rem, 48cqh); aspect-ratio: 174 / 335; margin-top: min(5rem, 10cqh); }
+.hf-photo { position: absolute; top: 0; left: 6%; width: 88%; height: 61%; overflow: hidden; border: 4px solid #fff; border-radius: 20px; background: #cfcfd1; }
 .hf-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-.hero-map { position: absolute; left: 0; bottom: 0; width: 100%; height: 54.7%; fill: rgb(var(--card-rgb)); }
-.hf-label { position: absolute; inset: 63% 0 auto; text-align: center; }
-.hf-label strong { display: block; font-size: 1.35rem; letter-spacing: 2px; }
-.hf-label small { font-size: .75rem; color: rgb(var(--muted-rgb)); }
+.hf-folder { position: absolute; bottom: 0; left: 0; width: 100%; height: 52%; fill: #222225; stroke: #66666b; }
+.hf-label { position: absolute; inset: 69% 0 auto; text-align: center; color: #f4f4f4; }
+.hf-label strong { display: block; font-size: 1.2rem; letter-spacing: 2px; }
+.hf-label small { font-size: .65rem; color: #aaa; }
 
 @media (min-width: 900px) {
-  .hero-wall { min-height: 40rem; }
-  .hf-stage { width: min(30rem, 90cqh); }
-  .hf-track img { height: 8rem; }
+  .hero-wall { min-height: 42rem; }
+  .wall { gap: 1rem; inset: 0 1rem 1rem; }
+  .wall-shot { height: 22rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hf-track { animation: hf-run 24s linear infinite; }
-  .hf-right .hf-track { animation-direction: reverse; }
+  .wall-track { animation: hf-run 40s linear infinite; }
+  .wall-col:last-child .wall-track { animation-direction: reverse; }
   .hf-photo { animation: hf-peek 1.4s .3s cubic-bezier(.3, 1.35, .5, 1) both, hf-float 5s 2s ease-in-out infinite; }
   @keyframes hf-run { to { transform: translateY(-50%); } }
   @keyframes hf-peek { from { transform: translateY(80%); } }
-  @keyframes hf-float { 50% { translate: 0 -10px; } }
+  @keyframes hf-float { 50% { translate: 0 -8px; } }
 }
