@@ -13,7 +13,7 @@ export default function HeroWall() {
     <div className="wall" aria-hidden="true">
       {COLUMNS.map(({ name, items }, c) => (
         <div key={c} className="wall-col">
-          {name && <div className="wall-tab">&nbsp;</div>}
+          {name && <div className="wall-tab"><i /><i /><i /></div>}
 
           <div className="wall-window">
             <div className="wall-track">
