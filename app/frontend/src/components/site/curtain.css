@@ -8,40 +8,19 @@
 .curtain .hero-head, .curtain .hero-wall { pointer-events: auto; }
 .curtain [data-gone] .hero-head, .curtain [data-gone] .hero-wall { pointer-events: none; }
 
-/* ID card menyesuaikan tinggi layar */
-.curtain .hero-wall .hero-tag { container-type: size; top: 1.4rem; }
-.curtain .hero-wall .tag-drop {
-  --w: min(14rem, 60vw, calc((100cqh - 9rem) * .8));
-  --drop: max(3rem, calc(50cqh - var(--w) * .625 - 3rem));
-  width: var(--w);
-}
-@media (min-width: 900px) {
-  .curtain .hero-wall .tag-drop { --w: min(19rem, calc((100cqh - 9rem) * .8)); }
-}
-
-/* Bentuk kolom: tengah sejajar, sudut membulat */
-.hero-wall.hero-wall .wall-col:nth-child(3) { margin-top: 2.4rem; }
-.hero-wall.hero-wall .wall-tab { background: none; }
-.hero-wall.hero-wall .wall-window { border-top: 0; border-radius: 0 0 1.4rem 1.4rem; }
-.hero-wall.hero-wall .wall-col:nth-child(3) .wall-window { border-radius: .8rem .8rem 1.4rem 1.4rem; }
-.hero-wall.hero-wall .wall::after { display: none; }
-
 /* Lapisan transisi */
 .curtain-backdrop { position: absolute; inset: 0; z-index: 0; background: var(--bg); }
 .curtain-hero { position: relative; z-index: 2; }
-.curtain [data-moving] .hero-wall .wall-col:nth-child(3) { visibility: hidden; }
 
-/* Judul naik sambil memudar; kolom samping tetap terang dan menjauh ke belakang */
+/* Judul naik sambil memudar */
 .curtain .hero-head { translate: 0 calc(var(--p, 0) * -9rem); opacity: var(--side, 1); }
-.curtain .hero-wall .wall-col:not(:nth-child(3)) {
-  transform-origin: 50% 0;
+
+/* Foto cepat hilang, kolom samping naik dan meredup */
+.curtain .hf-photo, .curtain .hf-label { opacity: var(--card, 1); }
+.curtain .hf-col {
   translate: 0 calc(var(--p, 0) * -35%);
-  scale: calc(1 - var(--p, 0) * .35);
   filter: brightness(calc(1 - var(--p, 0) * .5));
 }
-
-/* ID card cepat hilang */
-.curtain .hero-wall .hero-tag { opacity: var(--card, 1); }
 
 [data-opening] .hp-intro { visibility: hidden; }
 .curtain-rest .hp-tilt { scale: var(--zoom, 1); }
@@ -51,16 +30,10 @@
 .curtain [data-moving] .hero-wall { overflow: visible; }
 .curtain [data-moving] .hero-head { z-index: 1; }
 
-/* HP: teks diringkas supaya ID card muat satu layar */
+/* HP: teks diringkas supaya foto muat satu layar */
 @media (max-width: 899px) {
   .curtain .hero-head { padding-block: .75rem; }
   .curtain .hero-head h1 { font-size: 1.85rem; line-height: 1.12; }
   .curtain .hero-head p { margin-top: .4rem; font-size: .85rem; line-height: 1.4; }
   .curtain .hero-head a { padding-block: .6rem; font-size: .85rem; }
-  .curtain .hero-wall .hero-tag { top: 0; }
-  .curtain .hero-wall .tag-drop {
-    --w: min(10rem, 46vw, calc((100cqh - 7rem) * .75));
-    --drop: 2rem;
-    width: var(--w);
-  }
 }
