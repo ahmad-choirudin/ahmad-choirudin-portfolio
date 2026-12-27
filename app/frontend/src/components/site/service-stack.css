@@ -38,7 +38,7 @@
 .drawer-item.is-open .drawer-panel { grid-template-rows: 1fr; visibility: visible; }
 .drawer-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
 .drawer-panel ul { display: grid; gap: .5rem; margin-top: .75rem; font-size: .95rem; }
-.drawer-panel ul li::before { content: "//"; color: #ff7a1a; margin-inline-end: .6rem; }
+.drawer-panel ul li::before { content: "→"; color: rgb(var(--fg-rgb)); margin-inline-end: .6rem; }
 
 /* Tombol putih */
 .drawer-panel a {
