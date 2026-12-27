@@ -42,13 +42,29 @@
   background-position: center top;
 }
 
-/* Bagian atas kolom: folder berlapis, bercermin kiri dan kanan */
+/* Satu map hitam per kolom, bercermin kiri dan kanan */
 .wall { direction: ltr; }
-.wall-tab { position: relative; flex: none; height: 3.6rem; margin-bottom: -1px; }
+.wall-tab { position: relative; flex: none; height: 1.8rem; }
 .wall-col:nth-child(-n + 2) .wall-tab { transform: scaleX(-1); }
-.wall-tab i { position: absolute; inset: 0; border-radius: 0 .6rem 0 0; clip-path: polygon(0 .7rem, 55% .7rem, 68% 0, 100% 0, 100% 100%, 0 100%); }
-.wall-tab i:nth-child(1) { background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 25%); }
-.wall-tab i:nth-child(2) { top: 1.2rem; background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 50%); }
-.wall-tab i:nth-child(3) { top: 2.4rem; background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 80%); }
-.wall-col:not(:nth-child(3)) .wall-window { border: 0; border-radius: 0 0 .75rem .75rem; padding: 0 .3rem; background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 80%); }
-.wall::after { background: linear-gradient(transparent 90%, rgb(var(--bg-rgb))); }
+.wall-tab i, .wall-tab i::after { position: absolute; inset: 0; border-radius: 0 .6rem 0 0; clip-path: polygon(0 .8rem, 55% .8rem, 68% 0, 100% 0, 100% 100%, 0 100%); }
+.wall-tab i { background: rgb(255 255 255 / .28); }
+.wall-tab i::after { content: ""; inset: 1px 1px 0; background: #000; }
+.hero-wall .wall-col .wall-window { border: 1px solid rgb(255 255 255 / .28); border-top: 0; background-color: #000; }
+.hero-wall .wall-col:not(:nth-child(3)) .wall-window { border-radius: 0 0 .9rem .9rem; padding: 0 .25rem; }
+.wall::after { display: none; }
+
+/* Dua gambar besar */
+.wall-shot:nth-child(n) { height: 16rem; opacity: 1; }
+@media (min-width: 900px) { .wall-shot:nth-child(n) { height: 24rem; } }
+
+/* Kilau kecil di ujung atas kolom pertama */
+.wall-col:first-child .wall-tab::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / .75) 50%, transparent 62%) no-repeat;
+  background-size: 250% 100%; background-position: 40% 0;
+  clip-path: polygon(0 .8rem, 55% .8rem, 68% 0, 100% 0, 100% 100%, 0 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wall-col:first-child .wall-tab::after { animation: tab-shine 4s ease-in-out infinite; }
+  @keyframes tab-shine { 0%, 55% { background-position: 130% 0; } 90%, 100% { background-position: -30% 0; } }
+}
