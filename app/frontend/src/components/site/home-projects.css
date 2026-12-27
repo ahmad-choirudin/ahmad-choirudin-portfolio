@@ -107,5 +107,5 @@
 :root:not([data-theme="light"]) .hp-card { --muted-rgb: 240 240 240; }
 :root[data-theme="light"] .hp-card { --muted-rgb: 20 20 20; }
 
-/* Gambar ikut redup saat kartunya tertimpa */
-.hp-list .hp-shot img { filter: brightness(calc(1 - var(--lit, 0) * .5)); }
+/* Gambar dan teks ikut meredup saat kartunya tertimpa */
+.hp-list .hp-card > * { opacity: calc(1 - var(--lit, 0) * .55); }
