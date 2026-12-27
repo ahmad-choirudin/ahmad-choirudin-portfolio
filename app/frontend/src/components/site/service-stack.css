@@ -1,127 +1,25 @@
-.stack { display: block; margin-top: 2.5rem; }
-/* Tab disembunyikan supaya kartu bisa menumpuk lebih ke atas. */
-.stack-side { display: none; }
-
-.stack-list { display: grid; gap: 8vh; margin-top: 3.5rem; padding-bottom: 4rem; }
-.stack-card {
-  position: sticky;
-  top: calc(max(6.75rem, 100dvh - 74rem) + var(--n) * 2rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  justify-self: center;
-  width: min(100%, 44rem);
-  min-height: 17rem;
-  padding: 1.5rem;
-  border-radius: .9rem;
-  isolation: isolate;
+.svc-stage { display: grid; justify-items: center; margin-top: 2.5rem; overflow: hidden; touch-action: pan-y; user-select: none; direction: ltr; }
+.svc-card {
+  grid-area: 1 / 1; display: flex; flex-direction: column; overflow: hidden;
+  width: min(78%, 24rem); border-radius: 1rem; border: 1px solid rgb(var(--fg-rgb) / .2);
+  background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 6%);
+  transition: transform .45s, opacity .45s; cursor: pointer;
 }
-
-/* Bentuk map berkas: badan kartu + tab yang posisinya bergeser per kartu. */
-.stack-card::before, .stack-card::after {
-  border: 1px solid rgb(var(--fg-rgb) / .35);
-  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(5% + var(--n) * 3%));
-  /* Tekstur riak rapat dari sudut kanan bawah */
-  background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 14px, rgb(var(--fg-rgb) / .09) 14px 15px, transparent 15px 19px, rgb(var(--fg-rgb) / .09) 19px 20px, transparent 20px 26px);
-}
-.stack-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: .9rem;
-  box-shadow: 0 -10px 24px rgb(0 0 0 / .35);
-}
-.stack-card::before {
-  content: attr(data-tab);
-  position: absolute;
-  bottom: calc(100% - 1px);
-  inset-inline-start: calc(var(--n) * 22%);
-  width: 34%;
-  padding: .45rem .5rem .35rem;
-  text-align: center;
-  font-size: .75rem;
-  font-weight: 600;
-  white-space: nowrap;
-  border-bottom: 0;
-  border-radius: .9rem .9rem 0 0;
-}
-
-.stack-label { font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
-.stack-card h3 {
-  margin-top: .75rem;
-  font-family: "Space Grotesk", system-ui, sans-serif;
-  font-size: clamp(1.75rem, 5vw, 2.75rem);
-  font-weight: 600;
-  line-height: 1.1;
-}
-.stack-card ul { display: grid; gap: .5rem; margin-top: 1rem; }
-.stack-card ul li { font-size: 1rem; color: rgb(var(--muted-rgb)); }
-.stack-card ul li::before { content: "↗"; margin-right: .6rem; color: var(--accent); }
-.stack-card a {
-  display: inline-flex;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  padding: .7rem 1.25rem;
-  font-size: .9rem;
-  border: 1px solid rgb(var(--fg-rgb) / .25);
-  border-radius: 999px;
-}
-.stack-card a:hover { border-color: var(--accent); color: var(--accent); }
-
-@media (min-width: 900px) {
-  .stack-card { padding: 3rem; }
-}
-
-/* Layar sangat pendek: tanpa tumpukan. */
-@media (max-height: 600px) {
-  .stack-list { gap: 12vh; }
-  .stack-card { position: relative; top: 0; min-height: 0; }
-}
-
-/* Judul "What I Do" ikut bersama tumpukan */
-@media (min-height: 601px) {
-  #services { --stack-top: max(13rem, 100dvh - 74rem); }
-  #services > div > div:first-child {
-    position: sticky;
-    top: calc(var(--stack-top) - 8.5rem);
-    z-index: 1;
-    margin-bottom: 31rem;
-  }
-  #services .stack { margin-top: calc(2.5rem - 31rem); }
-  #services .stack-card { top: calc(var(--stack-top) + var(--n) * 2rem); }
-}
-
-/* Agak terang dari awal, yang tertimpa jadi lebih terang */
-.stack-card::after, .hp-card {
-  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(12% + var(--lit, 0) * 18%));
-  background-image:
-    linear-gradient(rgb(255 255 255 / calc(var(--lit, 0) * .25)), transparent 70%),
-    repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .09) 11px 12px);
-}
-:root:not([data-theme="light"]) :is(.stack-card, .hp-card) { --muted-rgb: 225 225 225; }
-
-/* Ujung miring seperti di hero */
-.stack-card::before, .hp-tab {
-  border: 0;
-  border-radius: .4rem .4rem 0 0;
-  background-image: none;
-  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 22%);
-  color: var(--fg);
-  clip-path: polygon(0 0, 80% 0, 100% 100%, 0 100%);
-}
-
-.stack-card:nth-child(n + 3)::before,
-.hp-item:nth-of-type(n + 3) .hp-tab { clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
-
-#services .stack-card::after {
-  border: 0; border-radius: 1rem 0 1rem 1rem; background-image: none;
-  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(32% - var(--n) * 8%));
-}
-
-#services .stack-card:nth-child(n)::before {
-  inset-inline: auto 0; width: 42%; border-radius: 0 1rem 0 0;
-  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
-  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(32% - var(--n) * 8%));
-}
+.svc-card:dir(ltr) { text-align: start; }
+.svc-card.is-front { z-index: 2; cursor: auto; background: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 16%); }
+.svc-card.is-prev { transform: translateX(-82%) scale(.86); opacity: .55; }
+.svc-card.is-next { transform: translateX(82%) scale(.86); opacity: .55; }
+.svc-card.is-back { transform: scale(.7); opacity: 0; pointer-events: none; }
+.svc-card:not(.is-front) a { pointer-events: none; }
+.svc-body { flex: 1; padding: 1.25rem; }
+[dir="rtl"] .svc-body { direction: rtl; }
+.svc-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
+.svc-card h3 { margin-block: .6rem 1rem; font-family: "Space Grotesk", system-ui, sans-serif; font-size: 1.6rem; font-weight: 700; line-height: 1.15; }
+.svc-card ul { display: grid; gap: .5rem; font-size: .85rem; }
+.svc-card ul li::before { content: "✓"; margin-inline-end: .5rem; }
+.svc-card a { display: inline-flex; gap: .75rem; margin-top: 1.25rem; padding: .65rem 1.1rem; font-size: .85rem; font-weight: 600; border-radius: 99px; background: rgb(var(--fg-rgb) / .18); }
+.svc-card img { width: 100%; height: 10rem; object-fit: cover; object-position: left top; filter: grayscale(1); }
+.svc-nav { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-block: 1.25rem 3rem; font-size: .85rem; direction: ltr; }
+.svc-nav button { width: 2.75rem; height: 2.75rem; border-radius: 99px; border: 1px solid rgb(var(--fg-rgb) / .3); }
+.svc-nav span { min-width: 8rem; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .svc-card { transition: none; } }
