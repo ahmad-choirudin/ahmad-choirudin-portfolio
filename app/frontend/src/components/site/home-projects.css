@@ -106,3 +106,6 @@
 .hp-list .hp-card { background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(12% + var(--lit, 0) * 30%)); }
 :root:not([data-theme="light"]) .hp-card { --muted-rgb: 240 240 240; }
 :root[data-theme="light"] .hp-card { --muted-rgb: 20 20 20; }
+
+/* Gambar ikut redup saat kartunya tertimpa */
+.hp-list .hp-shot img { filter: brightness(calc(1 - var(--lit, 0) * .5)); }
