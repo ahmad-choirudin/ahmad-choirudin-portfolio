@@ -96,3 +96,13 @@
 /* Riak dari kanan bawah, tab hitam */
 .hp-list .hp-card { background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .1) 11px 12px); }
 .hp-list .hp-tab { background: #000; color: #fff; }
+
+/* Garis tepi kartu dan tab */
+.hp-list .hp-card { border: 1px solid rgb(var(--line-rgb) / .35); }
+.hp-list .hp-tab { position: relative; isolation: isolate; background: rgb(var(--line-rgb) / .45); }
+.hp-list .hp-tab::before { content: ""; position: absolute; inset: 1px 1px 0; z-index: -1; background: #000; clip-path: inherit; }
+
+/* Kartu tertimpa: perubahan warna lebih kuat */
+.hp-list .hp-card { background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(12% + var(--lit, 0) * 30%)); }
+:root:not([data-theme="light"]) .hp-card { --muted-rgb: 240 240 240; }
+:root[data-theme="light"] .hp-card { --muted-rgb: 20 20 20; }
