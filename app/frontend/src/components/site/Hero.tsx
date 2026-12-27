@@ -1,6 +1,5 @@
 import { lang, t } from "@/i18n";
-import HeroWall from "./HeroWall";
-import IdCard from "./IdCard";
+import HeroStage from "./HeroStage";
 import HeroLogos from "./HeroLogos";
 import { Container } from "./Section";
 
@@ -52,14 +51,7 @@ export default function Hero() {
         </Container>
       </div>
 
-      <div className="hero-wall flex-1">
-        <div className="hero-up absolute inset-0">
-          <HeroWall />
-        </div>
-        <div className="hero-tag z-10 overflow-hidden pb-2">
-          <IdCard />
-        </div>
-      </div>
+      <HeroStage />
     </section>
   );
 }
