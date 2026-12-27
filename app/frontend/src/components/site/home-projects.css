@@ -92,3 +92,7 @@
 @media (min-width: 900px) and (min-height: 600px) {
   .hp-wall.hp-wall { height: 320svh; }
 }
+
+/* Riak dari kanan bawah, tab hitam */
+.hp-list .hp-card { background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .1) 11px 12px); }
+.hp-list .hp-tab { background: #000; color: #fff; }
