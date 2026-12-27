@@ -25,3 +25,7 @@
 .drawer-panel ul li::before { content: "✓"; margin-inline-end: .5rem; }
 .drawer-panel a { display: inline-flex; gap: .75rem; margin-block: 1.25rem 1.75rem; padding: .65rem 1.1rem; font-size: .85rem; font-weight: 600; border-radius: 99px; background: rgb(var(--fg-rgb) / .16); }
 @media (prefers-reduced-motion: reduce) { .drawer-panel { transition: none; } }
+
+/* Bintik padat, tab hitam */
+.drawer-head, .drawer-panel { background-image: radial-gradient(rgb(var(--fg-rgb) / .24) 1px, transparent 1.4px); background-size: 7px 7px; }
+.drawer-tab { background: #000; color: #fff; }
