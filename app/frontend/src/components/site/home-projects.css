@@ -108,4 +108,4 @@
 :root[data-theme="light"] .hp-card { --muted-rgb: 20 20 20; }
 
 /* Gambar dan teks ikut meredup saat kartunya tertimpa */
-.hp-list .hp-card > * { opacity: calc(1 - var(--lit, 0) * .55); }
+.hp-list .hp-card > * { opacity: calc(1 - var(--lit, 0) * .70); }
