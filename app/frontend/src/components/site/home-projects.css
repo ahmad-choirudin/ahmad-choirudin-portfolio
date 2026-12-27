@@ -108,20 +108,28 @@
 :root[data-theme="light"] .hp-card { --muted-rgb: 20 20 20; }
 
 /* Gambar dan teks ikut meredup saat kartunya tertimpa */
-.hp-list .hp-card > * { opacity: calc(1 - var(--lit, 0) * .70); }
+.hp-list .hp-card > * { opacity: calc(1 - var(--lit, 0) * .55); }
 
-/* Ujung card: angka makin besar makin bulat */
-.hp-list .hp-card {
-  border-radius: 2rem;
-  border-start-end-radius: 0;
+/* ===== Tab map melengkung, posisi selang-seling ===== */
+.hp-list .hp-tab {
+  --tab: #1c1c1e;
+  width: 56%; padding: .8rem .5rem; overflow: visible; isolation: auto;
+  background: var(--tab); clip-path: none; border-radius: 1.25rem 1.25rem 0 0 !important;
+  filter: drop-shadow(0 -1px 0 rgb(var(--line-rgb) / .4));
 }
+/* Lengkungan di kaki tab */
+.hp-list .hp-tab::before,
+.hp-list .hp-tab::after {
+  content: ""; position: absolute; bottom: 0; width: 20px; height: 20px; z-index: 0; clip-path: none;
+}
+.hp-list .hp-tab::before { inset: auto 100% 0 auto; background: radial-gradient(circle at 0 0, transparent 19.5px, var(--tab) 20px); }
+.hp-list .hp-tab::after { inset: auto auto 0 100%; background: radial-gradient(circle at 100% 0, transparent 19.5px, var(--tab) 20px); }
 
-/* Selang-seling: card ke-2 punya tab di kiri */
-[dir="ltr"] .hp-list .hp-item:nth-of-type(even) .hp-tab {
-  margin-inline: 0 auto !important;
-  border-radius: .9rem 0 0 0;
-  clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%);
-}
-[dir="ltr"] .hp-list .hp-item:nth-of-type(even) .hp-card {
-  border-radius: 0 2rem 2rem 2rem;
-}
+/* Posisi: kiri, tengah, kanan */
+.hp-list .hp-item:nth-of-type(3n+1) .hp-tab { margin-inline: 8% auto !important; }
+.hp-list .hp-item:nth-of-type(3n+2) .hp-tab { margin-inline: auto !important; }
+.hp-list .hp-item:nth-of-type(3n) .hp-tab { margin-inline: auto 8% !important; }
+
+/* Ujung card membulat; card yang tertimpa mengecil sedikit */
+.hp-list .hp-card { border-radius: 1.75rem; }
+.hp-list .hp-item { scale: calc(1 - var(--lit, 0) * .06); transform-origin: top center; }
