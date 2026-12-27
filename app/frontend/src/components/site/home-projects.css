@@ -168,3 +168,25 @@
 .hp-list .hp-item:nth-of-type(3n+1) .hp-tab { margin-inline: 3rem auto !important; }
 .hp-list .hp-item:nth-of-type(3n) .hp-tab { margin-inline: auto 3rem !important; }
 .hp-list .hp-item { scale: calc(1 - var(--lit, 0) * .06); transform-origin: top center; }
+
+/* ===== Kartu dan tab hitam di kedua tema ===== */
+.hp-list .hp-item {
+  --fill: color-mix(in srgb, #111113, #fff calc(var(--lit, 0) * 10%));
+  --edge: color-mix(in srgb, var(--fill), #fff 18%);
+}
+
+/* Teks terang di atas hitam */
+:root .hp-list .hp-item .hp-card,
+:root .hp-list .hp-item .hp-tab {
+  --fg-rgb: 244 244 244;
+  --muted-rgb: 190 190 190;
+  --line-rgb: 255 255 255;
+  color: #f4f4f4;
+}
+
+/* Tombol Case study putih supaya terlihat */
+html .hp-list .hp-item .hp-actions .hp-btn {
+  background: #fff;
+  border-color: #fff;
+  color: #0a0a0a;
+}
