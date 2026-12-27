@@ -315,3 +315,27 @@ html[data-theme="light"] header a.rounded-full[href="/contact"] {
   border-color: #0a0a0a;
   color: #fff;
 }
+
+/* ===== PILIH TEKSTUR: ganti dua baris ini ===== */
+:root {
+  --tx: repeating-radial-gradient(circle at 100% 100%, transparent 0 7px, rgb(0 0 0 / .18) 7px 8px);
+  --tx-size: auto;
+}
+
+/* View projects, Explore My Work, Send message: orange bertekstur */
+:root:root .hero-head a[href$="/work"],
+:root:root .hp-intro .hp-btn,
+:root:root #contact button[type="submit"] {
+  background-color: #ff7a1a;
+  background-image: var(--tx);
+  background-size: var(--tx-size);
+  border: 1px solid #0a0a0a;
+  color: #0a0a0a;
+}
+
+/* Download CV di hero: putih */
+:root:root .hero-head a[href$=".pdf"] {
+  background: #fff;
+  border: 1px solid #0a0a0a;
+  color: #0a0a0a;
+}
