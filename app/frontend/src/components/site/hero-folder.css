@@ -1,0 +1,32 @@
+.hero-wall { position: relative; width: 100%; min-height: 30rem; overflow: hidden; }
+.hero-tag { position: absolute; inset: 0; }
+.hf { height: 100%; display: flex; justify-content: center; align-items: flex-start; padding-top: .75rem; container-type: size; }
+.hf-stage { position: relative; flex: none; width: min(23.4rem, 96cqw, 90cqh); aspect-ratio: 374 / 402; }
+
+.hf-col { position: absolute; top: 0; width: 23.5%; height: 52%; background: rgb(var(--card-rgb)); clip-path: polygon(0 16px, 16px 0, 100% 0, 100% 100%, 0 100%); }
+.hf-left { left: 0; }
+.hf-right { right: 0; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
+.hf-col b { position: absolute; inset: 8px 0 auto; text-align: center; font-size: .6rem; }
+.hf-window { position: absolute; inset: 28px 6px; overflow: hidden; border-radius: 6px; }
+.hf-track img { display: block; width: 100%; height: 6rem; margin-bottom: 6px; object-fit: cover; object-position: left top; border-radius: 6px; filter: grayscale(1); opacity: .7; }
+
+.hf-photo { position: absolute; top: 0; left: 26%; width: 48%; height: 58%; overflow: hidden; border: 4px solid #fff; border-radius: 22px; background: #cfcfd1; box-shadow: 0 18px 40px rgb(0 0 0 / .5); }
+.hf-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.hero-map { position: absolute; left: 0; bottom: 0; width: 100%; height: 54.7%; fill: rgb(var(--card-rgb)); }
+.hf-label { position: absolute; inset: 63% 0 auto; text-align: center; }
+.hf-label strong { display: block; font-size: 1.35rem; letter-spacing: 2px; }
+.hf-label small { font-size: .75rem; color: rgb(var(--muted-rgb)); }
+
+@media (min-width: 900px) {
+  .hero-wall { min-height: 40rem; }
+  .hf-stage { width: min(30rem, 90cqh); }
+  .hf-track img { height: 8rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hf-track { animation: hf-run 24s linear infinite; }
+  .hf-right .hf-track { animation-direction: reverse; }
+  .hf-photo { animation: hf-peek 1.4s .3s cubic-bezier(.3, 1.35, .5, 1) both, hf-float 5s 2s ease-in-out infinite; }
+  @keyframes hf-run { to { transform: translateY(-50%); } }
+  @keyframes hf-peek { from { transform: translateY(80%); } }
+  @keyframes hf-float { 50% { translate: 0 -10px; } }
+}
