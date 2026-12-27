@@ -37,6 +37,17 @@ export default function FloatingOrb() {
       box.style.visibility = appear ? "visible" : "hidden";
       if (!appear || document.hidden) return;
 
+      // Masuk "Get in touch": bola pecah, logo mencari, memudar, lalu hilang.
+      // Mengikuti scroll, jadi otomatis berbalik saat scroll ke atas.
+      const contact = document.getElementById("contact")?.getBoundingClientRect();
+      const leave = contact ? clamp((vh * 0.9 - contact.top) / (vh * 0.6)) : 0;
+      const search = ease(clamp(leave / 0.5));
+      const fade = 1 - ease(clamp((leave - 0.4) / 0.6));
+      if (!fade) {
+        box.style.visibility = "hidden";
+        return;
+      }
+
       const gather = clamp((vh * 0.8 - top) / (vh * 0.8));
 
       // Pencar di About Me, lalu bersatu lagi di What I Do.
@@ -52,20 +63,6 @@ export default function FloatingOrb() {
       let cx = mix(radius + 24, vw - radius - 24, 0.5 + 0.5 * Math.cos(scrollY / 600));
       let cy = vh * (0.45 + 0.35 * clamp(scrollY / max));
 
-      if (vw >= 768) {
-        // Layar lebar: berhenti di bawah judul kontak.
-        const stop = document.getElementById("orb-stop")?.getBoundingClientRect();
-        if (stop) {
-          const d = ease(clamp((vh - stop.top) / (stop.height + 40)));
-          cx = mix(cx, stop.left + stop.width / 2, d);
-          cy = mix(cy, stop.top + stop.height / 2, d);
-        }
-      } else {
-        // HP: berhenti di pojok kanan bawah saat halaman hampir habis.
-        const d = ease(clamp(1 - (max - scrollY) / (vh * 0.5)));
-        cx = mix(cx, vw - radius - 20, d);
-        cy = mix(cy, vh - radius - 24, d);
-      }
       const spin = time * 0.0006 + scrollY * 0.003;
 
       items.forEach((el, i) => {
@@ -78,12 +75,12 @@ export default function FloatingOrb() {
         const rz = z * Math.cos(spin) - x * Math.sin(spin);
 
         // Bersatu satu per satu, bukan serentak.
-        const g = ease(clamp(gather * 1.6 - (i / n) * 0.6)) * (1 - scatter);
+        const g = ease(clamp(gather * 1.6 - (i / n) * 0.6)) * (1 - scatter) * (1 - search);
         const px = mix(wx, cx + rx * radius, g);
         const py = mix(wy, cy + y * radius, g);
 
         el.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%) scale(${mix(0.8, 0.7 + rz * 0.2, g)})`;
-        el.style.opacity = String(appear * mix(0.35, 0.65 + rz * 0.35, g));
+        el.style.opacity = String(appear * fade * mix(0.35, 0.65 + rz * 0.35, g));
         el.style.zIndex = String(Math.round(rz * 10) + 10);
       });
 
