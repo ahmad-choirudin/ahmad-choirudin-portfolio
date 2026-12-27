@@ -1,79 +1,64 @@
 import { t } from "@/i18n";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import { services } from "@/data/services";
 import "./service-stack.css";
 
+const SHOTS = [0, 3, 4, 1];
+const POSITIONS = ["is-front", "is-next", "is-back", "is-prev"];
+
 export default function ServiceStack() {
   const [active, setActive] = useState(0);
-  const list = useRef<HTMLOListElement>(null);
-
-  // Tab aktif = kartu terakhir yang sudah mendekati posisi "menempel".
-  useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const cards = Array.from(list.current?.children ?? []) as HTMLElement[];
-      let current = 0;
-      cards.forEach((card, i) => {
-        const stickAt = parseFloat(getComputedStyle(card).top) || 0;
-        if (card.getBoundingClientRect().top <= stickAt + innerHeight * 0.25) current = i;
-      });
-      setActive(current);
-    };
-    const schedule = () => { raf ||= requestAnimationFrame(update); };
-    update();
-    addEventListener("scroll", schedule, { passive: true });
-    addEventListener("resize", schedule);
-    return () => {
-      cancelAnimationFrame(raf);
-      removeEventListener("scroll", schedule);
-      removeEventListener("resize", schedule);
-    };
-  }, []);
-
-  // offsetTop elemen sticky berubah saat menempel, jadi posisi asli dihitung dari tinggi kartu.
-  const goTo = (index: number) => {
-    const el = list.current;
-    if (!el) return;
-    const cards = Array.from(el.children) as HTMLElement[];
-    const gap = parseFloat(getComputedStyle(el).rowGap) || 0;
-    const before = cards.slice(0, index).reduce((sum, c) => sum + c.offsetHeight + gap, 0);
-    const stickAt = parseFloat(getComputedStyle(cards[index]).top) || 0;
-    scrollTo({ top: el.getBoundingClientRect().top + scrollY + before - stickAt });
-  };
+  const startX = useRef(0);
+  const swiped = useRef(false);
+  const total = services.length;
+  const go = (i: number) => setActive((i + total) % total);
 
   return (
     <Section id="services">
       <SectionHeading eyebrow="Services" title="What I Do" />
 
-      <div className="stack">
-        <div className="stack-side">
-          <div className="stack-tabs" role="group" aria-label="Choose a service">
-            {services.map((s, i) => (
-              <button key={s.tab} type="button" onClick={() => goTo(i)} aria-pressed={active === i}>
-                <small>{String(i + 1).padStart(2, "0")}</small>
-                {t(s.tab)}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <ol ref={list} className="stack-list">
-          {services.map((s, i) => (
-            <li key={s.tab} className="stack-card" data-tab={t(s.tab)} style={{ "--n": i } as React.CSSProperties}>
-              <p className="stack-label">{t(s.label)}</p>
-              <h3>{t(s.title)}</h3>
-              <ul>
-                {s.items.map((item) => (
-                  <li key={item}>{t(item)}</li>
-                ))}
-              </ul>
-              <a href={s.href}>{t(s.cta)} <span aria-hidden="true">↗</span></a>
+      <ol
+        className="svc-stage"
+        onPointerDown={(e) => { startX.current = e.clientX; swiped.current = false; }}
+        onPointerUp={(e) => {
+          const moved = e.clientX - startX.current;
+          if (Math.abs(moved) < 40) return;
+          swiped.current = true;
+          go(active + (moved < 0 ? 1 : -1));
+        }}
+      >
+        {services.map((s, i) => {
+          const front = i === active;
+          return (
+            <li
+              key={s.tab}
+              className={`svc-card ${POSITIONS[(i - active + total) % total]}`}
+              onClick={() => { if (!swiped.current && !front) go(i); }}
+            >
+              <div className="svc-body">
+                <p className="svc-label">{t(s.label)}</p>
+                <h3>{t(s.title)}</h3>
+                <ul>
+                  {s.items.map((item) => (
+                    <li key={item}>{t(item)}</li>
+                  ))}
+                </ul>
+                <a href={s.href} tabIndex={front ? 0 : -1} onClick={(e) => { if (swiped.current) e.preventDefault(); }}>
+                  {t(s.cta)} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <img src={`/hero-wall/${SHOTS[i % SHOTS.length]}.webp`} alt="" loading="lazy" draggable={false} />
             </li>
-          ))}
-        </ol>
+          );
+        })}
+      </ol>
+
+      <div className="svc-nav">
+        <button type="button" onClick={() => go(active - 1)} aria-label={t("Previous")}>←</button>
+        <span aria-live="polite">{t(services[active].tab)} · {active + 1}/{total}</span>
+        <button type="button" onClick={() => go(active + 1)} aria-label={t("Next")}>→</button>
       </div>
     </Section>
   );
