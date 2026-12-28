@@ -1,57 +1,34 @@
-.drawer { max-width: 44rem; margin: 2.5rem auto 3rem; }
-
-/* Bentuk: sudut kiri atas terpotong, undakan di bawah */
-.drawer-item {
-  --shape: polygon(
-    0 48px, 4px 39px, 39px 4px, 48px 0,
-    calc(100% - 18px) 0, calc(100% - 9px) 2px, calc(100% - 2px) 9px, 100% 18px,
-    100% calc(100% - 40px), calc(100% - 2px) calc(100% - 31px), calc(100% - 9px) calc(100% - 24px), calc(100% - 18px) calc(100% - 22px),
-    calc(64% + 6px) calc(100% - 22px), 64% calc(100% - 19px), calc(64% - 17px) calc(100% - 3px), calc(64% - 24px) 100%,
-    18px 100%, 9px calc(100% - 2px), 2px calc(100% - 9px), 0 calc(100% - 18px)
-  );
-  position: relative;
-  isolation: isolate;
-  margin-top: .5rem;
-  padding-bottom: 22px;
-  background: rgb(var(--fg-rgb) / .45); /* garis tepi */
-  clip-path: var(--shape);
+.folders { display: grid; gap: 1rem; max-width: 62rem; margin: 2.5rem auto 3rem; }
+.folder {
+  position: relative; isolation: isolate;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+  gap: clamp(.75rem, 3vw, 2rem);
+  padding: 2.125rem clamp(.75rem, 3vw, 1.625rem) 1.25rem;
 }
+.folder-shape { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
+.folder-shape path { stroke: rgb(var(--fg-rgb) / .35); stroke-width: 1.2; }
+.folder-stop-a { stop-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 8%); }
+.folder-stop-b { stop-color: rgb(var(--card-rgb)); }
 
-/* Isi abu-abu dengan riak */
-.drawer-item::before {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  z-index: -1;
-  clip-path: var(--shape);
-  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 12%);
-  background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .1) 11px 12px);
+.folder-icon {
+  width: clamp(3.5rem, 11vw, 6rem); aspect-ratio: 1;
+  display: grid; place-items: center;
+  border: 1px solid rgb(var(--fg-rgb) / .15); border-radius: 14px;
 }
-
-.drawer-item button { display: block; width: 100%; text-align: start; }
-.drawer-item button:focus-visible { outline: 2px solid rgb(var(--fg-rgb)); outline-offset: -10px; }
-
-.drawer-tab { display: block; padding: 1.25rem 1.25rem 0 2.75rem; font-size: .75rem; font-weight: 600; }
-.drawer-head {
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: 1rem 1.25rem .75rem;
-  font-family: "Space Grotesk", system-ui, sans-serif; font-size: 1.35rem; font-weight: 700; line-height: 1.2;
+.folder-icon svg { width: 52%; height: 52%; }
+.folder h3 { font-size: clamp(1.05rem, 4.5vw, 1.4rem); line-height: 1.2; }
+.folder p, .folder li { color: rgb(var(--muted-rgb)); font-size: .95rem; }
+.folder .folder-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; margin-top: .25rem; }
+.folder ul { margin-top: .5rem; }
+.folder ul li { position: relative; padding-inline-start: 1.4rem; }
+.folder ul li::before { content: "✓"; position: absolute; inset-inline-start: 0; color: rgb(var(--fg-rgb)); }
+.folder-btn {
+  display: inline-block; margin-top: .9rem; padding: .55rem 1.1rem;
+  border-radius: 99px; font-size: .8rem; font-weight: 600;
+  background: rgb(var(--fg-rgb)); color: rgb(var(--bg-rgb));
 }
-
-.drawer-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s, visibility .4s; }
-.drawer-panel > div { overflow: hidden; padding-inline: 1.25rem; }
-.drawer-item.is-open .drawer-panel { grid-template-rows: 1fr; visibility: visible; }
-.drawer-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
-.drawer-panel ul { display: grid; gap: .5rem; margin-top: .75rem; font-size: .95rem; }
-.drawer-panel ul li::before { content: "→"; margin-inline-end: .6rem; }
-
-/* Tombol putih */
-.drawer-panel a {
-  display: inline-flex; gap: .75rem;
-  margin-block: 1.25rem .75rem; padding: .65rem 1.1rem;
-  font-size: .85rem; font-weight: 600;
-  background: #fff; color: #0a0a0a;
-  border: 1px solid #0a0a0a; border-radius: 99px;
+.folder-go {
+  width: 2.4rem; height: 2.4rem; display: grid; place-items: center;
+  border: 1px solid rgb(var(--fg-rgb) / .15); border-radius: 50%;
 }
-
-@media (prefers-reduced-motion: reduce) { .drawer-panel { transition: none; } }
+[dir="rtl"] .folder-shape, [dir="rtl"] .folder-go { transform: scaleX(-1); }
