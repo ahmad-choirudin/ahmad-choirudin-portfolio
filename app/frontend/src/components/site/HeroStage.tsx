@@ -1,23 +1,36 @@
 import { useEffect, useRef } from "react";
+import { Code, Cube, GithubLogo, LinkedinLogo, TelegramLogo, XLogo, type Icon } from "@phosphor-icons/react";
 import { t } from "@/i18n";
 import { site } from "@/data/site";
 import "./hero-stage.css";
 
 const STARS = [[92, 5], [6, 23], [14, 66], [85, 64]];
 const FIGURES = ["7% 8%", "88% 45%", "18% 94%"];
-const PROJECTS = ["cubbie-nft-marketplace", "web3-research-os", "airdrop-tracker"];
+const ICONS = [LinkedinLogo, GithubLogo, XLogo, TelegramLogo]; // urutan sama dengan site.socials
 const FOLDER = "M1 9Q1 1 9 1H28Q32 1 35 4Q38 7 43 7H91Q99 7 99 15V123Q99 131 91 131H9Q1 131 1 123Z";
 const SIDE = "M1 7Q1 1 7 1H18Q21 1 23 4Q25 7 28 7H43Q49 7 49 13V95Q49 101 43 101H7Q1 101 1 95Z";
 
-function Card({ name, side }: { name: string; side: "left" | "right" }) {
+function Socials({ className }: { className: string }) {
   return (
-    <div className={`hs-card hs-${side}`}>
+    <div className={`hs-socials ${className}`}>
+      {site.socials.map((s, i) => {
+        const Logo = ICONS[i];
+        return (
+          <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+            <Logo aria-hidden="true" />
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+function Card({ icon: Badge, side }: { icon: Icon; side: "left" | "right" }) {
+  return (
+    <div className={`hs-card hs-${side}`} aria-hidden="true">
       <svg className="hs-line" viewBox="0 0 50 102" preserveAspectRatio="none"><path d={SIDE} /></svg>
       <div className="hs-info">
-        <b>| {name}</b>
-        <p className="hs-up">↗ +1.33%</p>
-        <p>▤ 12</p>
-        <p>▢ 11 items</p>
+        <Badge className="hs-badge" weight="bold" />
         <div className="hs-pics">
           <div className="hs-track">
             {[...FIGURES, ...FIGURES].map((pos, i) => (
@@ -62,8 +75,8 @@ export default function HeroStage() {
         <div className="hs-group">
           <div className="hs-peek hs-left" />
           <div className="hs-peek hs-right" />
-          <Card name="NFT" side="left" />
-          <Card name="Market" side="right" />
+          <Card icon={Code} side="left" />
+          <Card icon={Cube} side="right" />
 
           <div className="hs-folder">
             <svg width="0" height="0">
@@ -79,11 +92,7 @@ export default function HeroStage() {
                 <span aria-hidden="true">↗</span>
                 <strong>CUBBIE</strong>
                 <small>{t("Frontend Developer · Indonesia")}</small>
-                <div className="hs-mini">
-                  {PROJECTS.map((p) => (
-                    <img key={p} src={`/projects/${p}.webp`} alt="" loading="lazy" />
-                  ))}
-                </div>
+                <Socials className="hs-in" />
               </div>
             </div>
             <svg className="hs-line" viewBox="0 0 100 132" preserveAspectRatio="none"><path d={FOLDER} /></svg>
@@ -91,7 +100,7 @@ export default function HeroStage() {
         </div>
       </div>
 
-      <p className="hs-hint" aria-hidden="true"><i />Scroll to explore</p>
+      <Socials className="hs-out" />
     </>
   );
 }
