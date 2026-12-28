@@ -58,6 +58,18 @@ export const subscribe = (fn: () => void) => {
   return () => { listeners.delete(fn); };
 };
 
+// Back/Forward: samakan bahasa dengan awalan URL supaya basename router tetap cocok.
+if (typeof window !== "undefined") {
+  window.addEventListener("popstate", () => {
+    const v = localeOf(location.pathname) ?? "en";
+    if (v === lang) return;
+    lang = v;
+    void i18next.changeLanguage(v);
+    applyDocument();
+    listeners.forEach((fn) => fn());
+  });
+}
+
 // Ganti bahasa tanpa reload halaman.
 export const setLang = (v: Lang) => {
   if (v === lang) return;
