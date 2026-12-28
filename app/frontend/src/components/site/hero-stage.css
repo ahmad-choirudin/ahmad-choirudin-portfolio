@@ -97,3 +97,13 @@ html[data-theme="light"] section:has(.hs) { --g: #4d7c0f; }
 /* Ikon medsos bisa diklik */
 .curtain .hs-socials { pointer-events: auto; }
 .curtain [data-gone] .hs-socials { pointer-events: none; }
+
+/* Ukuran logo di mode desktop HP */
+@media (min-width: 900px) and (orientation: portrait) {
+  /* medsos */
+  .hs-in { grid-template-columns: repeat(2, 6rem); gap: 1.5rem; }
+  .hs-in a { width: 6rem; height: 6rem; font-size: 3rem; }
+
+  /* </> dan kubus di kolom */
+  .hs-badge { font-size: 28cqw; }
+}
