@@ -26,6 +26,8 @@ const SUBLINE = {
 };
 
 export default function Hero() {
+  const [before, after] = HEADLINE[lang].split("Web3");
+
   return (
     <section className="flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden">
       <div className="hero-head relative isolate pb-6 pt-6 md:pt-8">
@@ -35,17 +37,18 @@ export default function Hero() {
             {GREETING[lang]}
           </p>
           <h1 className="hero-up relative z-10 max-w-3xl font-display text-[clamp(2rem,7vw,3.5rem)] font-bold leading-[1.1] tracking-tight">
-            {HEADLINE[lang]}
+            {before}
+            <span className="hs-accent">Web3{after}</span>
           </h1>
           <p className="hero-up relative z-10 mt-3 font-display font-bold tracking-tight max-w-xl text-base text-muted md:text-lg">
             {SUBLINE[lang]}
           </p>
           <div className="hero-up relative z-10 mt-5 flex flex-wrap justify-center gap-3">
-            <a href="/work" className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg">
-              {VIEW_WORK[lang]}
+            <a href="/work" className="hs-btn-main rounded-full px-6 py-3 text-sm font-medium">
+              ▱ {VIEW_WORK[lang]} →
             </a>
             <a href="/cv.pdf" download="Ahmad-Choirudin-CV.pdf" className="rounded-full border border-fg/40 bg-bg px-6 py-3 text-sm font-medium text-fg">
-              {t("Download CV")}
+              ↓ {t("Download CV")}
             </a>
           </div>
         </Container>
