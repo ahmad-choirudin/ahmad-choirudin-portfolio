@@ -93,3 +93,7 @@ html[data-theme="light"] section:has(.hs) { --g: #4d7c0f; }
   @keyframes hs-drift { to { transform: translateY(-50%); } }
   @keyframes hs-twinkle { 50% { opacity: .3; } }
 }
+
+/* Ikon medsos bisa diklik */
+.curtain .hs-socials { pointer-events: auto; }
+.curtain [data-gone] .hs-socials { pointer-events: none; }
