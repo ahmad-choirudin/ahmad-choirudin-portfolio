@@ -1,6 +1,5 @@
 import { lang, t } from "@/i18n";
 import HeroStage from "./HeroStage";
-import HeroLogos from "./HeroLogos";
 import { Container } from "./Section";
 
 const GREETING = {
@@ -30,30 +29,25 @@ export default function Hero() {
 
   return (
     <section className="flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden">
-      <div className="hero-head relative isolate pb-6 pt-6 md:pt-8">
-        <HeroLogos />
+      <div className="hero-head relative z-10 px-2 pb-4 pt-8">
         <Container className="flex flex-col items-center text-center">
-          <p className="hero-up relative z-10 mb-2 font-display text-lg font-bold text-muted md:text-2xl">
-            {GREETING[lang]}
-          </p>
-          <h1 className="hero-up relative z-10 max-w-3xl font-display text-[clamp(2rem,7vw,3.5rem)] font-bold leading-[1.1] tracking-tight">
-            {before}
-            <span className="hs-accent">Web3{after}</span>
+          <p className="hero-up mb-3 font-display text-lg font-bold text-muted md:text-2xl">{GREETING[lang]}</p>
+          <h1 className="hero-up max-w-3xl font-display text-[clamp(2rem,9vw,3.5rem)] font-bold leading-[1.1] tracking-tight">
+            {before}<span className="hs-accent">Web3{after}</span>
           </h1>
-          <p className="hero-up relative z-10 mt-3 font-display font-bold tracking-tight max-w-xl text-base text-muted md:text-lg">
-            {SUBLINE[lang]}
-          </p>
-          <div className="hero-up relative z-10 mt-5 flex flex-wrap justify-center gap-3">
-            <a href="/work" className="hs-btn-main rounded-full px-6 py-3 text-sm font-medium">
-              ▱ {VIEW_WORK[lang]} →
+          <p className="hero-up mt-4 max-w-xl font-display text-base font-bold tracking-tight text-muted md:text-lg">{SUBLINE[lang]}</p>
+          <div className="hero-up hs-actions">
+            <a href="/work" className="hs-btn-main">
+              <svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3zM3 11h18" /></svg>
+              {VIEW_WORK[lang]} →
             </a>
-            <a href="/cv.pdf" download="Ahmad-Choirudin-CV.pdf" className="rounded-full border border-fg/40 bg-bg px-6 py-3 text-sm font-medium text-fg">
-              ↓ {t("Download CV")}
+            <a href="/cv.pdf" download="Ahmad-Choirudin-CV.pdf" className="hs-btn-alt">
+              <svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
+              {t("Download CV")}
             </a>
           </div>
         </Container>
       </div>
-
       <HeroStage />
     </section>
   );
