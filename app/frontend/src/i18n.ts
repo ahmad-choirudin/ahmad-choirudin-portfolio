@@ -11,7 +11,6 @@ export type Lang = keyof typeof LANGS;
 
 const isLang = (v: string | null): v is Lang => !!v && Object.hasOwn(LANGS, v);
 
-// Urutan: awalan path (/id, /zh, /ar), ?lang= (tautan lama), lalu pilihan tersimpan, lalu Inggris.
 const read = (): Lang => {
   try {
     const p = localeOf(location.pathname);
@@ -42,7 +41,6 @@ const applyDocument = () => {
 };
 applyDocument();
 
-// Samakan URL dengan bahasa aktif, mis. /work -> /id/work.
 const syncUrl = () => {
   if (typeof location === "undefined") return;
   const url = new URL(location.href);
@@ -58,7 +56,6 @@ export const subscribe = (fn: () => void) => {
   return () => { listeners.delete(fn); };
 };
 
-// Back/Forward: samakan bahasa dengan awalan URL supaya basename router tetap cocok.
 if (typeof window !== "undefined") {
   window.addEventListener("popstate", () => {
     const v = localeOf(location.pathname) ?? "en";
@@ -70,13 +67,12 @@ if (typeof window !== "undefined") {
   });
 }
 
-// Ganti bahasa tanpa reload halaman.
 export const setLang = (v: Lang) => {
   if (v === lang) return;
   lang = v;
   void i18next.changeLanguage(v);
   applyDocument();
-  try { localStorage.setItem("lang", v); } catch { /* abaikan */ }
+  try { localStorage.setItem("lang", v); } catch {  }
   syncUrl();
   listeners.forEach((fn) => fn());
 };

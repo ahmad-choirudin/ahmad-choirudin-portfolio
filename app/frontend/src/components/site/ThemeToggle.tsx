@@ -14,15 +14,13 @@ const apply = (theme: Theme) => {
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>(current);
 
-  // Sinkronkan meta tag dan canvas dengan tema awal (hasil theme-init.js / preferensi sistem).
-  useEffect(() => apply(theme), []); // eslint-disable-line
+  useEffect(() => apply(theme), []); 
 
   const toggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
     setTheme(next);
     apply(next);
-    // Hanya disimpan saat pengunjung memilih sendiri, supaya preferensi sistem tetap dihormati.
-    try { localStorage.setItem("theme", next); } catch { /* storage blocked */ }
+    try { localStorage.setItem("theme", next); } catch {  }
   };
 
   const next = theme === "dark" ? "light" : "dark";

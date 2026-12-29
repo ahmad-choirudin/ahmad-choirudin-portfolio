@@ -1,4 +1,3 @@
-// Jawaban diambil dari informasi yang sudah ada di websitemu. Ubah sesuai kebutuhan.
 export const faq = [
   {
     q: "What do you work on?",

@@ -20,7 +20,6 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 RASTER = {".png", ".jpg", ".jpeg", ".webp"}
 SOURCES = {".png", ".jpg", ".jpeg"}
-# Must stay PNG/JPG: read by social media crawlers, browsers, and the manifest.
 KEEP = {"og-image.jpg", "favicon.png", "logo.png"}
 
 

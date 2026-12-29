@@ -38,7 +38,6 @@ export default function ProjectDetail() {
 
   return (
     <Section>
-      {/* Back navigation */}
       <a
         href="/work"
         className="inline-flex items-center gap-2 font-mono text-eyebrow uppercase text-subtle transition-colors hover:text-accent"
@@ -47,7 +46,6 @@ export default function ProjectDetail() {
         {t("Back to selected work")}
       </a>
 
-      {/* Project introduction */}
       <header className="mt-16 max-w-4xl">
         <p className="flex items-center gap-3 font-mono text-eyebrow uppercase text-accent">
           <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
@@ -83,7 +81,6 @@ export default function ProjectDetail() {
         </div>
       </header>
 
-      {/* Main project image */}
       <figure className="mt-16 overflow-hidden rounded-2xl border border-line bg-card">
         <img
           src={project.image}
@@ -97,7 +94,6 @@ export default function ProjectDetail() {
         />
       </figure>
 
-      {/* Project information */}
       <dl className="mt-16 grid gap-8 border-y border-line py-10 sm:grid-cols-2 md:grid-cols-3">
         {facts.map((fact) => (
           <div key={fact.label}>
@@ -133,7 +129,6 @@ export default function ProjectDetail() {
         </div>
       </dl>
 
-      {/* Project overview */}
       <section className="mt-20 max-w-3xl">
         <p className="font-mono text-eyebrow uppercase text-accent">
           {t("Overview")}
@@ -148,7 +143,6 @@ export default function ProjectDetail() {
         </p>
       </section>
 
-      {/* Case study */}
       {[
         { title: t("The problem"), body: project.problem },
         { title: t("The challenge"), body: project.challenge },
@@ -162,7 +156,6 @@ export default function ProjectDetail() {
         ) : null
       )}
 
-      {/* Key highlights */}
       {project.highlights && project.highlights.length > 0 && (
         <section className="mt-20">
           <div className="max-w-2xl">
@@ -198,7 +191,6 @@ export default function ProjectDetail() {
         </section>
       )}
 
-      {/* Additional project gallery */}
       {project.gallery && project.gallery.length > 0 && (
         <section className="mt-20">
           <p className="font-mono text-eyebrow uppercase text-accent">
@@ -230,7 +222,6 @@ export default function ProjectDetail() {
         </section>
       )}
 
-      {/* Project navigation */}
       {projects.length > 1 && (
         <nav
           aria-label={t("Navigate between projects")}
@@ -264,7 +255,6 @@ export default function ProjectDetail() {
         </nav>
       )}
 
-      {/* Back to work */}
       <div className="mt-12 text-center">
         <a
           href="/work"

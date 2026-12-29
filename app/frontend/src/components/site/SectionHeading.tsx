@@ -2,7 +2,6 @@ import { t } from "@/i18n";
 import LetterRise from "./LetterRise";
 
 type Props = {
-  /** Nomor otomatis per halaman (CSS counter). Set false untuk menonaktifkan. */
   numbered?: boolean;
   eyebrow: string;
   title: string;
@@ -10,7 +9,6 @@ type Props = {
   className?: string;
 };
 
-// Eyebrow diketik (typewriter), judul naik per huruf (rise in).
 export default function SectionHeading({ numbered = true, eyebrow, title, note, className = "" }: Props) {
   return (
     <div data-reveal="words" className={className}>

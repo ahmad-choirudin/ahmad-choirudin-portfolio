@@ -11,7 +11,6 @@ export default defineConfig({
     cssCodeSplit: true,
     rollupOptions: {
       output: {
-        // Pisahkan library pihak ketiga dari chunk utama supaya cache browser lebih awet.
         codeSplitting: {
           groups: [
             { name: "vendor-react", test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/ },

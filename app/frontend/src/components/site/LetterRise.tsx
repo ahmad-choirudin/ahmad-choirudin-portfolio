@@ -15,8 +15,6 @@ const EASING = "cubic-bezier(.2, .8, .2, 1)";
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Each letter sits in a clipping mask. The small paddings (cancelled by negative
-// margins) keep ascenders, descenders, and side bearings from being cut off.
 const MASK_STYLE = {
   display: "inline-block",
   overflow: "hidden",
@@ -27,10 +25,6 @@ const MASK_STYLE = {
   marginInline: "-.03em",
 } as const;
 
-// Letters rise into place one after another from behind their mask the first time
-// the text scrolls into view. An optional `accent` tail is shown in the accent color.
-// Once the animation is over the text is swapped for plain text, which restores the
-// font's kerning between letters.
 export default function LetterRise({
   text,
   accent = "",

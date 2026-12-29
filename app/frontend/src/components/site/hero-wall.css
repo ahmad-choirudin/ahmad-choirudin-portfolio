@@ -35,14 +35,12 @@
   .hero-wall .tag-drop { --w: 22rem; }
 }
 
-/* Tekstur titik halus di belakang ID card */
 .wall-col:nth-child(3) .wall-window {
   background-image: radial-gradient(rgb(var(--fg-rgb) / .2) 1px, transparent 1.6px);
   background-size: 14px 14px;
   background-position: center top;
 }
 
-/* Satu map hitam per kolom, bercermin kiri dan kanan */
 .wall { direction: ltr; }
 .wall-tab { position: relative; flex: none; height: 1.8rem; }
 .wall-col:nth-child(-n + 2) .wall-tab { transform: scaleX(-1); }
@@ -53,11 +51,9 @@
 .hero-wall .wall-col:not(:nth-child(3)) .wall-window { border-radius: 0 0 .9rem .9rem; padding: 0 .25rem; }
 .wall::after { display: none; }
 
-/* Dua gambar besar */
 .wall-shot:nth-child(n) { height: 16rem; opacity: 1; }
 @media (min-width: 900px) { .wall-shot:nth-child(n) { height: 24rem; } }
 
-/* Kilau kecil di ujung atas kolom pertama */
 .wall-col:first-child .wall-tab::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / .75) 50%, transparent 62%) no-repeat;
@@ -69,7 +65,6 @@
   @keyframes tab-shine { 0%, 55% { background-position: 130% 0; } 90%, 100% { background-position: -30% 0; } }
 }
 
-/* Depan-belakang: tengah paling depan, lalu kolom 2 dan 4, lalu 1 dan 5 */
 .wall { gap: 0; }
 .wall-col { position: relative; margin-inline: -.25rem; z-index: 1; }
 .wall-col:nth-child(2), .wall-col:nth-child(4) { z-index: 2; }

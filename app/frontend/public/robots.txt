@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 
-# Crawler AI diizinkan secara eksplisit. Hapus blok yang tidak diinginkan.
 User-agent: GPTBot
 Allow: /
 

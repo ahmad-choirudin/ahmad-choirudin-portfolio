@@ -282,14 +282,12 @@ main { counter-reset: sec; }
   header:has(.lang-sw[data-open]) .brand-name { display: none; }
 }
 
-/* Home: judul lebih tebal dan besar (halaman lain tidak berubah) */
 .home-type h2, .home-type h3 { font-weight: 700; }
 .home-type h2.text-display-md { font-size: clamp(2.75rem, 5vw, 4.25rem); }
 .home-type h2.text-display-lg { font-size: clamp(3.125rem, 7vw, 5.75rem); }
 .home-type .work-card h3 { font-size: clamp(2.25rem, 4vw, 2.875rem); }
 .home-type .stack-card h3 { font-size: clamp(2.125rem, 6vw, 3.25rem); font-weight: 700; }
 
-/* Tombol utama: putih */
 .hero-head a[href$="/work"],
 .hp-actions .hp-btn,
 #contact button[type="submit"],
@@ -299,14 +297,12 @@ header a.rounded-full[href="/contact"] {
   color: #0a0a0a;
 }
 
-/* Explore My Work: oranye */
 .hp-intro .hp-btn {
   background: #ff7a1a;
   border: 1px solid #ff7a1a;
   color: #0a0a0a;
 }
 
-/* Mode terang: tombol utama hitam */
 html[data-theme="light"] .hero-head a[href$="/work"],
 html[data-theme="light"] .hp-actions .hp-btn,
 html[data-theme="light"] #contact button[type="submit"],
@@ -316,13 +312,11 @@ html[data-theme="light"] header a.rounded-full[href="/contact"] {
   color: #fff;
 }
 
-/* ===== PILIH TEKSTUR: ganti dua baris ini ===== */
 :root {
   --tx: repeating-radial-gradient(circle at 100% 100%, transparent 0 7px, rgb(0 0 0 / .18) 7px 8px);
   --tx-size: auto;
 }
 
-/* View projects, Explore My Work, Send message: orange bertekstur */
 :root:root .hero-head a[href$="/work"],
 :root:root .hp-intro .hp-btn,
 :root:root #contact button[type="submit"] {
@@ -333,7 +327,6 @@ html[data-theme="light"] header a.rounded-full[href="/contact"] {
   color: #0a0a0a;
 }
 
-/* Download CV di hero: putih */
 :root:root .hero-head a[href$=".pdf"] {
   background: #fff;
   border: 1px solid #0a0a0a;

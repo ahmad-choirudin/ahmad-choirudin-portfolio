@@ -17,7 +17,6 @@
   .sheet-in { animation: sheet .3s cubic-bezier(.2,.8,.2,1) both; }
 }
 
-/* Curtain page transition */
 .page-curtain {
   position: fixed;
   inset: 0;
@@ -140,7 +139,6 @@ body::before {
   }
 }
 
-/* futuristic cursor*/
 .fx-dot, .fx-ring {
   position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9998; opacity: 0;
   transition: opacity .3s ease, width .25s ease, height .25s ease, margin .25s ease, background .25s ease;
@@ -151,7 +149,6 @@ body::before {
 .fx-ring[data-hover="1"] { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: rgb(var(--accent-rgb) / .08); border-color: var(--accent); }
 @media (pointer: coarse), (prefers-reduced-motion: reduce) { .fx-dot, .fx-ring { display: none; } }
 
-/* shiny button */
 .shine { position: relative; overflow: hidden; }
 .shine::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -160,7 +157,6 @@ body::before {
 }
 .shine:hover::after { transform: translateX(120%); transition: transform .7s ease; }
 
-/* Spotlight card */
 [data-tilt] { position: relative; }
 [data-tilt]::before {
   content: "";
@@ -175,7 +171,6 @@ body::before {
 [data-tilt]:hover::before { opacity: 1; }
 
 
-/* Text & card */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   [data-reveal]:not([data-reveal="words"]) {
     filter: blur(10px);
@@ -189,7 +184,6 @@ body::before {
   [data-reveal="words"].is-in .wd > span { filter: none; }
 }
 
-/* Deck Carc Selected Work */
 .work-card {
   position: sticky;
   padding: 1rem;

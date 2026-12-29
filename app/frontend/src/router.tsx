@@ -13,8 +13,6 @@ import { BrowserRouter, useLocation, useNavigate as useRouterNavigate } from "re
 import { lang } from "@/i18n";
 import { localePath, stripLang } from "@/config/seo";
 
-// Lapisan tipis di atas react-router-dom v7. API lama (usePath, useNavigate, useSetGate)
-// dipertahankan supaya komponen yang sudah ada — termasuk PageTransition — tidak perlu diubah.
 
 export type Gate = (to: string, go: () => void) => void;
 
@@ -31,8 +29,6 @@ const GateContext = createContext<GateValue>({
 const normalize = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p) || "/";
 const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
 
-// Semua <a href="/..."> internal berpindah halaman tanpa reload dan melewati "gate"
-// (tirai transisi) lebih dulu, sama seperti perilaku router sebelumnya.
 function LinkInterceptor() {
   const navigate = useRouterNavigate();
   const { gateRef } = useContext(GateContext);
@@ -69,8 +65,6 @@ function LinkInterceptor() {
   return null;
 }
 
-// Scroll ke atas setiap kali halaman berganti (termasuk tombol back/forward).
-// Disimpan di luar komponen supaya ganti bahasa (router dipasang ulang) tidak menggulir ke atas.
 let lastPath = "";
 function ScrollReset() {
   const { pathname } = useLocation();

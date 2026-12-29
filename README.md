@@ -75,13 +75,6 @@
   </tr>
 </table>
 
-<!--
-## ◈ PREVIEW
-
-<p align="center">
-  <img src="docs/preview.jpg" alt="Portfolio preview" width="100%" />
-</p>
--->
 
 ## ◈ TECH STACK
 

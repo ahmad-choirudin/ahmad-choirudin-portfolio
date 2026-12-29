@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 import "./hero-stage.css";
 
 const FIGURES = ["7% 8%", "88% 45%", "18% 94%"];
-const ICONS = [LinkedinLogo, GithubLogo, XLogo, TelegramLogo]; // urutan sama dengan site.socials
+const ICONS = [LinkedinLogo, GithubLogo, XLogo, TelegramLogo]; 
 const FOLDER = "M1 9Q1 1 9 1H28Q32 1 35 4Q38 7 43 7H91Q99 7 99 15V123Q99 131 91 131H9Q1 131 1 123Z";
 const SIDE = "M1 7Q1 1 7 1H18Q21 1 23 4Q25 7 28 7H43Q49 7 49 13V95Q49 101 43 101H7Q1 101 1 95Z";
 

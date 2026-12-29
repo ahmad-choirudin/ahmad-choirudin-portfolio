@@ -46,7 +46,6 @@ html[data-theme="light"] section:has(.hs) { --g: #4d7c0f; }
 .hs-out { position: relative; z-index: 10; padding: .5rem 0 1.25rem; }
 .hs-in { display: none; }
 
-/* Desktop: selebar navbar */
 @media (min-width: 900px) {
   .hs { --u: 19vw; min-height: 20rem; }
   .hs-group { left: 4%; right: 4%; top: 1.2rem; bottom: 1rem; width: auto; height: auto; translate: none; }
@@ -61,7 +60,6 @@ html[data-theme="light"] section:has(.hs) { --g: #4d7c0f; }
   .hs-peek.hs-right { right: 0; left: auto; }
 }
 
-/* Mode desktop di HP */
 @media (min-width: 900px) and (orientation: portrait) {
   .hero-head p { font-size: 1.5rem; max-width: 48rem; }
   .hero-head h1 { font-size: 4.4rem; max-width: 56rem; }
@@ -91,16 +89,12 @@ html[data-theme="light"] section:has(.hs) { --g: #4d7c0f; }
   @keyframes hs-drift { to { transform: translateY(-50%); } }
 }
 
-/* Ikon medsos bisa diklik */
 .curtain .hs-socials { pointer-events: auto; }
 .curtain [data-gone] .hs-socials { pointer-events: none; }
 
-/* Ukuran logo di mode desktop HP */
 @media (min-width: 900px) and (orientation: portrait) {
-  /* medsos */
   .hs-in { grid-template-columns: repeat(2, 6rem); gap: 1.5rem; }
   .hs-in a { width: 6rem; height: 6rem; font-size: 3rem; }
 
-  /* </> dan kubus di kolom */
   .hs-badge { font-size: 28cqw; }
 }

@@ -223,7 +223,6 @@ export default function DotPortrait({
         0
       );
 
-      // Match object-cover behavior.
       const pw = PORTRAIT.w;
       const ph = PORTRAIT.h * ROW;
 

@@ -8,7 +8,6 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const ease = (n: number) => n * n * (3 - 2 * n);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-// Transisi hero: area di belakang foto jadi jendela ke Selected Work, lalu membesar.
 export default function Curtain({ children }: { children: ReactNode }) {
   const [motion] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches);
   const wrap = useRef<HTMLDivElement>(null);
@@ -30,7 +29,6 @@ export default function Curtain({ children }: { children: ReactNode }) {
       s.style.visibility = p === 1 ? "hidden" : "";
 
       if (innerWidth >= 900) {
-        // Gambar Selected Work mulai besar lalu mengecil mengikuti scroll.
         const q = clamp((top - w.getBoundingClientRect().top) / (h * 1.3));
         w.parentElement?.style.setProperty("--zoom", String(mix(2, 1, ease(q))));
         s.style.clipPath = "";
@@ -42,17 +40,14 @@ export default function Curtain({ children }: { children: ReactNode }) {
         const front = s.querySelector<HTMLElement>(".curtain-hero");
         bg.style.clipPath = "";
         if (front) front.style.clipPath = "";
-        // Judul "Selected Work" disembunyikan sampai jendela selesai terbuka.
         w.parentElement?.toggleAttribute("data-opening", p > 0 && p < 0.9);
         if (column && p > 0.35) {
-          // Lubang di latar hero: Selected Work langsung terlihat di dalamnya.
           const from = column.getBoundingClientRect();
           const base = s.getBoundingClientRect();
           const t = ease(clamp((p - 0.35) / 0.6));
           const x = mix(from.left - base.left, 0, t);
           const y = mix(from.top - base.top, 0, t);
           const width = mix(from.width, base.width, t);
-          // Ujung bawah jendela mengikuti ujung folder.
           const folder = s.querySelector(".hs-folder")?.getBoundingClientRect();
           const bottom = mix((folder ?? from).bottom - base.top, base.height, t);
           const height = Math.max(0, bottom - y);
@@ -60,11 +55,9 @@ export default function Curtain({ children }: { children: ReactNode }) {
           const hole = `M${x + r} ${y}H${x + width - r}Q${x + width} ${y} ${x + width} ${y + r}V${y + height - r}Q${x + width} ${y + height} ${x + width - r} ${y + height}H${x + r}Q${x} ${y + height} ${x} ${y + height - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`;
           const clip = `path(evenodd, "M0 0H${base.width}V${base.height}H0Z ${hole}")`;
           bg.style.clipPath = clip;
-          // Jendela juga menutupi kolom, folder, dan judul.
           if (front) front.style.clipPath = clip;
         }
       } else {
-        // HP: halaman berikutnya membesar dari kanan.
         s.style.removeProperty("--p");
         s.removeAttribute("data-moving");
         s.removeAttribute("data-gone");

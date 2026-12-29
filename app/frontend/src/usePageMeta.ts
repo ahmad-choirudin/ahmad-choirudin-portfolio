@@ -6,8 +6,6 @@ import { lang, t } from "@/i18n";
 const set = (selector: string, attr: string, value: string) =>
   document.head.querySelector(selector)?.setAttribute(attr, value);
 
-// Mengatur judul, deskripsi, dan canonical sesuai halaman yang sedang dibuka (navigasi di browser).
-// Untuk crawler, versi statis tiap route dibuat saat build oleh plugins/seo.ts dari data yang sama.
 export function usePageMeta({ title, description }: { title: string; description: string }) {
   const path = usePath();
   useEffect(() => {

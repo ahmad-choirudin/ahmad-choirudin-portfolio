@@ -1,11 +1,5 @@
 import { useEffect } from "react";
 
-// Satu observer global untuk semua elemen [data-reveal] (animasi muncul saat di-scroll).
-//
-// Dibuat dengan MutationObserver supaya elemen yang baru muncul belakangan ikut teramati —
-// penting untuk halaman yang dimuat lazy (code-splitting), konten hasil filter, dan modal.
-// Observer juga memulihkan class "is-in" bila React menimpa atribut class saat re-render,
-// sehingga elemen yang sudah tampil tidak menghilang lagi.
 export function useReveal() {
   useEffect(() => {
     const seen = new WeakSet<Element>();
@@ -25,7 +19,6 @@ export function useReveal() {
     const observe = (el: HTMLElement) => {
       if (seen.has(el)) return;
       seen.add(el);
-      // Jeda bertingkat: elemen bersaudara muncul berurutan (maksimal 5 langkah).
       const index = Array.from(el.parentElement?.children ?? []).indexOf(el);
       el.style.setProperty("--i", String(Math.max(0, Math.min(index, 5))));
       io.observe(el);

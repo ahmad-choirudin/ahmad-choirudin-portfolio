@@ -3,7 +3,6 @@ import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import { faq } from "@/data/faq";
 
-// Structured data FAQPage di-generate saat build dari data yang sama (lihat vite.config.ts).
 export default function Faq() {
   return (
     <Section id="faq">

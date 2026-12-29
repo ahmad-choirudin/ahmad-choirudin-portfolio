@@ -5,8 +5,6 @@ import Layout from "@/components/site/Layout";
 import Home from "@/pages/Home";
 import { lang, subscribe } from "@/i18n";
 
-// Halaman selain Home dimuat saat dibutuhkan (code-splitting) supaya bundle awal kecil.
-// Credentials sengaja lazy karena berisi banyak gambar sertifikat.
 const Work = lazy(() => import("@/pages/Work"));
 const ProjectDetail = lazy(() => import("@/pages/ProjectDetail"));
 const About = lazy(() => import("@/pages/About"));
@@ -16,7 +14,6 @@ const Legal = lazy(() => import("@/pages/Legal"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 export default function App() {
-  // key={current} memasang ulang router (basename baru) saat bahasa diganti.
   const current = useSyncExternalStore(subscribe, () => lang);
   return (
     <RouterProvider key={current}>

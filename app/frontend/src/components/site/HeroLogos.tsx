@@ -3,7 +3,6 @@ import { orbIcons } from "@/data/orbIcons";
 import { COLORS } from "./OrbTech";
 import "./floating.css";
 
-// Logo melayang acak di belakang judul hero; saat di-scroll geraknya meluas seperti mencari.
 export default function HeroLogos() {
   const ref = useRef<HTMLDivElement>(null);
 

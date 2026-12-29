@@ -2,9 +2,6 @@ import { useEffect } from "react";
 
 const MAX_DEG = 5;
 
-// Efek miring (tilt) + cahaya mengikuti kursor untuk elemen [data-tilt].
-// Hanya aktif di perangkat dengan pointer presisi (mouse/trackpad) dan tanpa reduced-motion.
-// Satu listener global (event delegation), jadi tidak ada biaya per kartu.
 export function useTilt() {
   useEffect(() => {
     if (!matchMedia("(pointer: fine)").matches) return;

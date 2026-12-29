@@ -19,7 +19,6 @@
 .hp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; font-size: .9rem; }
 .hp-btn { display: inline-block; background: var(--accent); color: var(--bg); padding: .75rem 1.25rem; border-radius: 99px; font-size: .9rem; font-weight: 600; }
 
-/* Selected Work satu layar penuh */
 .hp-stage { position: relative; height: calc(100vh - 4.5rem); height: calc(100svh - 4.5rem); min-height: 34rem; overflow: hidden; }
 .hp-intro { position: absolute; inset-inline: 0; bottom: 0; padding-block: 3rem 2rem; background: linear-gradient(transparent, var(--hp-bg) 30%); }
 .hp-tilt { position: absolute; inset-inline: 0; top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; width: 112%; margin: 0 -8%; rotate: -5deg; direction: ltr; }
@@ -42,7 +41,6 @@
   .hp-wall.hp-wall { height: 320svh; }
 }
 
-/* Kartu menumpuk */
 @media (min-height: 700px), (max-width: 767px) and (min-height: 560px) {
   .hp-item { position: sticky; top: calc(4.75rem + var(--i) * 2.25rem); }
 }
@@ -53,7 +51,6 @@
 }
 .hp-list .hp-item { scale: calc(1 - var(--lit, 0) * .06); transform-origin: top center; }
 
-/* Kartu */
 .hp-list .hp-card {
   background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) calc(12% + var(--lit, 0) * 30%));
   background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .1) 11px 12px);
@@ -66,7 +63,6 @@
 :root:not([data-theme="light"]) .hp-card { --muted-rgb: 240 240 240; }
 :root[data-theme="light"] .hp-card { --muted-rgb: 20 20 20; }
 
-/* Tab hitam */
 .hp-list .hp-tab {
   --tab: #1c1c1e;
   display: block; position: relative; z-index: 1;
@@ -79,12 +75,10 @@
 .hp-list .hp-tab::before { right: 100%; background: radial-gradient(circle at 0 0, transparent 19.5px, var(--tab) 20px); }
 .hp-list .hp-tab::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent 19.5px, var(--tab) 20px); }
 
-/* Posisi tab: kiri, tengah, kanan */
 .hp-list .hp-item:nth-of-type(3n+1) .hp-tab { margin-inline: 3rem auto !important; }
 .hp-list .hp-item:nth-of-type(3n+2) .hp-tab { margin-inline: auto !important; }
 .hp-list .hp-item:nth-of-type(3n) .hp-tab { margin-inline: auto 3rem !important; }
 
-/* ===== Stroke kartu dan tab ===== */
 .hp-list { --stroke: #8a8a8e; }
 
 .hp-list .hp-card {
@@ -97,7 +91,6 @@
   border-bottom: 0;
 }
 
-/* Stroke ikut melengkung di kaki tab */
 .hp-list .hp-tab::before {
   background: radial-gradient(circle at 0 0, transparent 18.5px, var(--stroke) 19px 20px, var(--tab) 20.5px);
 }

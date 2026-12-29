@@ -7,7 +7,6 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const ease = (n: number) => n * n * (3 - 2 * n);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-// Di belakang konten: logo berkeliaran lalu bersatu jadi bola mulai "Projects I've built".
 export default function FloatingOrb() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -17,7 +16,6 @@ export default function FloatingOrb() {
 
     const items = Array.from(box.children) as HTMLElement[];
     const n = items.length;
-    // Titik tersebar rata di permukaan bola (spiral Fibonacci).
     const sphere = items.map((_, i) => {
       const y = 1 - (2 * (i + 0.5)) / n;
       const r = Math.sqrt(1 - y * y);
@@ -30,15 +28,12 @@ export default function FloatingOrb() {
       raf = 0;
       const vw = document.documentElement.clientWidth;
       const vh = innerHeight;
-      // Hilang total di Selected Work, muncul lagi saat "Projects I've built" masuk layar.
       const list = document.getElementById("project-list");
       const top = list ? list.getBoundingClientRect().top : vh;
       const appear = ease(clamp((vh - top) / (vh * 0.3)));
       box.style.visibility = appear ? "visible" : "hidden";
       if (!appear || document.hidden) return;
 
-      // Masuk "Get in touch": bola pecah, logo mencari, memudar, lalu hilang.
-      // Mengikuti scroll, jadi otomatis berbalik saat scroll ke atas.
       const contact = document.getElementById("contact")?.getBoundingClientRect();
       const leave = contact ? clamp((vh * 0.9 - contact.top) / (vh * 0.6)) : 0;
       const search = ease(clamp(leave / 0.5));
@@ -50,7 +45,6 @@ export default function FloatingOrb() {
 
       const gather = clamp((vh * 0.8 - top) / (vh * 0.8));
 
-      // Pencar di About Me, lalu bersatu lagi di What I Do.
       const passed = (id: string, at: number) => {
         const rect = document.getElementById(id)?.getBoundingClientRect();
         return rect ? ease(clamp((vh * at - rect.top) / (vh * 0.25))) : 0;
@@ -58,7 +52,6 @@ export default function FloatingOrb() {
       const scatter = passed("about", 0.6) * (1 - passed("services", 0.45));
       const max = Math.max(1, document.documentElement.scrollHeight - vh);
 
-      // Bola: melayang kiri-kanan sambil turun mengikuti scroll.
       const radius = vw >= 900 ? 64 : 48;
       let cx = mix(radius + 24, vw - radius - 24, 0.5 + 0.5 * Math.cos(scrollY / 600));
       let cy = vh * (0.45 + 0.35 * clamp(scrollY / max));
@@ -66,7 +59,6 @@ export default function FloatingOrb() {
       const spin = time * 0.0006 + scrollY * 0.003;
 
       items.forEach((el, i) => {
-        // Fase mencari: tiap logo punya lintasan acak sendiri.
         const wx = vw * (0.5 + 0.42 * Math.sin(time * 0.0004 * (1 + (i % 3) * 0.3) + i * 2.4));
         const wy = vh * (0.5 + 0.36 * Math.cos(time * 0.0003 * (1 + (i % 4) * 0.2) + i * 1.7));
 
@@ -74,7 +66,6 @@ export default function FloatingOrb() {
         const rx = x * Math.cos(spin) + z * Math.sin(spin);
         const rz = z * Math.cos(spin) - x * Math.sin(spin);
 
-        // Bersatu satu per satu, bukan serentak.
         const g = ease(clamp(gather * 1.6 - (i / n) * 0.6)) * (1 - scatter) * (1 - search);
         const px = mix(wx, cx + rx * radius, g);
         const py = mix(wy, cy + y * radius, g);

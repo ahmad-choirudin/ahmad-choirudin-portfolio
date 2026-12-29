@@ -1,4 +1,3 @@
-// Bintang diam: posisi, ukuran, dan terang diacak sekali, tanpa kedip.
 const STARS = Array.from({ length: 90 }, () => ({
   x: Math.random() * 100,
   y: Math.random() * 100,

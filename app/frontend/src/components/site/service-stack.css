@@ -1,6 +1,5 @@
 .drawer { max-width: 44rem; margin: 2.5rem auto 3rem; }
 
-/* Bentuk: sudut kiri atas terpotong, undakan di bawah */
 .drawer-item {
   --shape: polygon(
     0 48px, 4px 39px, 39px 4px, 48px 0,
@@ -13,11 +12,10 @@
   isolation: isolate;
   margin-top: .5rem;
   padding-bottom: 22px;
-  background: rgb(var(--fg-rgb) / .45); /* garis tepi */
+  background: rgb(var(--fg-rgb) / .45); 
   clip-path: var(--shape);
 }
 
-/* Isi abu-abu dengan riak */
 .drawer-item::before {
   content: "";
   position: absolute;
@@ -45,7 +43,6 @@
 .drawer-panel ul { display: grid; gap: .5rem; margin-top: .75rem; font-size: .95rem; }
 .drawer-panel ul li::before { content: "→"; margin-inline-end: .6rem; }
 
-/* Tombol putih */
 .drawer-panel a {
   display: inline-flex; gap: .75rem;
   margin-block: 1.25rem .75rem; padding: .65rem 1.1rem;
