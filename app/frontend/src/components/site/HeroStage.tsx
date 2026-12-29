@@ -4,7 +4,6 @@ import { t } from "@/i18n";
 import { site } from "@/data/site";
 import "./hero-stage.css";
 
-const STARS = [[92, 5], [6, 23], [14, 66], [85, 64]];
 const FIGURES = ["7% 8%", "88% 45%", "18% 94%"];
 const ICONS = [LinkedinLogo, GithubLogo, XLogo, TelegramLogo]; // urutan sama dengan site.socials
 const FOLDER = "M1 9Q1 1 9 1H28Q32 1 35 4Q38 7 43 7H91Q99 7 99 15V123Q99 131 91 131H9Q1 131 1 123Z";
@@ -65,12 +64,6 @@ export default function HeroStage() {
 
   return (
     <>
-      <div className="hs-sky" aria-hidden="true">
-        {STARS.map(([x, y], i) => (
-          <span key={i} className="hs-star" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${i}s` }} />
-        ))}
-      </div>
-
       <div ref={ref} className="hs">
         <div className="hs-group">
           <div className="hs-peek hs-left" />
