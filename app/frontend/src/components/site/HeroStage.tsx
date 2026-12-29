@@ -80,6 +80,7 @@ export default function HeroStage() {
             <div className="hs-body">
               <div className="hs-photo">
                 <img src={site.heroImage} alt={site.name} fetchPriority="high" />
+                <span className="hs-scan" aria-hidden="true" />
               </div>
               <div className="hs-name">
                 <span aria-hidden="true">↗</span>
