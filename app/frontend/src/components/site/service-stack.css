@@ -1,59 +1,57 @@
-.folders { display: grid; max-width: 44rem; margin: 2.5rem auto 3rem; padding-top: 120px; }
+.drawer { max-width: 44rem; margin: 2.5rem auto 3rem; }
 
-.folder {
-  grid-area: 1 / 1;
-  position: relative; isolation: isolate;
-  padding: 0 1.25rem 1.5rem;
-  z-index: calc(9 - var(--p));
-  transform-origin: top center;
-  transform: translateY(calc(var(--p) * -40px)) scale(calc(1 - var(--p) * .05));
-  filter: brightness(calc(1 - var(--p) * .12));
-  transition: transform .5s cubic-bezier(.3, .8, .3, 1), filter .5s;
-}
-:root[data-theme="light"] .folder { filter: none; }
-.folder.is-leaving { animation: folder-out .6s ease-in-out; }
-@keyframes folder-out {
-  0% { transform: none; z-index: 10; }
-  45% { transform: translateY(62%) rotate(-3deg); z-index: 10; }
-  55% { z-index: 1; }
-}
-
-.folder-shape { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
-.folder-base { fill: rgb(var(--card-rgb)); stroke: rgb(var(--fg-rgb) / .55); stroke-width: 1.2; }
-.folder-wave { stop-color: rgb(var(--fg-rgb)); }
-[dir="rtl"] .folder-shape { transform: scaleX(-1); }
-
-.folder-tab {
-  display: block; height: 44px; padding-top: 13px; padding-inline-start: 6%;
-  font-size: .75rem; font-weight: 600; letter-spacing: .08em;
-}
-[dir="rtl"] .folder-tab { padding-inline-start: 18%; }
-
-.folder-head { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: 1.1rem 0 .5rem; }
-.folder-head h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
-.folder-head button {
-  flex: none; width: 42px; height: 42px; border-radius: 50%;
-  border: 1px solid rgb(var(--fg-rgb) / .35); font-size: 1.4rem; line-height: 1;
-  transition: transform .3s;
-}
-.folder-head button:active { transform: rotate(90deg); }
-.folder-head button:focus-visible { outline: 2px solid rgb(var(--fg-rgb)); }
-
-.folder-head, .folder-body { transition: opacity .3s; }
-.folder:not(.is-front) .folder-head,
-.folder:not(.is-front) .folder-body { opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
-
-.folder-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--muted-rgb)); }
-.folder-body ul { margin-top: .6rem; font-size: .95rem; }
-.folder-body li { display: flex; gap: .6rem; margin-top: .4rem; }
-.folder-body li::before { content: "↗"; font-weight: 600; }
-.folder-body a {
-  display: inline-block; margin-top: 1.1rem; padding: .55rem 1.1rem;
-  border-radius: 99px; font-size: .8rem; font-weight: 600;
-  background: rgb(var(--fg-rgb)); color: rgb(var(--bg-rgb));
+/* Bentuk: sudut kiri atas terpotong, undakan di bawah */
+.drawer-item {
+  --shape: polygon(
+    0 48px, 4px 39px, 39px 4px, 48px 0,
+    calc(100% - 18px) 0, calc(100% - 9px) 2px, calc(100% - 2px) 9px, 100% 18px,
+    100% calc(100% - 40px), calc(100% - 2px) calc(100% - 31px), calc(100% - 9px) calc(100% - 24px), calc(100% - 18px) calc(100% - 22px),
+    calc(64% + 6px) calc(100% - 22px), 64% calc(100% - 19px), calc(64% - 17px) calc(100% - 3px), calc(64% - 24px) 100%,
+    18px 100%, 9px calc(100% - 2px), 2px calc(100% - 9px), 0 calc(100% - 18px)
+  );
+  position: relative;
+  isolation: isolate;
+  margin-top: .5rem;
+  padding-bottom: 22px;
+  background: rgb(var(--fg-rgb) / .45); /* garis tepi */
+  clip-path: var(--shape);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .folder, .folder-head, .folder-body { transition: none; }
-  .folder.is-leaving { animation: none; }
+/* Isi abu-abu dengan riak */
+.drawer-item::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  clip-path: var(--shape);
+  background-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 12%);
+  background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, rgb(var(--fg-rgb) / .1) 11px 12px);
 }
+
+.drawer-item button { display: block; width: 100%; text-align: start; }
+.drawer-item button:focus-visible { outline: 2px solid rgb(var(--fg-rgb)); outline-offset: -10px; }
+
+.drawer-tab { display: block; padding: 1.25rem 1.25rem 0 2.75rem; font-size: .75rem; font-weight: 600; }
+.drawer-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1rem 1.25rem .75rem;
+  font-family: "Space Grotesk", system-ui, sans-serif; font-size: 1.35rem; font-weight: 700; line-height: 1.2;
+}
+
+.drawer-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s, visibility .4s; }
+.drawer-panel > div { overflow: hidden; padding-inline: 1.25rem; }
+.drawer-item.is-open .drawer-panel { grid-template-rows: 1fr; visibility: visible; }
+.drawer-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
+.drawer-panel ul { display: grid; gap: .5rem; margin-top: .75rem; font-size: .95rem; }
+.drawer-panel ul li::before { content: "→"; margin-inline-end: .6rem; }
+
+/* Tombol putih */
+.drawer-panel a {
+  display: inline-flex; gap: .75rem;
+  margin-block: 1.25rem .75rem; padding: .65rem 1.1rem;
+  font-size: .85rem; font-weight: 600;
+  background: #fff; color: #0a0a0a;
+  border: 1px solid #0a0a0a; border-radius: 99px;
+}
+
+@media (prefers-reduced-motion: reduce) { .drawer-panel { transition: none; } }
