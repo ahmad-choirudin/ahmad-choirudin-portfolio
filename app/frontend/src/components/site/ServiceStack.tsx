@@ -14,7 +14,7 @@ export default function ServiceStack() {
 
       <ol className="drawer">
         {services.map((s, i) => (
-          <li key={s.tab} className={`drawer-item${open === i ? " is-open" : ""}`} style={{ "--n": i } as React.CSSProperties}>
+          <li key={s.tab} data-reveal={i % 2 === 0 ? "left" : "right"} className={`drawer-item${open === i ? " is-open" : ""}`} style={{ "--n": i } as React.CSSProperties}>
             <button type="button" aria-expanded={open === i} aria-controls={`service-${i}`} onClick={() => setOpen(i)}>
               <span className="drawer-tab">{String(i + 1).padStart(2, "0")} · {t(s.tab)}</span>
               <span className="drawer-head">
