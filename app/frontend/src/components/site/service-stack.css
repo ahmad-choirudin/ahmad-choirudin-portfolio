@@ -55,3 +55,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .drawer-panel { transition: none; } }
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .drawer-item[data-reveal="left"]:not(.is-in) { transform: translateX(-60%); }
+  .drawer-item[data-reveal="right"]:not(.is-in) { transform: translateX(60%); }
+}
