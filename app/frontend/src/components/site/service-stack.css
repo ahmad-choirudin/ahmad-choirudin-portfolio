@@ -1,34 +1,59 @@
-.folders { display: grid; gap: 1rem; max-width: 62rem; margin: 2.5rem auto 3rem; }
-.folder {
-  position: relative; isolation: isolate;
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center;
-  gap: clamp(.75rem, 3vw, 2rem);
-  padding: 2.125rem clamp(.75rem, 3vw, 1.625rem) 1.25rem;
-}
-.folder-shape { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
-.folder-shape path { stroke: rgb(var(--fg-rgb) / .35); stroke-width: 1.2; }
-.folder-stop-a { stop-color: color-mix(in srgb, rgb(var(--card-rgb)), rgb(var(--fg-rgb)) 8%); }
-.folder-stop-b { stop-color: rgb(var(--card-rgb)); }
+.folders { display: grid; max-width: 44rem; margin: 2.5rem auto 3rem; padding-top: 120px; }
 
-.folder-icon {
-  width: clamp(3.5rem, 11vw, 6rem); aspect-ratio: 1;
-  display: grid; place-items: center;
-  border: 1px solid rgb(var(--fg-rgb) / .15); border-radius: 14px;
+.folder {
+  grid-area: 1 / 1;
+  position: relative; isolation: isolate;
+  padding: 0 1.25rem 1.5rem;
+  z-index: calc(9 - var(--p));
+  transform-origin: top center;
+  transform: translateY(calc(var(--p) * -40px)) scale(calc(1 - var(--p) * .05));
+  filter: brightness(calc(1 - var(--p) * .12));
+  transition: transform .5s cubic-bezier(.3, .8, .3, 1), filter .5s;
 }
-.folder-icon svg { width: 52%; height: 52%; }
-.folder h3 { font-size: clamp(1.05rem, 4.5vw, 1.4rem); line-height: 1.2; }
-.folder p, .folder li { color: rgb(var(--muted-rgb)); font-size: .95rem; }
-.folder .folder-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; margin-top: .25rem; }
-.folder ul { margin-top: .5rem; }
-.folder ul li { position: relative; padding-inline-start: 1.4rem; }
-.folder ul li::before { content: "✓"; position: absolute; inset-inline-start: 0; color: rgb(var(--fg-rgb)); }
-.folder-btn {
-  display: inline-block; margin-top: .9rem; padding: .55rem 1.1rem;
+:root[data-theme="light"] .folder { filter: none; }
+.folder.is-leaving { animation: folder-out .6s ease-in-out; }
+@keyframes folder-out {
+  0% { transform: none; z-index: 10; }
+  45% { transform: translateY(62%) rotate(-3deg); z-index: 10; }
+  55% { z-index: 1; }
+}
+
+.folder-shape { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
+.folder-base { fill: rgb(var(--card-rgb)); stroke: rgb(var(--fg-rgb) / .55); stroke-width: 1.2; }
+.folder-wave { stop-color: rgb(var(--fg-rgb)); }
+[dir="rtl"] .folder-shape { transform: scaleX(-1); }
+
+.folder-tab {
+  display: block; height: 44px; padding-top: 13px; padding-inline-start: 6%;
+  font-size: .75rem; font-weight: 600; letter-spacing: .08em;
+}
+[dir="rtl"] .folder-tab { padding-inline-start: 18%; }
+
+.folder-head { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: 1.1rem 0 .5rem; }
+.folder-head h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+.folder-head button {
+  flex: none; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid rgb(var(--fg-rgb) / .35); font-size: 1.4rem; line-height: 1;
+  transition: transform .3s;
+}
+.folder-head button:active { transform: rotate(90deg); }
+.folder-head button:focus-visible { outline: 2px solid rgb(var(--fg-rgb)); }
+
+.folder-head, .folder-body { transition: opacity .3s; }
+.folder:not(.is-front) .folder-head,
+.folder:not(.is-front) .folder-body { opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+
+.folder-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--muted-rgb)); }
+.folder-body ul { margin-top: .6rem; font-size: .95rem; }
+.folder-body li { display: flex; gap: .6rem; margin-top: .4rem; }
+.folder-body li::before { content: "↗"; font-weight: 600; }
+.folder-body a {
+  display: inline-block; margin-top: 1.1rem; padding: .55rem 1.1rem;
   border-radius: 99px; font-size: .8rem; font-weight: 600;
   background: rgb(var(--fg-rgb)); color: rgb(var(--bg-rgb));
 }
-.folder-go {
-  width: 2.4rem; height: 2.4rem; display: grid; place-items: center;
-  border: 1px solid rgb(var(--fg-rgb) / .15); border-radius: 50%;
+
+@media (prefers-reduced-motion: reduce) {
+  .folder, .folder-head, .folder-body { transition: none; }
+  .folder.is-leaving { animation: none; }
 }
-[dir="rtl"] .folder-shape, [dir="rtl"] .folder-go { transform: scaleX(-1); }
